@@ -75,8 +75,8 @@ const files = [];
 const hash = crypto.createHash('sha1');
 files.sort().forEach(f => hash.update(f).update(fs.readFileSync(path.join(OUT, f))));
 const version = hash.digest('hex').slice(0, 10);
-// 元素の写真(約5MB)は最初にまとめて保存せず、ずかんで見たときに保存する(通信量をおさえる)
-const precache = ['./', ...files.filter(f => f !== 'index.html' && !f.startsWith('img/') && !f.startsWith('pano/') && f !== 'lib/iwer.module.js')];
+// 生き物の 絵・VR版の ファイル(three.js・360°写真など)は 最初に まとめて 保存せず、つかった 時に 保存する(スマホの 通信量を おさえる)
+const precache = ['./', ...files.filter(f => f !== 'index.html' && !f.startsWith('img/') && !/^(pano|lib|vr)//.test(f) && !['vr.html', 'vrbase.js', 'data/globe.js'].includes(f))];
 const libs = [];
 fs.writeFileSync(path.join(OUT, 'sw.js'), `// 自動生成(tools/build-pages.js)。手で編集しない。
 const CACHE = 'sekai-${version}';
