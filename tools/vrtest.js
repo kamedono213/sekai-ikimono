@@ -12,7 +12,7 @@ const want = k => !ONLY || ONLY.includes(k);
   const log = (...a) => console.log(...a);
   const sleep = ms => p.waitForTimeout(ms);
   const shot = n => p.screenshot({ path: path.join(OUT, n + '.png') });
-  await p.goto('http://localhost:5440/vr.html?iwer=1'); await sleep(2000);
+  const BASE = process.env.BASE || 'http://localhost:5440/'; await p.goto(BASE + 'vr.html?iwer=1'); await sleep(2000);
   // ページの 中の 道具: コントローラーを ある 点に 向ける・トリガー・グリップ
   await p.evaluate(() => {
     window.T = {
