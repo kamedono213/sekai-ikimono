@@ -72,7 +72,7 @@ function loop(fn) {
 function emoji(ctx, ch, x, y, size, rot = 0) {
   ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot);
   ctx.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.globalAlpha = 1;
   ctx.fillText(ch, 0, size * 0.05);
   ctx.restore();
 }

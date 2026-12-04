@@ -1,0 +1,99 @@
+// ---------- 画面: タイトル・あそびかた・じっせき・データについて
+const TITLE = 'せかい いきもの たんけん';
+function titleScreen() {
+  const nFlag = Object.keys(S.flags).length, nGot = gotCount();
+  show(`<div class="title">
+    <div class="tools" data-furi-slot></div>
+    <div class="logo">🌏</div>
+    <h1>せかい いきもの たんけん</h1>
+    <p class="lead">世界の 国を えらんで、その国に 本当に いる 生き物を あつめよう!</p>
+    <p class="prog">🐾 ${nGot}/${SP.length}しゅるい　🏳️ 国旗 ${nFlag}/${CN.length}</p>
+    <button class="btn main big" id="go" data-noconfirm>🗺️ 世界地図へ</button>
+    <div class="row2"><button class="btn" id="zk" data-noconfirm>📖 ずかん</button><button class="btn" id="ach" data-noconfirm>🏅 じっせき</button></div>
+    <div class="row2"><button class="btn" id="how" data-noconfirm>❓ あそびかた</button><button class="btn" id="keep" data-noconfirm>${S.id ? '☁️ ID ほぞん中' : '☁️ きろくの ほぞん'}</button></div>
+    <p class="tlinks"><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
+  </div>`, 'is-page');
+  $('#go').onclick = () => { SE.play('start'); mapScreen(); };
+  $('#zk').onclick = () => zukanTop(() => titleScreen());
+  $('#ach').onclick = () => achScreen();
+  $('#how').onclick = () => howScreen();
+  $('#keep').onclick = () => keepScreen();
+  $('#upd').onclick = e => { e.preventDefault(); appUpdate(); };
+  $('#about').onclick = e => { e.preventDefault(); aboutScreen(); };
+}
+function howScreen() {
+  show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>あそびかた</b></div>
+    <div class="howto">
+      <p>🗺️ 世界地図を 2本の 指で 広げたり ちぢめたり できる。近づくと 小さい国の 国旗も 出てくるよ。</p>
+      <p>👆 国旗か 国を おすと、その国が 光る。「つかまえる・つり・むしとり」から えらぼう。</p>
+      <p>🦁 <b>つかまえる</b>: 生き物が 止まって 💤 休んだら チャンス。タップで あみを なげる。2回 かかれば なかよし!</p>
+      <p>🎣 <b>つり</b>: うきが ぐっと しずんで「！」が 出たら おす。2回 ひっかけたら、れんだで まきあげる。</p>
+      <p>🦋 <b>むしとり</b>: がさがさ ゆれる 草を おして、虫が 花に とまったら あみで タップ。</p>
+      <p>🏳️ その国の 生き物を ぜんぶ あつめると、国旗が もらえる。国旗の ずかんで 国旗の ゆらいが 読めるよ。</p>
+      <p>🌍 生き物は、その国で 本当に 見つかった 記録が ある物だけ 出てくる。だから 国によって 数が ちがう。それが その国の こせい!</p>
+    </div>`, 'is-page');
+  $('#back').onclick = () => titleScreen();
+}
+function aboutScreen() {
+  show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>データに ついて</b></div>
+    <div class="howto">
+      <p>🌍 <b>どの国に いるか</b>: GBIF(地球規模生物多様性情報機構)の 記録を 2026年12月に しらべた。1970年より 後の、その国の 野外の 記録が 3つ以上 ある 生き物を「その国に いる」と した。動物園・水族館の 記録は 数えない。</p>
+      <p>🔬 名前は 種で しらべた。「カミキリムシ」のように なかまの 名前の 物は、日本で その名前で よばれる 代表の 種や 属・科で しらべた。</p>
+      <p>🐮 家畜・ペットの 品種と、ぜつめつした 生き物は 入れていない。</p>
+      <p>🖼️ 生き物の 絵: いらすとや</p>
+      <p>🏳️ 国旗と ゆらい: Wikipedia(英語版「Flag of 〜」)と Wikimedia Commons</p>
+      <p>🗺️ 地図: Natural Earth</p>
+      <p class="kn">国は 日本が みとめている 195か国と 日本・北朝鮮の 197か国(外務省の 一覧)。</p>
+    </div>`, 'is-page');
+  $('#back').onclick = () => titleScreen();
+}
+// ===== じっせき [id, 絵, 名前, とりかた, 条件]
+const nFlags = () => Object.keys(S.flags).length;
+const nVisit = () => Object.keys(S.visit).length;
+const gotIn = g => SP.filter(s => s.g === g && S.got[s.id]).length;
+const flagsIn = r => CN.filter(x => x.region === r && S.flags[x.c]).length;
+const visitIn = r => CN.filter(x => x.region === r && S.visit[x.c]).length;
+const ACH = [
+  ['g1', '🐾', 'はじめての 生き物', '生き物を 1しゅるい あつめる', () => gotCount() >= 1],
+  ['g10', '🐾', 'いきもの はかせ 見ならい', '10しゅるい あつめる', () => gotCount() >= 10],
+  ['g30', '🐾', 'いきもの はかせ', '30しゅるい あつめる', () => gotCount() >= 30],
+  ['g60', '🦉', 'いきもの 大はかせ', '60しゅるい あつめる', () => gotCount() >= 60],
+  ['g100', '🦉', '100しゅるい たっせい', '100しゅるい あつめる', () => gotCount() >= 100],
+  ['g200', '🌟', '200しゅるい たっせい', '200しゅるい あつめる', () => gotCount() >= 200],
+  ['g400', '🌟', '400しゅるい たっせい', '400しゅるい あつめる', () => gotCount() >= 400],
+  ['gall', '👑', 'せかい いきもの マスター', 'ぜんぶの 生き物を あつめる', () => gotCount() >= SP.length],
+  ['f1', '🏳️', 'はじめての 国旗', '国旗を 1まい もらう', () => nFlags() >= 1],
+  ['f5', '🏳️', '国旗 コレクター', '国旗を 5まい もらう', () => nFlags() >= 5],
+  ['f20', '🎌', '国旗 はかせ', '国旗を 20まい もらう', () => nFlags() >= 20],
+  ['f50', '🎌', '国旗 大はかせ', '国旗を 50まい もらう', () => nFlags() >= 50],
+  ['f100', '🏆', '国旗 100まい', '国旗を 100まい もらう', () => nFlags() >= 100],
+  ['fall', '👑', 'せかいの 国旗 ぜんぶ', '197まい ぜんぶ もらう', () => nFlags() >= CN.length],
+  ['v10', '✈️', 'たびびと', '10か国を おとずれる', () => nVisit() >= 10],
+  ['v30', '✈️', 'せかい りょこう', '30か国を おとずれる', () => nVisit() >= 30],
+  ['v100', '🧭', 'たんけん家', '100か国を おとずれる', () => nVisit() >= 100],
+  ['vreg', '🌏', 'せかい 一周', '6つの 地いき ぜんぶで 国を おとずれる', () => REGION_ORDER.every(r => visitIn(r) > 0)],
+  ['freg', '🌈', '6大陸の 国旗', '6つの 地いき ぜんぶで 国旗を もらう', () => REGION_ORDER.every(r => flagsIn(r) > 0)],
+  ['jp', '🗾', 'ふるさとの 国旗', '日本の 国旗を もらう', () => !!S.flags.jp],
+  ['kemono10', '🦁', 'けもの なかよし', 'けものを 10しゅるい あつめる', () => gotIn('kemono') >= 10],
+  ['tori10', '🦅', 'とりの ともだち', '鳥を 10しゅるい あつめる', () => gotIn('tori') >= 10],
+  ['hachu10', '🦎', 'は虫類 はかせ', 'は虫類・両生類を 10しゅるい あつめる', () => gotIn('hachu') >= 10],
+  ['sakana10', '🐟', 'つり名人', '魚・海の 生き物を 10しゅるい あつめる', () => gotIn('sakana') >= 10],
+  ['mushi10', '🐞', 'むしとり名人', '虫を 10しゅるい あつめる', () => gotIn('mushi') >= 10],
+  ['kemono50', '🦁', 'どうぶつえん いらず', 'けものを 50しゅるい あつめる', () => gotIn('kemono') >= 50],
+  ['sakana50', '🐋', '海の はかせ', '魚・海の 生き物を 50しゅるい あつめる', () => gotIn('sakana') >= 50],
+  ['w50', '🎮', 'がんばりや', 'ミニゲームで 50回 せいこう', () => (S.stats.win || 0) >= 50],
+  ['w200', '🎮', 'ミニゲームの たつじん', 'ミニゲームで 200回 せいこう', () => (S.stats.win || 0) >= 200],
+  ['all3', '🎒', '3つの どうぐ', 'つかまえる・つり・むしとりを ぜんぶ せいこう', () => KIND_ORDER.every(k => (S.stats['w_' + k] || 0) > 0)],
+  ['small', '🔍', 'ちいさな 国', 'バチカン・モナコ・ナウル・ツバル・サンマリノの どれかで 生き物を あつめる', () => ['va', 'mc', 'nr', 'tv', 'sm'].some(c => LIVES[c].some(has))],
+  ['africa', '🦒', 'サバンナの 王', 'ライオン・キリン・アフリカゾウを あつめる', () => ['ライオン', 'キリン', 'アフリカゾウ'].every(n => SP.some(s => s.ja === n && S.got[s.id]))],
+  ['id', '☁️', 'きろくを まもる', 'ID を きめて ネットに ほぞんする', () => !!S.id],
+];
+function checkAch() {
+  for (const [id, icon, name, , ok] of ACH) if (!S.ach[id] && ok()) { S.ach[id] = today(); save(); toast(`🏅 じっせき「${name}」 ${icon}`); SE.play('star'); }
+}
+function achScreen() {
+  const n = ACH.filter(a => S.ach[a[0]]).length;
+  show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>じっせき</b><span class="pref">${n}/${ACH.length}</span></div>
+    <div class="ach">${ACH.map(([id, icon, name, how]) => `<div class="arow ${S.ach[id] ? 'is-got' : ''}"><span class="ai">${S.ach[id] ? icon : '🔒'}</span><span><b>${esc(name)}</b><small>${esc(how)}${S.ach[id] ? `(${esc(S.ach[id])})` : ''}</small></span></div>`).join('')}</div>`, 'is-page');
+  $('#back').onclick = () => titleScreen();
+}

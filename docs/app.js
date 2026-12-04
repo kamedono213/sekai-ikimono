@@ -1,0 +1,1191 @@
+'use strict';
+// 勉強アプリ共通: 「もどる」確認スニペット。app.js の 'use strict' 直後に貼り、ROUTED をアプリに合わせる
+// 「もどる」「やめる」を押したら、本当にもどるか確かめる(スマホの「戻る」操作も)。
+// 画面のボタンは id="back" / id="quit"。もともと確認があるボタンは data-noconfirm をつけて除く
+(() => {
+  let bypass = false, ignorePop = false;
+  const pass = fn => { bypass = true; fn(); setTimeout(() => { bypass = false; }, 500); };
+  const ask = onYes => {
+    if (document.getElementById('leave-confirm')) return;
+    const d = document.createElement('div');
+    d.id = 'leave-confirm'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px';
+    d.innerHTML = '<div style="background:#fff;color:#222;border-radius:16px;padding:20px 18px;max-width:320px;width:100%;display:grid;gap:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)">'
+      + '<b style="font-size:18px">本当にもどりますか？</b><span style="font-size:14px;color:#555">いまの続きは消えることがあります。</span>'
+      + '<div style="display:flex;gap:10px"><button type="button" data-a="no" style="flex:1;padding:12px;border-radius:12px;border:1px solid #ccc;background:#fff;color:#222;font:inherit;font-weight:700">つづける</button>'
+      + '<button type="button" data-a="yes" style="flex:1;padding:12px;border-radius:12px;border:0;background:#2f6fd0;color:#fff;font:inherit;font-weight:700">もどる</button></div></div>';
+    d.addEventListener('click', e => {
+      const a = e.target.closest('[data-a]');
+      if (!a && e.target !== d) return;
+      d.remove();
+      if (a && a.dataset.a === 'yes') onYes();
+    });
+    document.body.appendChild(d);
+    d.querySelector('[data-a="no"]').focus();
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('#back, #quit');
+    if (!b || bypass || b.hasAttribute('data-noconfirm')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    ask(() => pass(() => b.click()));
+  }, true);
+  // ROUTED: このアプリが画面ごとに履歴を積むか。積まないアプリは、戻る操作を受け止める「しおり」を1つ積んでおく
+  const ROUTED = false; // 画面ごとに history.pushState するアプリは true
+  const guard = () => history.pushState({ leaveGuard: 1 }, '');
+  if (!ROUTED) guard();
+  window.addEventListener('popstate', e => {
+    if (ignorePop) { ignorePop = false; e.stopImmediatePropagation(); return; }
+    if (bypass) return;
+    e.stopImmediatePropagation();
+    if (!ROUTED) {
+      const b = document.querySelector('#back, #quit');
+      if (!b) { history.back(); return; }                 // メニュー画面ではそのままアプリを閉じる
+      guard();
+      if (b.hasAttribute('data-noconfirm')) { b.click(); return; }
+      ask(() => pass(() => b.click()));
+      return;
+    }
+    ignorePop = true; history.go(1); // いったん元の画面にとどまる
+    ask(() => pass(() => history.back()));
+  }, true);
+})();
+
+// ---------- ふりがな(ちりパズルと同じく、漢字の上に小さく読みを出す)
+// 辞書 window.FURI は furi.js(onze.ltd/tools/furigana/make-furi.js が自動生成)。
+// 画面に出た文字を自動で包むので、各画面のコードは変えなくてよい。答え合わせに使う textContent は変わらない(読みは CSS で表示)。
+// 切りかえボタンは、data-furi-slot を付けた場所に自動で入る。設定はアプリごとに保存
+(() => {
+  const D = window.FURI || {};
+  // 先頭の1文字ごとに、長い順に並べておく(文まるごと → 単語の順に当てはめる)
+  const byHead = {};
+  Object.keys(D).sort((a, b) => b.length - a.length).forEach(k => (byHead[k[0]] = byHead[k[0]] || []).push(k));
+  const KEY = 'furi:' + location.pathname;
+  let on = true;
+  try { on = localStorage.getItem(KEY) !== '0'; } catch (e) { /* 保存できなくても動く */ }
+  const css = document.createElement('style');
+  // アプリ側の「span に〜」という指定が効かないように、ルビの span は !important で固める
+  css.textContent = '.rbw,.rb{margin:0!important;border:0!important;background:none!important;min-width:0!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-indent:0!important}'
+    + '.rbw{display:inline!important;padding:0!important}'
+    + '.rb{display:inline-block!important;position:relative!important;padding:0!important}'
+    // ふりがなありの時は行の高さを広げ、読みは行間(漢字の上のすき間)に置く。行ごとに高さがばらつかない
+    + 'html.furi body{line-height:2.2}'
+    + 'html.furi .rb{line-height:max(2.2em, 1em + 17px)!important}'
+    + 'html.furi .rb::before{content:attr(data-rt);position:absolute;bottom:calc(50% + 1.02em);left:50%;transform:translateX(-50%);font-size:max(.5em,7.5px);font-weight:700;line-height:1.1;white-space:nowrap;letter-spacing:0;pointer-events:none}'
+    + '.furi-tools{display:inline-flex;flex-wrap:wrap;gap:6px;justify-self:start;align-self:center;width:auto;flex:none;line-height:1.4}'
+    + '.furi-toggle{width:auto;flex:none;line-height:1.4;border:1.5px solid rgba(127,127,127,.4);background:transparent;color:inherit;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}'
+    + '.furi-toggle[aria-pressed="true"]{border-color:currentColor}';
+  document.head.appendChild(css);
+  const apply = () => document.documentElement.classList.toggle('furi', on);
+  apply();
+  const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'TITLE']);
+  const ok = el => {
+    for (let e = el; e && e.nodeType === 1; e = e.parentNode) {
+      if (e.namespaceURI === 'http://www.w3.org/2000/svg') return false;
+      if (e.classList.contains('rb') || e.classList.contains('rbw') || e.hasAttribute('data-nofuri')) return false;
+      if (e.lang && !/^ja/i.test(e.lang)) return false; // 外国語の文字(中国語の漢字など)には付けない
+      if (SKIP.has(e.tagName)) return false;
+    }
+    return true;
+  };
+  function wrapText(node) {
+    const t = node.nodeValue;
+    if (!/[一-鿿々]/.test(t)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0, hit = false;
+    for (let i = 0; i < t.length;) {
+      const k = (byHead[t[i]] || []).find(x => t.startsWith(x, i));
+      if (!k) { i++; continue; }
+      hit = true;
+      if (i > last) frag.appendChild(document.createTextNode(t.slice(last, i)));
+      for (const seg of D[k]) {
+        if (typeof seg === 'string') { frag.appendChild(document.createTextNode(seg)); continue; }
+        const s = document.createElement('span'); s.className = 'rb'; s.dataset.rt = seg[1]; s.textContent = seg[0];
+        frag.appendChild(s);
+      }
+      i = last = i + k.length;
+    }
+    if (!hit) return;
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    // 1つの span にまとめて入れる(flex や grid の中で、ルビごとに改行されないように)
+    const w = document.createElement('span'); w.className = 'rbw'; w.appendChild(frag);
+    node.replaceWith(w);
+  }
+  // 切りかえボタンを入れる箱(効果音ボタンもここに入る)
+  function tools(slot) {
+    let box = slot.querySelector(':scope > .furi-tools');
+    if (!box) { box = document.createElement('span'); box.className = 'furi-tools'; box.setAttribute('data-nofuri', ''); slot.appendChild(box); }
+    return box;
+  }
+  function toggleHtml() { return `<button type="button" class="furi-toggle" data-furi-toggle aria-pressed="${on}">ふりがな ${on ? 'あり' : 'なし'}</button>`; }
+  function scan(root) {
+    if (root.nodeType === 3) { if (ok(root.parentNode)) wrapText(root); return; }
+    if (root.nodeType !== 1 || !ok(root)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    let n; while ((n = w.nextNode())) if (ok(n.parentNode)) list.push(n);
+    list.forEach(wrapText);
+    const slots = root.querySelectorAll ? [...root.querySelectorAll('[data-furi-slot]')] : [];
+    if (root.hasAttribute && root.hasAttribute('data-furi-slot')) slots.push(root);
+    slots.forEach(s => { if (!s.querySelector('[data-furi-toggle]')) tools(s).insertAdjacentHTML('afterbegin', toggleHtml()); });
+  }
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) scan(n); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-furi-toggle]'); if (!b) return;
+    on = !on; try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (err) { /* 保存できなくても切りかわる */ }
+    apply();
+    document.querySelectorAll('[data-furi-toggle]').forEach(x => { x.setAttribute('aria-pressed', on); x.textContent = 'ふりがな ' + (on ? 'あり' : 'なし'); });
+  });
+  window.furiTools = tools;
+  if (document.body) scan(document.body);
+})();
+
+// ---------- 効果音(Web Audio で合成。音声ファイルは使わない)
+// SE.play('ok') のように呼ぶ。音の名前: start / select / ok / ng / star / result / perfect / land / clear / over
+// SE.chain(n) は連鎖の n 段目(段ごとに高くなる)。
+// 「音あり/なし」ボタンは data-furi-slot の場所に自動で入る(ふりがなボタンのとなり)。設定はアプリごとに保存
+const SE = (() => {
+  const KEY = 'se-muted:' + location.pathname;
+  let muted = false, ctx = null;
+  try { muted = localStorage.getItem(KEY) === '1'; } catch (e) { /* 保存できなくても動く */ }
+  function ac() {
+    if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  // 1音: 周波数・開始(秒)・長さ・波形・音量・(最後の周波数)
+  function tone(freq, at, dur, type = 'sine', vol = 0.18, slideTo = null) {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  const SOUNDS = {
+    start: () => { tone(523, 0, 0.09, 'triangle'); tone(784, 0.08, 0.14, 'triangle'); },
+    select: () => tone(660, 0, 0.06, 'triangle', 0.12),
+    ok: () => { tone(880, 0, 0.12, 'sine', 0.2); tone(1319, 0.1, 0.28, 'sine', 0.2); },
+    ng: () => tone(220, 0, 0.32, 'square', 0.07, 150),
+    star: () => [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * 0.07, 0.22, 'sine', 0.14)),
+    result: () => [523, 659, 784].forEach((f, i) => tone(f, i * 0.11, 0.18, 'triangle')),
+    perfect: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.16, 'triangle')); [1047, 1319, 1568].forEach(f => tone(f, 0.42, 0.6, 'sine', 0.1)); },
+    land: () => tone(180, 0, 0.08, 'triangle', 0.16, 110),
+    clear: () => { [659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.14, 'triangle')); tone(1319, 0.3, 0.45, 'sine', 0.12); },
+    over: () => [392, 330, 262].forEach((f, i) => tone(f, i * 0.16, 0.26, 'triangle', 0.14)),
+  };
+  function play(name) { if (muted || !SOUNDS[name]) return; try { SOUNDS[name](); } catch (e) { /* 音が出せない環境でも遊べる */ } }
+  function chain(n) {
+    if (muted) return;
+    try { const f = 440 * Math.pow(2, Math.min(n - 1, 9) * 2 / 12); tone(f, 0, 0.1, 'triangle', 0.16); tone(f * 1.5, 0.07, 0.18, 'sine', 0.12); } catch (e) { /* 同上 */ }
+  }
+  const btn = () => `<button type="button" class="furi-toggle" data-se-toggle aria-pressed="${!muted}">${muted ? '🔇 音なし' : '🔊 音あり'}</button>`;
+  function addButtons(root) {
+    if (!root.querySelectorAll) return;
+    const slots = [...root.querySelectorAll('[data-furi-slot]')];
+    if (root.hasAttribute && root.hasAttribute('data-furi-slot')) slots.push(root);
+    slots.forEach(s => { if (!s.querySelector('[data-se-toggle]')) (window.furiTools ? window.furiTools(s) : s).insertAdjacentHTML('beforeend', btn()); });
+  }
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) addButtons(n); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-se-toggle]'); if (!b) return;
+    muted = !muted; try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch (err) { /* 保存できなくても切りかわる */ }
+    document.querySelectorAll('[data-se-toggle]').forEach(x => { x.setAttribute('aria-pressed', !muted); x.textContent = muted ? '🔇 音なし' : '🔊 音あり'; });
+    play('select');
+  });
+  if (document.body) addButtons(document.body);
+  return { play, chain, get muted() { return muted; } };
+})();
+
+// ---------- 共通の部品: セーブ・画面・キャンバス・乱数
+const SAVE_KEY = 'sekai-ikimono-v1';
+// got: 生き物ごと { n: つかまえた回数, d: 最初の日, c: 最初の国 } / flags: 国旗をもらった国 { c: 日 } / visit: おとずれた国
+// ach: 実績 / stats: 数 / view: 地図の見ている場所 / id・cloudAt: ID のクラウド保存(cloud.js)。t: さいごに保存した時刻
+const S_DEF = { v: 1, t: 0, id: null, cloudAt: 0, got: {}, flags: {}, visit: {}, ach: {}, stats: {}, view: null, seen: {} };
+const fillSave = d => Object.assign(JSON.parse(JSON.stringify(S_DEF)), d && typeof d === 'object' ? d : {});
+let S = (() => { let d = null; try { d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { d = null; } return fillSave(d); })();
+function save() { S.t = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* 保存できなくても あそべる */ } if (typeof CLOUD !== 'undefined') CLOUD.queue(); }
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* なくても あそべる */ }
+function today() { const t = new Date(); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; }
+function bump(k, n = 1) { S.stats[k] = (S.stats[k] || 0) + n; }
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const app = () => document.getElementById('app');
+let cleanup = null; // 画面を かえる ときに 止める もの(ゲームの ループなど)
+function show(html, cls = '') {
+  if (cleanup) { try { cleanup(); } catch (e) { /* 止めそこねても 次の 画面へ */ } cleanup = null; }
+  const a = app();
+  a.className = cls;
+  a.innerHTML = html;
+  window.scrollTo(0, 0);
+  return a;
+}
+function shuffle(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pick = (a, rnd = Math.random) => a[Math.floor(rnd() * a.length)];
+
+function toast(msg, ms = 2200) {
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.classList.add('out'), ms); setTimeout(() => t.remove(), ms + 500);
+}
+// はい・いいえの 窓
+function ask(html, yes, no = 'やめる') {
+  return new Promise(res => {
+    const d = document.createElement('div'); d.className = 'modal';
+    d.innerHTML = `<div class="mbox">${html}<div class="row2">${no ? `<button class="btn" id="askN" data-noconfirm>${no}</button>` : ''}<button class="btn main" id="askY" data-noconfirm>${yes}</button></div></div>`;
+    document.body.appendChild(d);
+    const n = d.querySelector('#askN'); if (n) n.onclick = () => { d.remove(); res(false); };
+    d.querySelector('#askY').onclick = () => { d.remove(); res(true); };
+  });
+}
+
+// キャンバスの 舞台: 決まった 大きさ(W×H)の 絵を、箱に 入るだけ 大きく 出す
+function makeStage(box, W, H) {
+  const cv = document.createElement('canvas');
+  cv.className = 'gcv';
+  box.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  let scale = 1, dpr = 1;
+  const fit = () => {
+    const r = box.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    scale = Math.min(r.width / W, r.height / H);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.style.width = W * scale + 'px'; cv.style.height = H * scale + 'px';
+    cv.width = Math.round(W * scale * dpr); cv.height = Math.round(H * scale * dpr);
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box); fit();
+  const at = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+  return { cv, ctx, W, H, at, stop: () => ro.disconnect() };
+}
+// 毎フレーム 呼ぶ(dt は秒)。止める 関数を 返す
+function loop(fn) {
+  let id = 0, last = performance.now(), alive = true;
+  const step = t => { if (!alive) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t / 1000); if (alive) id = requestAnimationFrame(step); };
+  id = requestAnimationFrame(step);
+  return () => { alive = false; cancelAnimationFrame(id); };
+}
+function emoji(ctx, ch, x, y, size, rot = 0) {
+  ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot);
+  ctx.font = `${size}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#000'; ctx.globalAlpha = 1;
+  ctx.fillText(ch, 0, size * 0.05);
+  ctx.restore();
+}
+function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function label(ctx, text, x, y, size = 16, color = '#fff', align = 'center') {
+  ctx.save(); ctx.font = `800 ${size}px "M PLUS Rounded 1c", system-ui, sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.lineWidth = Math.max(3, size / 4); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineJoin = 'round'; ctx.strokeText(text, x, y);
+  ctx.fillStyle = color; ctx.fillText(text, x, y); ctx.restore();
+}
+// 画像を 読みこむ(同じ物は 使いまわす)
+const IMG = {};
+function loadImg(src) {
+  if (IMG[src]) return IMG[src];
+  const im = new Image(); im.decoding = 'async'; im.src = src;
+  IMG[src] = new Promise(res => { im.onload = () => res(im); im.onerror = () => res(null); });
+  return IMG[src];
+}
+// 画像を 黒い かげに した キャンバス(つりの 魚影 など)
+function shadowOf(im, alpha = 0.55) {
+  const c = document.createElement('canvas'); c.width = im.naturalWidth || 200; c.height = im.naturalHeight || 200;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = `rgba(10,30,50,${alpha})`; x.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+// ゲームの 画面の わく: 上に 名前と「やめる」、下に キャンバスの 箱
+function gameFrame(title, sub = '') {
+  show(`<div class="gwrap">
+    <div class="ghead"><button id="quit" class="btn sm">✕ やめる</button><b class="gtitle">${title}</b><span class="ghud" id="hud">${sub}</span></div>
+    <div class="ghint" id="ghint"></div>
+    <div class="gbox" id="gbox"></div>
+  </div>`, 'is-game');
+  return { box: $('#gbox'), hud: $('#hud'), hint: $('#ghint') };
+}
+function pickSize(box, p = [360, 480], l = [560, 320]) { const r = box.getBoundingClientRect(); return r.width > r.height * 1.15 ? l : p; }
+
+// ---------- ゲームの しくみ(画面を もたない。VR 版でも そのまま つかう)
+// データは data/data.js(tools/build-data.js が つくる)の window.SK
+const REGION = { asia: 'アジア', europe: 'ヨーロッパ', africa: 'アフリカ', namerica: '北アメリカ', samerica: '南アメリカ', oceania: 'オセアニア' };
+const REGION_ORDER = ['asia', 'europe', 'africa', 'namerica', 'samerica', 'oceania'];
+// あそびかたの 3つ: かり(けもの・鳥・は虫類・両生類)/ つり(魚・海の生き物)/ むしとり(虫・クモなど)
+const KIND = {
+  hunt: { name: 'つかまえる', icon: '🦁', verb: 'つかまえた', place: 'の 野山' },
+  fish: { name: 'つり', icon: '🎣', verb: 'つれた', place: 'の 水べ' },
+  bug: { name: 'むしとり', icon: '🦋', verb: 'つかまえた', place: 'の 草むら' },
+};
+const KIND_ORDER = ['hunt', 'fish', 'bug'];
+const GROUP = { kemono: 'けもの', tori: '鳥', hachu: 'は虫類・両生類', sakana: '魚・海の生き物', mushi: '虫' };
+const RANK_JA = { SPECIES: '', SUBSPECIES: '', GENUS: '属', FAMILY: '科', SUBFAMILY: '亜科' };
+
+const SP = window.SK.S.map(([id, ja, kind, g, env, size, place, fact, sci, rank, note], i) => ({ i, id, ja, kind, g, env, size, place, fact, sci, rank, note, img: `img/sp/${id}.webp`, nc: 0 }));
+const CN = window.SK.C.map(([c, ja, region, origin, src], i) => ({ i, c, ja, region, origin, src }));
+const CI = {}; CN.forEach(x => { CI[x.c] = x; });
+const LIVES = {}; // 国 → 生き物の番号
+for (const x of CN) { LIVES[x.c] = window.SK.L[x.c] || []; for (const s of LIVES[x.c]) SP[s].nc++; }
+const SP_ID = {}; SP.forEach(s => { SP_ID[s.id] = s; });
+
+const livesBy = (c, kind) => LIVES[c].filter(i => SP[i].kind === kind);
+const has = s => !!S.got[SP[s].id];
+function cStat(c) { const l = LIVES[c]; const have = l.filter(has).length; return { have, total: l.length, pct: l.length ? Math.floor(have * 100 / l.length) : (S.flags[c] ? 100 : 0) }; }
+const hasFlag = c => !!S.flags[c];
+const gotCount = () => SP.filter(s => S.got[s.id]).length;
+// 生き物が 1つも いない 国(データに 記録が ない)は、おとずれたら 国旗
+const emptyCountry = c => LIVES[c].length === 0;
+// ゲームで 出てくる 生き物を えらぶ: まだ もっていない 生き物が 出やすい(4回に3回)
+function chooseTarget(c, kind, rnd = Math.random) {
+  const list = livesBy(c, kind); if (!list.length) return null;
+  const notYet = list.filter(i => !has(i));
+  return notYet.length && rnd() < 0.75 ? pick(notYet, rnd) : pick(list, rnd);
+}
+// つかまえた → 記録。もどり値: { isNew, flag(この国の国旗を はじめて もらった), n }
+function awardCatch(c, s) {
+  const sp = SP[s]; const g = S.got[sp.id];
+  const isNew = !g;
+  if (g) g.n++; else S.got[sp.id] = { n: 1, d: today(), c };
+  if (!S.visit[c]) S.visit[c] = today();
+  bump('win'); bump('w_' + sp.kind);
+  let flag = false;
+  // 国旗: この国の 生き物を ぜんぶ もった時。べつの国で つかまえた 生き物で そろう 国も 国旗が もらえる
+  const newFlags = [];
+  if (isNew) for (const x of CN) if (!S.flags[x.c] && LIVES[x.c].length && LIVES[x.c].every(has)) { S.flags[x.c] = today(); newFlags.push(x.c); if (x.c === c) flag = true; }
+  save();
+  return { isNew, flag, newFlags, n: S.got[sp.id].n };
+}
+function awardVisitEmpty(c) {
+  if (!S.visit[c]) S.visit[c] = today();
+  const isNew = !S.flags[c];
+  if (isNew) S.flags[c] = today();
+  save();
+  return isNew;
+}
+function markPlay(c, kind) { if (!S.visit[c]) S.visit[c] = today(); bump('play'); bump('p_' + kind); save(); }
+function markMiss(kind) { bump('miss'); save(); }
+
+// ---------- 世界地図(ピンチで 拡大・縮小。遠い時は 大きい国の 国旗、近づくと 小さい国の 国旗も 出る)
+// 地図の 形は data/world.js(Natural Earth 50m を 平面に した物)
+const MAPV = { sel: null };
+function flagImg(c, cls = 'flag') { return `<img class="${cls}" src="flags/${c}.svg" alt="" draggable="false">`; }
+function mapScreen(selC) {
+  const W = window.WORLD;
+  const nFlag = Object.keys(S.flags).length, nGot = gotCount();
+  show(`<div class="mwrap">
+    <div class="mtop"><button id="back" class="btn sm" data-noconfirm>← タイトル</button>
+      <span class="mcount"><span>🏳️ ${nFlag}/${CN.length}</span><span>🐾 ${nGot}/${SP.length}</span></span>
+      <button id="zk" class="btn sm main" data-noconfirm>📖 ずかん</button></div>
+    <div class="mview" id="mv">
+      <svg id="msvg" aria-label="世界地図"><g id="mg">
+        ${W.other.map(d => `<path class="oth" d="${d}"/>`).join('')}
+        ${CN.map(x => W.c[x.c].d ? `<path data-c="${x.c}" class="cty ${S.flags[x.c] ? 'is-flag' : S.visit[x.c] ? 'is-visit' : ''}" d="${W.c[x.c].d}"/>` : '').join('')}
+      </g></svg>
+      <div class="pins" id="pins"></div>
+      <div class="zbtn"><button id="zin" aria-label="大きく" data-noconfirm>＋</button><button id="zout" aria-label="小さく" data-noconfirm>－</button></div>
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </div>`, 'is-map');
+  $('#back').onclick = () => titleScreen();
+  $('#zk').onclick = () => zukanTop();
+  const mv = $('#mv'), svg = $('#msvg'), g = $('#mg'), pinsEl = $('#pins');
+  let vw = 0, vh = 0, Z = 1, tx = 0, ty = 0, zMin = 1;
+  const pinEls = {};
+  const PW = 30, PH = 20; // 国旗ピンの 大きさ(画面の px)
+  // 面積の 大きい 国から ピンを 置く(大きい国が 先に 場所を とる)
+  const order = CN.map(x => x.c).sort((a, b) => W.c[b].a - W.c[a].a);
+  const size = () => { const r = mv.getBoundingClientRect(); vw = r.width; vh = r.height; zMin = Math.min(vw / W.W, vh / W.H) * 0.98; };
+  const clampView = () => {
+    Z = clamp(Z, zMin, zMin * 60);
+    const mw = W.W * Z, mh = W.H * Z;
+    tx = mw <= vw ? (vw - mw) / 2 : clamp(tx, vw - mw - vw * 0.3, vw * 0.3);
+    ty = mh <= vh ? (vh - mh) / 2 : clamp(ty, vh - mh - vh * 0.3, vh * 0.3);
+  };
+  let raf = 0;
+  const draw = () => { raf = 0; g.setAttribute('transform', `translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${Z.toFixed(4)})`); placePins(); };
+  const redraw = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  function placePins() {
+    const placed = [];
+    const z = Z / zMin; // 世界ぜんたいを 1 とした 倍率
+    const hit = (x, y) => placed.some(p => Math.abs(p[0] - x) < PW + 3 && Math.abs(p[1] - y) < PH + 3);
+    const want = new Set();
+    const sel = MAPV.sel;
+    if (sel) { const o = W.c[sel]; placed.push([o.x * Z + tx, o.y * Z + ty]); want.add(sel); }
+    // 日本は いつも 出す(じぶんの 国が すぐ 見つかるように)
+    if (sel !== 'jp') { const o = W.c.jp; placed.push([o.x * Z + tx, o.y * Z + ty]); want.add('jp'); }
+    for (const c of order) {
+      if (c === sel || c === 'jp') continue;
+      const o = W.c[c]; const x = o.x * Z + tx, y = o.y * Z + ty;
+      if (x < -PW || y < -PH || x > vw + PW || y > vh + PH) continue;
+      // 国の 大きさが 画面で ある程度 あるか、かなり 近づいた時に 出す
+      const big = Math.sqrt(Math.max(o.a, 0.004)) * Z >= 20;
+      if (!big && z < 9) continue;
+      if (hit(x, y)) continue;
+      placed.push([x, y]); want.add(c);
+    }
+    for (const c of Object.keys(pinEls)) if (!want.has(c)) { pinEls[c].remove(); delete pinEls[c]; }
+    for (const c of want) {
+      let el = pinEls[c];
+      if (!el) {
+        el = document.createElement('button'); el.className = 'pin'; el.dataset.c = c; el.setAttribute('aria-label', CI[c].ja); el.dataset.noconfirm = '';
+        el.innerHTML = flagImg(c) + (S.flags[c] ? '<i>★</i>' : '');
+        pinsEl.appendChild(el); pinEls[c] = el;
+      }
+      const o = W.c[c];
+      el.style.transform = `translate(${(o.x * Z + tx - PW / 2).toFixed(1)}px,${(o.y * Z + ty - PH / 2).toFixed(1)}px)`;
+      el.classList.toggle('is-sel', c === sel);
+    }
+  }
+  // ---- 指の うごき(1本=いどう、2本=拡大・縮小、ちょんと おす=国を えらぶ)
+  const pts = new Map(); let start = null, pinch = null, moved = false;
+  mv.addEventListener('pointerdown', e => {
+    if (e.target.closest('.sheet, .zbtn')) return;
+    mv.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, tx, ty, t: performance.now() }; moved = false; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), Z, tx, ty, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; moved = true; }
+  });
+  mv.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = mv.getBoundingClientRect();
+    if (pts.size >= 2 && pinch) {
+      const [a, b] = [...pts.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      const nz = clamp(pinch.Z * d / pinch.d, zMin, zMin * 60);
+      const wx = (pinch.cx - r.left - pinch.tx) / pinch.Z, wy = (pinch.cy - r.top - pinch.ty) / pinch.Z;
+      Z = nz; tx = cx - r.left - wx * Z; ty = cy - r.top - wy * Z; clampView(); redraw();
+    } else if (start) {
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.hypot(dx, dy) > 8) moved = true;
+      if (moved) { tx = start.tx + dx; ty = start.ty + dy; clampView(); redraw(); }
+    }
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pts.size === 0) {
+      if (!moved && start && e.type === 'pointerup') {
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const t = el && el.closest('[data-c]');
+        if (t) select(t.dataset.c); else select(null);
+      }
+      start = null; pinch = null; saveView();
+    } else if (pts.size === 1) { const [p] = [...pts.values()]; start = { x: p.x, y: p.y, tx, ty, t: 0 }; pinch = null; }
+  };
+  mv.addEventListener('pointerup', up); mv.addEventListener('pointercancel', up);
+  mv.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
+  function zoomAt(cx, cy, f) {
+    const r = mv.getBoundingClientRect(); const wx = (cx - r.left - tx) / Z, wy = (cy - r.top - ty) / Z;
+    Z = clamp(Z * f, zMin, zMin * 60); tx = cx - r.left - wx * Z; ty = cy - r.top - wy * Z; clampView(); redraw(); saveView();
+  }
+  const zc = f => { const r = mv.getBoundingClientRect(); zoomAt(r.left + vw / 2, r.top + vh / 2, f); SE.play('select'); };
+  $('#zin').onclick = () => zc(1.7); $('#zout').onclick = () => zc(1 / 1.7);
+  let svT = 0;
+  function saveView() { clearTimeout(svT); svT = setTimeout(() => { S.view = { z: Z / zMin, x: (vw / 2 - tx) / Z, y: (vh / 2 - ty) / Z }; try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* なくても よい */ } }, 400); }
+  // なめらかに 国へ 近づく
+  function flyTo(c, minZ) {
+    const o = W.c[c]; const b = o.b;
+    const want = clamp(Math.min(vw / ((b[2] - b[0]) * 3 + 1), vh / ((b[3] - b[1]) * 3 + 1)), zMin * (minZ || 1), zMin * 40);
+    const z0 = Z, x0 = tx, y0 = ty, z1 = Math.max(Z, want);
+    const ex = vw / 2 - o.x * z1, ey = vh * 0.36 - o.y * z1;
+    const t0 = performance.now();
+    const step = t => { const k = clamp((t - t0) / 600, 0, 1), e = k * (2 - k); Z = z0 + (z1 - z0) * e; tx = x0 + (ex - x0) * e; ty = y0 + (ey - y0) * e; clampView(); draw(); if (k < 1 && mv.isConnected) requestAnimationFrame(step); else saveView(); };
+    requestAnimationFrame(step);
+  }
+  function select(c) {
+    MAPV.sel = c;
+    $$('.cty.is-sel', g).forEach(p => p.classList.remove('is-sel'));
+    if (c) { const p = $(`.cty[data-c="${c}"]`, g); if (p) { p.classList.add('is-sel'); g.appendChild(p); } SE.play('select'); }
+    sheet(c); placePins();
+    // 国が 下の パネルに かくれたら 少し 上へ
+    if (c) { const o = W.c[c]; const y = o.y * Z + ty; const sh = $('#sheet').getBoundingClientRect().height; if (y > vh - sh - 20 || y < 30) { const t0 = performance.now(), y0 = ty, y1 = ty + (vh * 0.3 - y); const step = t => { const k = clamp((t - t0) / 350, 0, 1); ty = y0 + (y1 - y0) * k * (2 - k); clampView(); draw(); if (k < 1 && mv.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); } }
+  }
+  function sheet(c) {
+    const el = $('#sheet');
+    if (!c) { el.className = 'sheet is-hint'; el.innerHTML = '<p>国旗か 国を おしてね。2本の 指で 大きく できるよ</p>'; return; }
+    const x = CI[c], st = cStat(c);
+    const empty = emptyCountry(c);
+    el.className = 'sheet';
+    el.innerHTML = `<div class="shead">${flagImg(c, 'sflag')}<div class="sname"><b>${esc(x.ja)}</b><small>${REGION[x.region]}${S.flags[c] ? '・🏳️ 国旗 ゲット!' : ''}</small></div><button class="btn sm" id="sx" data-noconfirm aria-label="とじる">✕</button></div>
+      ${empty ? `<p class="snote">この 国の 生き物は、しらべた データに 見つからなかったよ。<br>おとずれると 国旗が もらえる!</p>
+        <button class="btn main big" id="visit" ${S.flags[c] ? 'disabled' : ''}>${S.flags[c] ? '🏳️ 国旗 ゲットずみ' : '✈️ この 国を おとずれる'}</button>`
+      : `<div class="sprog"><span>いきもの ${st.have}/${st.total}</span><div class="bar"><i style="width:${st.pct}%"></i></div><span>${st.pct}%</span></div>
+        <div class="kbtns">${KIND_ORDER.map(k => { const n = livesBy(c, k).length; const h = livesBy(c, k).filter(has).length; return `<button class="kbtn" data-k="${k}" ${n ? '' : 'disabled'} data-noconfirm><span class="ki">${KIND[k].icon}</span><b>${KIND[k].name}</b><small>${n ? `${h}/${n}` : 'いない'}</small></button>`; }).join('')}</div>`}
+      <button class="btn" id="cz" data-noconfirm>📖 ${esc(x.ja)}の ずかん</button>`;
+    $('#sx').onclick = () => select(null);
+    $('#cz').onclick = () => countryBook(c, () => mapScreen(c));
+    const v = $('#visit'); if (v) v.onclick = () => visitEmpty(c);
+    $$('.kbtn', el).forEach(b => { b.onclick = () => startGame(c, b.dataset.k); });
+  }
+  size();
+  if (selC && W.c[selC]) { Z = zMin * 2; const o = W.c[selC]; tx = vw / 2 - o.x * Z; ty = vh * 0.36 - o.y * Z; }
+  else if (S.view) { Z = zMin * S.view.z; tx = vw / 2 - S.view.x * Z; ty = vh / 2 - S.view.y * Z; }
+  else { const o = W.c.jp; Z = zMin * 2.2; tx = vw / 2 - o.x * Z; ty = vh * 0.4 - o.y * Z; }
+  clampView(); draw(); select(selC || null);
+  if (selC && W.c[selC]) flyTo(selC, 2);
+  const ro = new ResizeObserver(() => { const cx = (vw / 2 - tx) / Z, cy = (vh / 2 - ty) / Z, zr = Z / zMin; size(); Z = zMin * zr; tx = vw / 2 - cx * Z; ty = vh / 2 - cy * Z; clampView(); draw(); });
+  ro.observe(mv);
+  cleanup = () => ro.disconnect();
+  MAPV.flyTo = flyTo;
+}
+function visitEmpty(c) {
+  const isNew = awardVisitEmpty(c);
+  if (isNew) { SE.play('perfect'); flagGet([c], () => { checkAch(); mapScreen(c); }); }
+}
+
+// ---------- ミニゲーム 3つ(つかまえる・つり・むしとり)。どれも「合図を 見て おす」ので、運だけでは きまらない
+function startGame(c, kind) {
+  const s = chooseTarget(c, kind); if (s == null) return;
+  markPlay(c, kind);
+  const sp = SP[s];
+  const f = gameFrame(`${KIND[kind].icon} ${esc(CI[c].ja)}${KIND[kind].place}`);
+  const done = { over: false };
+  const win = () => { if (done.over) return; done.over = true; SE.play('clear'); setTimeout(() => catchResult(c, s, kind), 900); };
+  const lose = why => { if (done.over) return; done.over = true; SE.play('over'); markMiss(kind); setTimeout(() => missResult(c, kind, why), 900); };
+  $('#quit').onclick = () => mapScreen(c);
+  loadImg(sp.img).then(im => {
+    if (done.over || !f.box.isConnected) return;
+    const [W, H] = pickSize(f.box);
+    const st = makeStage(f.box, W, H);
+    const g = { st, im, sp, f, win, lose, done };
+    const stop = kind === 'fish' ? gameFish(g) : kind === 'bug' ? gameBug(g) : gameHunt(g);
+    cleanup = () => { stop(); st.stop(); };
+  });
+}
+// 絵の 大きさを そろえて かく(横向きの 向きも かえられる)
+function drawSp(ctx, im, x, y, size, flip = false, rot = 0, alpha = 1) {
+  if (!im) { emoji(ctx, '❓', x, y, size * 0.8); return; }
+  const r = (im.naturalWidth || im.width) / (im.naturalHeight || im.height) || 1;
+  const w = r >= 1 ? size : size * r, h = r >= 1 ? size / r : size;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, y); if (rot) ctx.rotate(rot); if (flip) ctx.scale(-1, 1); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+}
+function hearts(n, of) { return '💛'.repeat(n) + '🤍'.repeat(of - n); }
+function tapFx(list, x, y, color = '#fff') { list.push({ x, y, t: 0, color }); }
+function drawFx(ctx, list, dt) {
+  for (let i = list.length - 1; i >= 0; i--) {
+    const p = list[i]; p.t += dt; if (p.t > 0.45) { list.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = 1 - p.t / 0.45; ctx.strokeStyle = p.color; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(p.x, p.y, 14 + p.t * 90, 0, 7); ctx.stroke(); ctx.restore();
+  }
+}
+
+// ===== つり: うきが ぐっと しずんだら おす(2回)→ れんだで まきあげる
+function gameFish({ st, im, sp, f, win, lose }) {
+  const { ctx, W, H } = st;
+  const sea = sp.env.includes('umi');
+  const shadow = im ? shadowOf(im) : null;
+  const top = H * 0.24, bob = { x: W / 2, y: top + (H - top) * 0.32 };
+  const fishSize = Math.min(W, H) * 0.3;
+  let phase = 'wait', t = 0, hits = 0, miss = 0, gauge = 0, reelT = 0, msg = '', msgT = 0;
+  const fish = { x: W * 0.2, y: H * 0.8, vx: 30, tx: W * 0.7, ty: H * 0.75, near: 0 };
+  let next = 2 + Math.random() * 1.5; // 魚が うきに 来るまで
+  let nib = 0, nibT = 0, biteT = 0, dip = 0;
+  const fx = [];
+  const say = (m, s = 1.3) => { msg = m; msgT = s; };
+  const hint = h => { f.hint.textContent = h; };
+  hint('うきを 見ていてね。ぐっと しずんで「！」が 出たら おす!');
+  const hud = () => { f.hud.textContent = phase === 'reel' ? 'まきあげろ!' : `ひっかけ ${hits}/2　にげた ${miss}/3`; };
+  hud();
+  const flee = () => { fish.tx = Math.random() < 0.5 ? W * 0.1 : W * 0.9; fish.ty = H * (0.7 + Math.random() * 0.2); next = 1.6 + Math.random() * 1.2; nib = 0; phase = 'wait'; };
+  st.cv.addEventListener('pointerdown', e => {
+    const p = st.at(e); tapFx(fx, p.x, p.y);
+    if (phase === 'bite') {
+      hits++; SE.play('ok'); hud();
+      if (hits >= 2) { phase = 'reel'; reelT = 0; gauge = 25; hint('れんだで まきあげろ! メーターを いっぱいに しよう'); say('かかった!', 1); }
+      else { say('ひっかけた! もう1回!'); flee(); next = 1.2; }
+    } else if (phase === 'reel') {
+      gauge = Math.min(100, gauge + 8); SE.play('select');
+      if (gauge >= 100) { phase = 'win'; hud(); say(`${sp.ja}が つれた!`, 9); win(); }
+    } else if (phase === 'wait' || phase === 'nibble') {
+      say('まだだよ! うきが しずむまで まってね'); SE.play('ng'); flee();
+    }
+  });
+  const dbg = () => { window.GDBG = { game: 'fish', phase, cv: st.cv, W, H }; };
+  return loop((dt, now) => {
+    t += dt; msgT -= dt; dbg();
+    // 魚の うごき
+    if (phase === 'wait') {
+      next -= dt;
+      if (next <= 0) { fish.tx = bob.x + (fish.x < bob.x ? -fishSize * 0.35 : fishSize * 0.35); fish.ty = bob.y + fishSize * 0.35; }
+      const d = Math.hypot(fish.tx - fish.x, fish.ty - fish.y);
+      if (next <= 0 && d < 6) { phase = 'nibble'; nib = 0; nibT = 0.5; }
+      else if (next > 0 && d < 8) { fish.tx = W * (0.1 + Math.random() * 0.8); fish.ty = H * (0.62 + Math.random() * 0.3); }
+    } else if (phase === 'nibble') {
+      nibT -= dt;
+      if (nibT <= 0) { nib++; if (nib <= 2) { dip = 6; nibT = 0.7; SE.play('land'); } else { phase = 'bite'; biteT = 1.5; dip = 22; SE.play('start'); } }
+    } else if (phase === 'bite') {
+      biteT -= dt;
+      if (biteT <= 0) { miss++; hud(); SE.play('ng'); if (miss >= 3) { phase = 'lose'; say('にげられちゃった…', 9); lose('うきが しずんだ時に おそう'); } else { say('にげられた… つぎは すぐ おそう!'); flee(); } }
+    } else if (phase === 'reel') {
+      reelT += dt; gauge = Math.max(0, gauge - 9 * dt);
+      fish.tx = bob.x + Math.sin(t * 2.3) * W * 0.25; fish.ty = top + (H - top) * (0.95 - gauge / 100 * 0.6);
+      if (reelT > 12 && phase === 'reel') { phase = 'lose'; say('糸が のびきって にげられた…', 9); lose('れんだを がんばろう'); }
+    }
+    const sp2 = phase === 'reel' ? 160 : 70;
+    const dx = fish.tx - fish.x, dy = fish.ty - fish.y, d = Math.hypot(dx, dy);
+    if (d > 1) { const m = Math.min(d, sp2 * dt); fish.x += dx / d * m; fish.y += dy / d * m; if (Math.abs(dx) > 2) fish.vx = dx; }
+    dip = phase === 'bite' ? 22 : Math.max(0, dip - 30 * dt);
+    // ---- 絵
+    const gr = ctx.createLinearGradient(0, 0, 0, top);
+    gr.addColorStop(0, '#9fd8ff'); gr.addColorStop(1, '#e8f7ff'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, top);
+    if (sea) { ctx.fillStyle = '#e9d9a6'; ctx.fillRect(0, top - 18, W * 0.35, 18); }
+    else { ctx.fillStyle = '#7cc26a'; ctx.fillRect(0, top - 22, W, 22); emoji(ctx, '🌳', W * 0.82, top - 40, 50); emoji(ctx, '🌲', W * 0.93, top - 34, 40); }
+    const wg = ctx.createLinearGradient(0, top, 0, H);
+    if (sea) { wg.addColorStop(0, '#3fa6e0'); wg.addColorStop(1, '#0d4f8c'); } else { wg.addColorStop(0, '#6cc0c9'); wg.addColorStop(1, '#2b6f6a'); }
+    ctx.fillStyle = wg; ctx.fillRect(0, top, W, H - top);
+    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 6; i++) { const y = top + 18 + i * (H - top) / 6; ctx.beginPath(); for (let x = 0; x <= W; x += 12) ctx.lineTo(x, y + Math.sin(x / 30 + t * 1.5 + i) * 3); ctx.stroke(); }
+    emoji(ctx, '🧒', W * 0.16, top - 30, 40);
+    // 魚(かげ。つり上げる時は 本物)
+    if (phase === 'reel' || phase === 'win') drawSp(ctx, im, fish.x, fish.y, fishSize, fish.vx > 0, Math.sin(t * 9) * 0.15);
+    else if (shadow) drawSp(ctx, shadow, fish.x, fish.y, fishSize, fish.vx > 0, Math.sin(t * 6) * 0.05);
+    // 糸と うき
+    const by = bob.y + dip + Math.sin(t * 3) * 2;
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(W * 0.2, top - 55); ctx.quadraticCurveTo(W * 0.45, top - 70, bob.x, phase === 'reel' ? fish.y : by); ctx.stroke();
+    if (phase !== 'reel' && phase !== 'win') {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bob.x, by + 6, 11, 0, 7); ctx.fill();
+      ctx.fillStyle = '#e33'; ctx.beginPath(); ctx.arc(bob.x, by - 2, 11, Math.PI, 0); ctx.fill();
+      if (dip > 3) { ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(bob.x, bob.y + 6, 22 + dip, 7, 0, 0, 7); ctx.stroke(); }
+      if (phase === 'bite') label(ctx, '！', bob.x + 34, bob.y - 36, 56, '#ff3b3b');
+    }
+    if (phase === 'reel') {
+      const bx = W - 34, bh = H * 0.55, byy = H * 0.3;
+      ctx.fillStyle = 'rgba(0,0,0,.35)'; roundRect(ctx, bx, byy, 22, bh, 10); ctx.fill();
+      ctx.fillStyle = gauge > 70 ? '#ffd34d' : '#7cf07a'; roundRect(ctx, bx + 3, byy + 3 + (bh - 6) * (1 - gauge / 100), 16, (bh - 6) * gauge / 100, 8); ctx.fill();
+      label(ctx, 'タップ! タップ!', W / 2, H - 30, 26, '#ffe14d');
+    }
+    drawFx(ctx, fx, dt);
+    if (msgT > 0) label(ctx, msg, W / 2, top + 30, 20);
+  });
+}
+
+// ===== むしとり: ゆれている 草を おす → 花に とまった時に あみで つかまえる
+function gameBug({ st, im, sp, f, win, lose }) {
+  const { ctx, W, H } = st;
+  const land = W > H;
+  const bushes = (land ? [[0.18, 0.72], [0.4, 0.8], [0.62, 0.72], [0.84, 0.8]] : [[0.22, 0.62], [0.72, 0.6], [0.28, 0.85], [0.76, 0.86]]).map(([x, y]) => ({ x: x * W, y: y * H }));
+  const flowers = (land ? [[0.12, 0.38], [0.35, 0.3], [0.6, 0.42], [0.86, 0.32], [0.5, 0.62]] : [[0.2, 0.25], [0.75, 0.22], [0.5, 0.42], [0.18, 0.45], [0.82, 0.44]]).map(([x, y]) => ({ x: x * W, y: y * H, e: pick(['🌼', '🌸', '🌻', '🌺']) }));
+  const right = Math.floor(Math.random() * bushes.length);
+  const size = Math.min(W, H) * 0.24;
+  let phase = 'find', t = 0, msg = '', msgT = 0, limit = 30, shake = 0, wrong = 0;
+  const bug = { x: bushes[right].x, y: bushes[right].y, tx: 0, ty: 0, rest: 0, fly: 0, flip: false, target: null };
+  const net = { t: 9, x: 0, y: 0 };
+  const fx = [];
+  const say = (m, s = 1.3) => { msg = m; msgT = s; };
+  f.hint.textContent = 'がさがさ ゆれている 草を おしてみよう';
+  const hud = () => { f.hud.textContent = phase === 'chase' ? `のこり ${Math.ceil(limit)}びょう` : 'さがそう'; };
+  hud();
+  const goFlower = () => { const fl = pick(flowers.filter(x => x !== bug.target)); bug.target = fl; bug.tx = fl.x; bug.ty = fl.y - size * 0.25; bug.fly = 0; };
+  st.cv.addEventListener('pointerdown', e => {
+    const p = st.at(e); tapFx(fx, p.x, p.y);
+    if (phase === 'find') {
+      const i = bushes.findIndex(b => Math.hypot(b.x - p.x, b.y - p.y) < Math.min(W, H) * 0.16);
+      if (i < 0) return;
+      if (i === right) { phase = 'chase'; SE.play('start'); say(`${sp.ja}が 出てきた!`); f.hint.textContent = '花に とまって ✨ が 出たら チャンス! あみを ふろう'; goFlower(); hud(); }
+      else { wrong++; SE.play('ng'); say('ここには いないみたい'); shake = 0; }
+    } else if (phase === 'chase') {
+      if (net.t < 0.6) return; // あみは 1回ずつ
+      net.t = 0; net.x = p.x; net.y = p.y; SE.play('select');
+      const d = Math.hypot(bug.x - p.x, bug.y - p.y);
+      if (d < (bug.rest > 0 ? size * 0.75 : size * 0.5)) { phase = 'win'; say(`${sp.ja}を つかまえた!`, 9); win(); }
+      else if (bug.rest <= 0) say('とまった時が チャンスだよ', 1);
+    }
+  });
+  return loop((dt, now) => {
+    t += dt; msgT -= dt; net.t += dt; shake += dt;
+    window.GDBG = { game: 'bug', phase, cv: st.cv, W, H, bush: bushes[right], shaking: phase === 'find' && Math.sin(shake * Math.PI / 1.4) ** 6 > 0.3, bug: { x: bug.x, y: bug.y, rest: bug.rest } };
+    if (phase === 'chase') {
+      limit -= dt; if (Math.ceil(limit) !== Math.ceil(limit + dt)) hud();
+      if (limit <= 0) { phase = 'lose'; say('とんで いっちゃった…', 9); lose('花に とまった時に あみを ふろう'); }
+      if (bug.rest > 0) { bug.rest -= dt; if (bug.rest <= 0) goFlower(); }
+      else {
+        bug.fly += dt;
+        const dx = bug.tx - bug.x, dy = bug.ty - bug.y, d = Math.hypot(dx, dy);
+        const v = 120;
+        if (d < 4) { bug.rest = 2.2; SE.play('land'); }
+        else { const m = Math.min(d, v * dt); bug.x += dx / d * m + Math.sin(t * 7) * 0.8; bug.y += dy / d * m + Math.cos(t * 9) * 0.8; if (Math.abs(dx) > 1) bug.flip = dx > 0; }
+      }
+    }
+    // ---- 絵
+    const gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#bfe9ff'); gr.addColorStop(0.35, '#e6f8ff'); gr.addColorStop(0.36, '#9fdc7c'); gr.addColorStop(1, '#5fae4e');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    emoji(ctx, '☁️', W * 0.25 + Math.sin(t * 0.2) * 20, H * 0.08, 40); emoji(ctx, '☁️', W * 0.75, H * 0.12, 30);
+    for (const fl of flowers) { ctx.strokeStyle = '#3d8a35'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(fl.x, fl.y + 12); ctx.lineTo(fl.x, fl.y + 50); ctx.stroke(); emoji(ctx, fl.e, fl.x, fl.y, 40); }
+    bushes.forEach((b, i) => {
+      // 正しい 草は 1.4秒ごとに がさがさ ゆれる(まちがえるほど 大きく)
+      const k = phase === 'find' && i === right ? Math.max(0, Math.sin(shake * Math.PI / 1.4)) ** 6 * (1 + wrong * 0.5 + (shake > 8 ? 1 : 0)) : 0;
+      const wob = Math.sin(t * 30) * 0.12 * k;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(wob);
+      ctx.fillStyle = '#3f9a3a'; for (let j = -2; j <= 2; j++) { ctx.beginPath(); ctx.ellipse(j * 16, -10 - Math.abs(j) * -4, 26, 38, j * 0.25, 0, 7); ctx.fill(); }
+      ctx.fillStyle = '#58b94f'; for (let j = -1; j <= 1; j++) { ctx.beginPath(); ctx.ellipse(j * 18, -2, 20, 28, j * 0.3, 0, 7); ctx.fill(); }
+      ctx.restore();
+      if (k > 0.3) { label(ctx, 'がさ', b.x + 34, b.y - 44, 16, '#fff'); }
+    });
+    if (phase !== 'find') {
+      drawSp(ctx, im, bug.x, bug.y + (bug.rest > 0 ? 0 : Math.sin(t * 14) * 3), size, bug.flip);
+      if (bug.rest > 0 && phase === 'chase') { emoji(ctx, '✨', bug.x + size * 0.45, bug.y - size * 0.45, 26); ctx.strokeStyle = 'rgba(255,240,80,.9)'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.arc(bug.x, bug.y, size * 0.7, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    }
+    if (net.t < 0.35) { const k = net.t / 0.35; ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(net.x, net.y, size * 0.5, 0, 7); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fill(); ctx.restore(); emoji(ctx, '🥅', net.x, net.y - size * 0.55, 34); }
+    drawFx(ctx, fx, dt);
+    if (msgT > 0) label(ctx, msg, W / 2, H * 0.08 + 26, 20);
+  });
+}
+
+// ===== つかまえる: 休んで いる時に あみを なげる(2回)。鳥は 木に とまった時
+function gameHunt({ st, im, sp, f, win, lose }) {
+  const { ctx, W, H } = st;
+  const bird = sp.g === 'tori', slow = sp.g === 'hachu';
+  const ground = H * 0.62;
+  const size = Math.min(W, H) * (bird ? 0.24 : 0.3);
+  const perches = bird ? [{ x: W * 0.18, y: H * 0.3 }, { x: W * 0.82, y: H * 0.26 }, { x: W * 0.5, y: H * 0.5 }] : null;
+  let phase = 'play', t = 0, hits = 0, msg = '', msgT = 0, limit = 35, boost = 0;
+  const an = { x: W * 0.8, y: bird ? H * 0.2 : ground + size * 0.25, tx: W * 0.3, ty: 0, rest: 0, move: 0, flip: false };
+  an.ty = an.y;
+  const nets = [], fx = [];
+  const say = (m, s = 1.3) => { msg = m; msgT = s; };
+  f.hint.textContent = bird ? '木に とまって 💤 が 出たら チャンス! タップで あみを なげよう' : 'とまって 💤 休んでいる時が チャンス! タップで あみを なげよう';
+  const hud = () => { f.hud.textContent = `${hearts(hits, 2)}　のこり ${Math.ceil(Math.max(0, limit))}びょう`; };
+  hud();
+  const nextMove = () => {
+    an.move = 1.6 + Math.random() * 1.2;
+    if (bird) { const p = Math.random() < 0.75 ? pick(perches) : { x: W * (0.15 + Math.random() * 0.7), y: H * (0.12 + Math.random() * 0.25) }; an.tx = p.x; an.ty = p.y - size * 0.3; an.perch = perches.includes(p); }
+    else { an.tx = W * (0.12 + Math.random() * 0.76); an.ty = ground + size * (0.05 + Math.random() * 0.35); }
+  };
+  nextMove();
+  const me = { x: W / 2, y: H - 30 };
+  st.cv.addEventListener('pointerdown', e => {
+    if (phase !== 'play') return;
+    if (nets.some(n => n.t < 0.6)) return; // あみは 1つずつ(連打では とれない)
+    const p = st.at(e); tapFx(fx, p.x, p.y);
+    nets.push({ x0: me.x, y0: me.y, x: p.x, y: p.y, t: 0, done: false }); SE.play('select');
+  });
+  return loop((dt, now) => {
+    t += dt; msgT -= dt;
+    window.GDBG = { game: 'hunt', phase, cv: st.cv, W, H, an: { x: an.x, y: an.y, rest: an.rest } };
+    if (phase === 'play') {
+      limit -= dt; if (Math.ceil(limit) !== Math.ceil(limit + dt)) hud();
+      if (limit <= 0) { phase = 'lose'; say('にげられちゃった…', 9); lose('休んでいる時に あみを なげよう'); }
+      boost = Math.max(0, boost - dt);
+      if (an.rest > 0) { an.rest -= dt; if (an.rest <= 0) nextMove(); }
+      else {
+        const dx = an.tx - an.x, dy = an.ty - an.y, d = Math.hypot(dx, dy);
+        const v = (bird ? 150 : slow ? 70 : 120) * (boost > 0 ? 1.6 : 1);
+        if (d < 4) { an.move -= 0; if (bird ? an.perch : Math.random() < 0.6) { an.rest = boost > 0 ? 1.4 : 2.2; } else nextMove(); }
+        else { const m = Math.min(d, v * dt); an.x += dx / d * m; an.y += dy / d * m; if (Math.abs(dx) > 1) an.flip = dx > 0; }
+      }
+    }
+    for (const n of nets) {
+      n.t += dt;
+      if (!n.done && n.t >= 0.3) {
+        n.done = true;
+        if (phase === 'play' && Math.hypot(an.x - n.x, an.y - n.y) < size * (an.rest > 0 ? 0.6 : 0.32)) { // 休んで いる時は 大きく あたる
+          hits++; hud(); SE.play('ok');
+          if (hits >= 2) { phase = 'win'; say(`${sp.ja}と なかよしに なった!`, 9); win(); }
+          else { say('あみに かかった! もう1回!'); an.rest = 0; boost = 2.5; nextMove(); }
+        }
+      }
+    }
+    for (let i = nets.length - 1; i >= 0; i--) if (nets[i].t > 0.7) nets.splice(i, 1);
+    // ---- 絵
+    const gr = ctx.createLinearGradient(0, 0, 0, ground); gr.addColorStop(0, '#8fd3ff'); gr.addColorStop(1, '#fff3c9'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, ground);
+    ctx.fillStyle = '#f6d36b'; ctx.beginPath(); ctx.arc(W * 0.85, H * 0.1, 20, 0, 7); ctx.fill();
+    ctx.fillStyle = '#a7c96a'; ctx.beginPath(); ctx.moveTo(0, ground); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, ground - 20 - Math.sin(x / 70) * 14); ctx.lineTo(W, ground); ctx.fill();
+    const gg = ctx.createLinearGradient(0, ground, 0, H); gg.addColorStop(0, '#b6d77a'); gg.addColorStop(1, '#7fb050'); ctx.fillStyle = gg; ctx.fillRect(0, ground, W, H - ground);
+    if (bird) for (const p of perches) { ctx.strokeStyle = '#7a5230'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(p.x < W / 2 ? 0 : W, p.y + 10); ctx.lineTo(p.x + (p.x < W / 2 ? 40 : -40), p.y + 4); if (p.x > W * 0.3 && p.x < W * 0.7) { ctx.moveTo(p.x - 50, p.y + 6); ctx.lineTo(p.x + 50, p.y + 6); } ctx.stroke(); emoji(ctx, '🍃', p.x + (p.x < W / 2 ? 46 : -46), p.y - 4, 22); }
+    else { emoji(ctx, '🌳', W * 0.08, ground - 30, 70); emoji(ctx, '🪨', W * 0.9, ground + 6, 40); }
+    for (let i = 0; i < 8; i++) emoji(ctx, '🌱', (i * 97 + 30) % W, ground + 30 + (i * 53) % (H - ground - 60), 18);
+    const bob = an.rest > 0 ? Math.sin(t * 2) * 2 : Math.abs(Math.sin(t * (bird ? 16 : 10))) * -6;
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; if (!bird) { ctx.beginPath(); ctx.ellipse(an.x, an.y + size * 0.42, size * 0.4, 8, 0, 0, 7); ctx.fill(); }
+    drawSp(ctx, im, an.x, an.y + bob, size, an.flip);
+    if (an.rest > 0 && phase === 'play') { label(ctx, '💤', an.x + size * 0.4, an.y - size * 0.5 - Math.sin(t * 3) * 4, 26); ctx.strokeStyle = 'rgba(255,240,80,.9)'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.arc(an.x, an.y, size * 0.65, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    emoji(ctx, '🧒', me.x, me.y - 6, 42);
+    for (const n of nets) {
+      const k = Math.min(1, n.t / 0.3), x = n.x0 + (n.x - n.x0) * k, y = n.y0 + (n.y - n.y0) * k - Math.sin(k * Math.PI) * 60;
+      if (!n.done) emoji(ctx, '🥅', x, y, 30, k * 6);
+      else { const a = 1 - (n.t - 0.3) / 0.4; ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(n.x, n.y, size * 0.6, 0, 7); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fill(); ctx.restore(); }
+    }
+    drawFx(ctx, fx, dt);
+    if (msgT > 0) label(ctx, msg, W / 2, H * 0.08 + 22, 20);
+  });
+}
+
+// ===== けっか
+function catchResult(c, s, kind) {
+  const sp = SP[s];
+  const r = awardCatch(c, s);
+  show(`<div class="result">
+    <p class="say">${r.isNew ? '🆕 はじめて!' : `${r.n}回め`}</p>
+    <div class="rimg ${r.isNew ? 'is-new' : ''}"><img src="${sp.img}" alt=""></div>
+    <div class="rtext"><h2>${esc(sp.ja)}</h2>
+    <p class="kn">${esc(CI[c].ja)}で ${KIND[kind].verb}! (${GROUP[sp.g]})</p>
+    <p class="rfact">${esc(sp.fact)}</p></div>
+    <div class="row3"><button class="btn" id="again" data-noconfirm>${KIND[kind].icon}<br>もう1回</button><button class="btn" id="tozk" data-noconfirm>📖<br>ずかん</button><button class="btn main" id="tomap" data-noconfirm>🗺️<br>地図へ</button></div>
+  </div>`, 'is-page');
+  SE.play(r.isNew ? 'perfect' : 'ok');
+  $('#again').onclick = () => startGame(c, kind);
+  $('#tomap').onclick = () => mapScreen(c);
+  $('#tozk').onclick = () => countryBook(c, () => mapScreen(c));
+  if (r.newFlags.length) setTimeout(() => flagGet(r.newFlags, checkAch), 700); else checkAch();
+}
+function missResult(c, kind, why) {
+  show(`<div class="result">
+    <p class="say">ざんねん…</p><div class="hicon">💨</div>
+    <p>コツ: ${esc(why)}</p>
+    <div class="row2"><button class="btn main" id="again" data-noconfirm>${KIND[kind].icon} もう1回</button><button class="btn" id="tomap" data-noconfirm>🗺️ 地図へ</button></div>
+  </div>`, 'is-page');
+  $('#again').onclick = () => startGame(c, kind);
+  $('#tomap').onclick = () => mapScreen(c);
+}
+// 国旗ゲットの 窓(つづけて 何まいでも)
+function flagGet(list, after) {
+  const c = list[0];
+  const d = document.createElement('div'); d.className = 'modal';
+  d.innerHTML = `<div class="mbox fget"><p class="say">🏳️ 国旗 ゲット!</p>${flagImg(c, 'bigflag')}<b class="fname">${esc(CI[c].ja)}</b>
+    <p class="kn">${emptyCountry(c) ? 'この 国を おとずれた!' : 'この 国の 生き物を ぜんぶ あつめた!'}</p>
+    <p class="forigin">${esc(CI[c].origin)}</p><button class="btn main" id="fok" data-noconfirm>やったね!</button></div>`;
+  document.body.appendChild(d);
+  SE.play('star');
+  d.querySelector('#fok').onclick = () => { d.remove(); if (list.length > 1) flagGet(list.slice(1), after); else if (after) after(); };
+}
+
+// ---------- ずかん(いろいろ図鑑の 本だな・カード・くわしく の かたちを 使う)
+// 国の ずかん(本だな → 1冊ずつ)/ 生き物 ぜんぶ / 国旗の ずかん
+const ZK = { tab: 'cty', region: 'asia', group: 'all', kind: 'all' };
+const coverColor = c => { let h = 0; for (const ch of c) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 55% 42%)`; };
+const spCard = (s, no) => {
+  const got = has(s); const sp = SP[s];
+  return `<button class="card ${got ? '' : 'is-lock'}" data-s="${s}" data-noconfirm><div class="ph"><img src="${sp.img}" alt="" loading="lazy" draggable="false"></div><div class="no">No.${no}</div><div class="nm">${got ? esc(sp.ja) : '？？？'}</div></button>`;
+};
+function zkHead(title, sub = '') {
+  return `<div class="zhead"><button id="back" class="hb" data-noconfirm aria-label="もどる">←</button><b>${title}</b><span class="zsub">${sub}</span></div>`;
+}
+function zukanTop(back = () => mapScreen(MAPV.sel)) {
+  const tabs = [['cty', '🌍 国'], ['sp', '🐾 生き物'], ['flag', '🏳️ 国旗']];
+  const nFlag = Object.keys(S.flags).length;
+  show(`<div class="zwrap">${zkHead('📖 ずかん', `🐾 ${gotCount()}/${SP.length}　🏳️ ${nFlag}/${CN.length}`)}
+    <div class="ztabs">${tabs.map(([k, n]) => `<button class="ztab ${ZK.tab === k ? 'on' : ''}" data-t="${k}" data-noconfirm>${n}</button>`).join('')}</div>
+    <div class="chips" id="chips"></div>
+    <div class="zbody" id="zb"></div></div>`, 'is-zukan');
+  $('#back').onclick = back;
+  $$('.ztab').forEach(b => { b.onclick = () => { ZK.tab = b.dataset.t; SE.play('select'); zukanTop(back); }; });
+  const chips = $('#chips'), zb = $('#zb');
+  const again = () => zukanTop(back);
+  if (ZK.tab === 'cty' || ZK.tab === 'flag') {
+    chips.innerHTML = REGION_ORDER.map(r => `<button class="chip ${ZK.region === r ? 'on' : ''}" data-r="${r}" data-noconfirm>${REGION[r]}</button>`).join('');
+    $$('.chip', chips).forEach(b => { b.onclick = () => { ZK.region = b.dataset.r; SE.play('select'); again(); }; });
+    const list = CN.filter(x => x.region === ZK.region);
+    if (ZK.tab === 'cty') {
+      zb.innerHTML = `<div class="shelf">${list.map(x => { const st = cStat(x.c); return `<button class="book ${S.flags[x.c] ? 'is-done' : ''}" data-c="${x.c}" style="background:${coverColor(x.c)}" data-noconfirm>${flagImg(x.c, 'bflag')}<b>${esc(x.ja)}</b><span class="cnt">${emptyCountry(x.c) ? (S.flags[x.c] ? 'おとずれた!' : '生き物 0') : `${st.have}/${st.total}`}</span><div class="bbar"><i style="width:${st.pct}%"></i></div>${S.flags[x.c] ? '<span class="crown">🏳️</span>' : ''}</button>`; }).join('')}</div>`;
+      $$('.book', zb).forEach(b => { b.onclick = () => { SE.play('select'); countryBook(b.dataset.c, again); }; });
+    } else {
+      zb.innerHTML = `<p class="count">${REGION[ZK.region]}の 国旗 ${list.filter(x => S.flags[x.c]).length}/${list.length}</p><div class="fgrid">${list.map(x => `<button class="fcard ${S.flags[x.c] ? '' : 'is-lock'}" data-c="${x.c}" data-noconfirm>${flagImg(x.c, 'fimg')}<span>${S.flags[x.c] ? esc(x.ja) : '？？？'}</span></button>`).join('')}</div>`;
+      $$('.fcard', zb).forEach(b => { b.onclick = () => { SE.play('select'); flagDetail(b.dataset.c, again); }; });
+    }
+  } else {
+    const groups = [['all', 'ぜんぶ'], ['kemono', 'けもの'], ['tori', '鳥'], ['hachu', 'は虫類・両生類'], ['sakana', '魚・海'], ['mushi', '虫']];
+    chips.innerHTML = groups.map(([k, n]) => `<button class="chip ${ZK.group === k ? 'on' : ''}" data-g="${k}" data-noconfirm>${n}</button>`).join('');
+    $$('.chip', chips).forEach(b => { b.onclick = () => { ZK.group = b.dataset.g; SE.play('select'); again(); }; });
+    const list = SP.filter(s => ZK.group === 'all' || s.g === ZK.group).map(s => s.i);
+    zb.innerHTML = `<p class="count">${list.filter(has).length}/${list.length}</p><div class="grid">${list.map((s, i) => spCard(s, i + 1)).join('')}</div>`;
+    $$('.card', zb).forEach(b => { b.onclick = () => { SE.play('select'); spDetail(+b.dataset.s, list, again); }; });
+  }
+}
+function countryBook(c, back) {
+  const x = CI[c], st = cStat(c);
+  const all = LIVES[c];
+  const list = all.filter(s => ZK.kind === 'all' || SP[s].kind === ZK.kind);
+  show(`<div class="zwrap">${zkHead(`${flagImg(c, 'hflag')}${esc(x.ja)}の ずかん`, REGION[x.region])}
+    <div class="zbody">
+      <div class="cbhead"><button class="cflag ${S.flags[c] ? '' : 'is-lock'}" id="cf" data-noconfirm>${flagImg(c, 'fimg')}<small>${S.flags[c] ? '🏳️ ゲット!' : '国旗'}</small></button>
+        <div class="cbst"><b>コンプ ${st.pct}%</b><div class="bar"><i style="width:${st.pct}%"></i></div><small>${emptyCountry(c) ? 'この 国は 生き物の データが ないので、おとずれたら 国旗' : `${st.have}/${st.total}しゅるい。ぜんぶ あつめると 国旗が もらえる`}</small></div></div>
+      <div class="chips">${[['all', 'ぜんぶ'], ...KIND_ORDER.map(k => [k, KIND[k].icon + KIND[k].name])].map(([k, n]) => `<button class="chip ${ZK.kind === k ? 'on' : ''}" data-k="${k}" data-noconfirm>${n} ${k === 'all' ? all.length : livesBy(c, k).length}</button>`).join('')}</div>
+      <div class="grid">${list.map(s => spCard(s, all.indexOf(s) + 1)).join('')}</div>
+      <button class="btn main" id="go" data-noconfirm>🗺️ 地図で ${esc(x.ja)}へ</button>
+    </div></div>`, 'is-zukan');
+  $('#back').onclick = back;
+  $('#go').onclick = () => mapScreen(c);
+  $('#cf').onclick = () => flagDetail(c, () => countryBook(c, back));
+  $$('.chip').forEach(b => { b.onclick = () => { ZK.kind = b.dataset.k; SE.play('select'); countryBook(c, back); }; });
+  $$('.card').forEach(b => { b.onclick = () => { SE.play('select'); spDetail(+b.dataset.s, list, () => countryBook(c, back)); }; });
+}
+// 生き物 1しゅるいの くわしく
+function spDetail(s, list, back) {
+  const sp = SP[s], got = has(s), g = S.got[sp.id];
+  const i = list.indexOf(s);
+  const where = CN.filter(x => LIVES[x.c].includes(s));
+  const unit = RANK_JA[sp.rank] ? `(${sp.rank === 'GENUS' ? 'なかま=属' : sp.rank === 'FAMILY' ? 'なかま=科' : 'なかま'}で しらべた)` : '';
+  show(`<div class="zwrap">${zkHead(got ? esc(sp.ja) : '？？？', `${i + 1}/${list.length}`)}
+    <div class="zbody"><div class="detail">
+      <div class="dph ${got ? '' : 'is-lock'}"><img src="${sp.img}" alt="" draggable="false"></div>
+      <p class="no">${GROUP[sp.g]}・${KIND[sp.kind].icon}${KIND[sp.kind].name}</p>
+      <h2>${got ? esc(sp.ja) : '？？？'}</h2>
+      ${got ? `<div class="memo"><p>${esc(sp.fact)}</p>
+        <p class="dinfo">📏 大きさ: ${esc(sp.size)}<br>🏞️ すんでいる所: ${esc(sp.place)}<br><span data-nofuri>🔬 ${esc(sp.sci)}</span> ${unit}${sp.note ? `<br>📝 ${esc(sp.note)}` : ''}</p>
+        <p class="dinfo">🎉 はじめて: ${esc(g.d)}(${esc(CI[g.c] ? CI[g.c].ja : '')})・${g.n}回</p></div>`
+      : `<div class="memo"><p>まだ 見つけていない。下の 国で さがしてみよう!</p></div>`}
+      <p class="wh">🌍 すんでいる国 ${where.length}か国</p>
+      <div class="wflags">${where.map(x => `<button class="wf ${S.flags[x.c] ? 'is-flag' : ''}" data-c="${x.c}" data-noconfirm title="${esc(x.ja)}">${flagImg(x.c, 'fimg')}<span>${esc(x.ja)}</span></button>`).join('')}</div>
+      <div class="nav"><button id="prev" data-noconfirm ${i <= 0 ? 'disabled' : ''}>← まえ</button><button id="next" data-noconfirm ${i >= list.length - 1 ? 'disabled' : ''}>つぎ →</button></div>
+    </div></div></div>`, 'is-zukan');
+  $('#back').onclick = back;
+  $('#prev').onclick = () => { if (i > 0) spDetail(list[i - 1], list, back); };
+  $('#next').onclick = () => { if (i < list.length - 1) spDetail(list[i + 1], list, back); };
+  $$('.wf').forEach(b => { b.onclick = () => { SE.play('select'); countryBook(b.dataset.c, () => spDetail(s, list, back)); }; });
+  if (got && !S.seen[sp.id]) { S.seen[sp.id] = 1; save(); }
+}
+function flagDetail(c, back) {
+  const x = CI[c], got = hasFlag(c), st = cStat(c);
+  show(`<div class="zwrap">${zkHead(`🏳️ ${esc(x.ja)}の 国旗`, REGION[x.region])}
+    <div class="zbody"><div class="detail">
+      <div class="dflag ${got ? '' : 'is-lock'}">${flagImg(c, 'fimg')}</div>
+      <h2>${esc(x.ja)}</h2>
+      ${got ? `<p class="dt">🎉 ${esc(S.flags[c])} に ゲット</p><div class="memo"><b>国旗の ゆらい</b><p>${esc(x.origin)}</p><p class="src">出典: Wikipedia「<span data-nofuri>${esc(x.src)}</span>」</p></div>`
+      : `<div class="memo"><p>${emptyCountry(c) ? 'この 国を おとずれると もらえる!' : `この 国の 生き物を ぜんぶ あつめると もらえる!(いま ${st.have}/${st.total})`}</p><p>もらうと、国旗の ゆらいが 読めるよ。</p></div>`}
+      <div class="row2"><button class="btn" id="cb" data-noconfirm>📖 この国の ずかん</button><button class="btn main" id="go" data-noconfirm>🗺️ 地図で 見る</button></div>
+    </div></div></div>`, 'is-zukan');
+  $('#back').onclick = back;
+  $('#go').onclick = () => mapScreen(c);
+  $('#cb').onclick = () => countryBook(c, () => flagDetail(c, back));
+}
+
+// ---------- 画面: タイトル・あそびかた・じっせき・データについて
+const TITLE = 'せかい いきもの たんけん';
+function titleScreen() {
+  const nFlag = Object.keys(S.flags).length, nGot = gotCount();
+  show(`<div class="title">
+    <div class="tools" data-furi-slot></div>
+    <div class="logo">🌏</div>
+    <h1>せかい いきもの たんけん</h1>
+    <p class="lead">世界の 国を えらんで、その国に 本当に いる 生き物を あつめよう!</p>
+    <p class="prog">🐾 ${nGot}/${SP.length}しゅるい　🏳️ 国旗 ${nFlag}/${CN.length}</p>
+    <button class="btn main big" id="go" data-noconfirm>🗺️ 世界地図へ</button>
+    <div class="row2"><button class="btn" id="zk" data-noconfirm>📖 ずかん</button><button class="btn" id="ach" data-noconfirm>🏅 じっせき</button></div>
+    <div class="row2"><button class="btn" id="how" data-noconfirm>❓ あそびかた</button><button class="btn" id="keep" data-noconfirm>${S.id ? '☁️ ID ほぞん中' : '☁️ きろくの ほぞん'}</button></div>
+    <p class="tlinks"><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
+  </div>`, 'is-page');
+  $('#go').onclick = () => { SE.play('start'); mapScreen(); };
+  $('#zk').onclick = () => zukanTop(() => titleScreen());
+  $('#ach').onclick = () => achScreen();
+  $('#how').onclick = () => howScreen();
+  $('#keep').onclick = () => keepScreen();
+  $('#upd').onclick = e => { e.preventDefault(); appUpdate(); };
+  $('#about').onclick = e => { e.preventDefault(); aboutScreen(); };
+}
+function howScreen() {
+  show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>あそびかた</b></div>
+    <div class="howto">
+      <p>🗺️ 世界地図を 2本の 指で 広げたり ちぢめたり できる。近づくと 小さい国の 国旗も 出てくるよ。</p>
+      <p>👆 国旗か 国を おすと、その国が 光る。「つかまえる・つり・むしとり」から えらぼう。</p>
+      <p>🦁 <b>つかまえる</b>: 生き物が 止まって 💤 休んだら チャンス。タップで あみを なげる。2回 かかれば なかよし!</p>
+      <p>🎣 <b>つり</b>: うきが ぐっと しずんで「！」が 出たら おす。2回 ひっかけたら、れんだで まきあげる。</p>
+      <p>🦋 <b>むしとり</b>: がさがさ ゆれる 草を おして、虫が 花に とまったら あみで タップ。</p>
+      <p>🏳️ その国の 生き物を ぜんぶ あつめると、国旗が もらえる。国旗の ずかんで 国旗の ゆらいが 読めるよ。</p>
+      <p>🌍 生き物は、その国で 本当に 見つかった 記録が ある物だけ 出てくる。だから 国によって 数が ちがう。それが その国の こせい!</p>
+    </div>`, 'is-page');
+  $('#back').onclick = () => titleScreen();
+}
+function aboutScreen() {
+  show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>データに ついて</b></div>
+    <div class="howto">
+      <p>🌍 <b>どの国に いるか</b>: GBIF(地球規模生物多様性情報機構)の 記録を 2026年12月に しらべた。1970年より 後の、その国の 野外の 記録が 3つ以上 ある 生き物を「その国に いる」と した。動物園・水族館の 記録は 数えない。</p>
+      <p>🔬 名前は 種で しらべた。「カミキリムシ」のように なかまの 名前の 物は、日本で その名前で よばれる 代表の 種や 属・科で しらべた。</p>
+      <p>🐮 家畜・ペットの 品種と、ぜつめつした 生き物は 入れていない。</p>
+      <p>🖼️ 生き物の 絵: いらすとや</p>
+      <p>🏳️ 国旗と ゆらい: Wikipedia(英語版「Flag of 〜」)と Wikimedia Commons</p>
+      <p>🗺️ 地図: Natural Earth</p>
+      <p class="kn">国は 日本が みとめている 195か国と 日本・北朝鮮の 197か国(外務省の 一覧)。</p>
+    </div>`, 'is-page');
+  $('#back').onclick = () => titleScreen();
+}
+// ===== じっせき [id, 絵, 名前, とりかた, 条件]
+const nFlags = () => Object.keys(S.flags).length;
+const nVisit = () => Object.keys(S.visit).length;
+const gotIn = g => SP.filter(s => s.g === g && S.got[s.id]).length;
+const flagsIn = r => CN.filter(x => x.region === r && S.flags[x.c]).length;
+const visitIn = r => CN.filter(x => x.region === r && S.visit[x.c]).length;
+const ACH = [
+  ['g1', '🐾', 'はじめての 生き物', '生き物を 1しゅるい あつめる', () => gotCount() >= 1],
+  ['g10', '🐾', 'いきもの はかせ 見ならい', '10しゅるい あつめる', () => gotCount() >= 10],
+  ['g30', '🐾', 'いきもの はかせ', '30しゅるい あつめる', () => gotCount() >= 30],
+  ['g60', '🦉', 'いきもの 大はかせ', '60しゅるい あつめる', () => gotCount() >= 60],
+  ['g100', '🦉', '100しゅるい たっせい', '100しゅるい あつめる', () => gotCount() >= 100],
+  ['g200', '🌟', '200しゅるい たっせい', '200しゅるい あつめる', () => gotCount() >= 200],
+  ['g400', '🌟', '400しゅるい たっせい', '400しゅるい あつめる', () => gotCount() >= 400],
+  ['gall', '👑', 'せかい いきもの マスター', 'ぜんぶの 生き物を あつめる', () => gotCount() >= SP.length],
+  ['f1', '🏳️', 'はじめての 国旗', '国旗を 1まい もらう', () => nFlags() >= 1],
+  ['f5', '🏳️', '国旗 コレクター', '国旗を 5まい もらう', () => nFlags() >= 5],
+  ['f20', '🎌', '国旗 はかせ', '国旗を 20まい もらう', () => nFlags() >= 20],
+  ['f50', '🎌', '国旗 大はかせ', '国旗を 50まい もらう', () => nFlags() >= 50],
+  ['f100', '🏆', '国旗 100まい', '国旗を 100まい もらう', () => nFlags() >= 100],
+  ['fall', '👑', 'せかいの 国旗 ぜんぶ', '197まい ぜんぶ もらう', () => nFlags() >= CN.length],
+  ['v10', '✈️', 'たびびと', '10か国を おとずれる', () => nVisit() >= 10],
+  ['v30', '✈️', 'せかい りょこう', '30か国を おとずれる', () => nVisit() >= 30],
+  ['v100', '🧭', 'たんけん家', '100か国を おとずれる', () => nVisit() >= 100],
+  ['vreg', '🌏', 'せかい 一周', '6つの 地いき ぜんぶで 国を おとずれる', () => REGION_ORDER.every(r => visitIn(r) > 0)],
+  ['freg', '🌈', '6大陸の 国旗', '6つの 地いき ぜんぶで 国旗を もらう', () => REGION_ORDER.every(r => flagsIn(r) > 0)],
+  ['jp', '🗾', 'ふるさとの 国旗', '日本の 国旗を もらう', () => !!S.flags.jp],
+  ['kemono10', '🦁', 'けもの なかよし', 'けものを 10しゅるい あつめる', () => gotIn('kemono') >= 10],
+  ['tori10', '🦅', 'とりの ともだち', '鳥を 10しゅるい あつめる', () => gotIn('tori') >= 10],
+  ['hachu10', '🦎', 'は虫類 はかせ', 'は虫類・両生類を 10しゅるい あつめる', () => gotIn('hachu') >= 10],
+  ['sakana10', '🐟', 'つり名人', '魚・海の 生き物を 10しゅるい あつめる', () => gotIn('sakana') >= 10],
+  ['mushi10', '🐞', 'むしとり名人', '虫を 10しゅるい あつめる', () => gotIn('mushi') >= 10],
+  ['kemono50', '🦁', 'どうぶつえん いらず', 'けものを 50しゅるい あつめる', () => gotIn('kemono') >= 50],
+  ['sakana50', '🐋', '海の はかせ', '魚・海の 生き物を 50しゅるい あつめる', () => gotIn('sakana') >= 50],
+  ['w50', '🎮', 'がんばりや', 'ミニゲームで 50回 せいこう', () => (S.stats.win || 0) >= 50],
+  ['w200', '🎮', 'ミニゲームの たつじん', 'ミニゲームで 200回 せいこう', () => (S.stats.win || 0) >= 200],
+  ['all3', '🎒', '3つの どうぐ', 'つかまえる・つり・むしとりを ぜんぶ せいこう', () => KIND_ORDER.every(k => (S.stats['w_' + k] || 0) > 0)],
+  ['small', '🔍', 'ちいさな 国', 'バチカン・モナコ・ナウル・ツバル・サンマリノの どれかで 生き物を あつめる', () => ['va', 'mc', 'nr', 'tv', 'sm'].some(c => LIVES[c].some(has))],
+  ['africa', '🦒', 'サバンナの 王', 'ライオン・キリン・アフリカゾウを あつめる', () => ['ライオン', 'キリン', 'アフリカゾウ'].every(n => SP.some(s => s.ja === n && S.got[s.id]))],
+  ['id', '☁️', 'きろくを まもる', 'ID を きめて ネットに ほぞんする', () => !!S.id],
+];
+function checkAch() {
+  for (const [id, icon, name, , ok] of ACH) if (!S.ach[id] && ok()) { S.ach[id] = today(); save(); toast(`🏅 じっせき「${name}」 ${icon}`); SE.play('star'); }
+}
+function achScreen() {
+  const n = ACH.filter(a => S.ach[a[0]]).length;
+  show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>じっせき</b><span class="pref">${n}/${ACH.length}</span></div>
+    <div class="ach">${ACH.map(([id, icon, name, how]) => `<div class="arow ${S.ach[id] ? 'is-got' : ''}"><span class="ai">${S.ach[id] ? icon : '🔒'}</span><span><b>${esc(name)}</b><small>${esc(how)}${S.ach[id] ? `(${esc(S.ach[id])})` : ''}</small></span></div>`).join('')}</div>`, 'is-page');
+  $('#back').onclick = () => titleScreen();
+}
+
+// ---------- 記録のクラウド保存(ひなはるコレクト・げんそラボと同じ方式: 自分で決めた「ID」で もどせる。パスワードなし)
+// 場所は Firebase Realtime Database の sekaiSaves/<ID>(DigimonCard の firebase.rules.json にルール)
+const FB = { key: 'AIzaSyBtHJIu3qhfg0g7gfG64euPs97xSBmLAq8', db: 'https://digimoncard-ia1c84-default-rtdb.firebaseio.com' };
+let fbTok = null, fbExp = 0;
+async function fbAuth() {
+  if (fbTok && Date.now() < fbExp) return fbTok;
+  const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FB.key}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"returnSecureToken":true}' });
+  const j = await r.json(); if (!j.idToken) throw new Error('auth');
+  fbTok = j.idToken; fbExp = Date.now() + 50 * 60 * 1000; return fbTok;
+}
+const CLOUD = (() => {
+  const normId = v => String(v || '').normalize('NFKC').trim().toLowerCase();
+  const idOk = id => /^[a-z0-9ぁ-んァ-ヶー_-]{2,12}$/.test(id);
+  const u = async id => `${FB.db}/sekaiSaves/${encodeURIComponent(id)}.json?auth=${await fbAuth()}`;
+  let DEV = null, timer = null, last = 0;
+  try { DEV = localStorage.getItem('sekai-dev'); if (!DEV) { DEV = Math.random().toString(36).slice(2, 12); localStorage.setItem('sekai-dev', DEV); } } catch (e) { DEV = 'x' + Math.random().toString(36).slice(2, 12); }
+  const keep = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* 同上 */ } };
+  const api = { normId, idOk };
+  api.head = async id => { const r = await fetch(await u(id)); if (!r.ok) throw new Error('net'); const d = await r.json(); return d && d.data ? { at: d.at, dev: d.dev || null } : null; };
+  api.load = async id => { const r = await fetch(await u(id)); if (!r.ok) throw new Error('net'); const d = await r.json(); return d && d.data ? JSON.parse(d.data) : null; };
+  api.save = async force => {
+    if (!S.id) return false;
+    try {
+      if (!force && S.cloudAt) {
+        const h = await api.head(S.id);
+        // ID が消された・ほかのスマホが あとから保存した → このスマホは その ID を はなれる
+        if (!h || (h.dev !== DEV && h.at > S.cloudAt)) { const old = S.id; S.id = null; S.cloudAt = 0; keep(); toast(`ID「${old}」は ほかの スマホで つかわれたので、この スマホの 自動保存を とめたよ`, 4000); return false; }
+      }
+      const at = Date.now();
+      const r = await fetch(await u(S.id), { method: 'PUT', body: JSON.stringify({ data: JSON.stringify(S), at, dev: DEV }) });
+      if (!r.ok) return false;
+      S.cloudAt = at; last = at; keep(); return true;
+    } catch (e) { return false; }
+  };
+  // 記録が変わったら、少し まとめてから 保存(4秒後。前の 保存から 20秒は あける)
+  api.queue = () => { if (!S.id || timer) return; timer = setTimeout(() => { timer = null; api.save(); }, Math.max(4000, 20000 - (Date.now() - last))); };
+  api.adopt = (data, id) => { S = fillSave(data); S.id = id; S.cloudAt = 0; keep(); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S.id) api.save(); });
+  return api;
+})();
+
+const sumOf = d => `生き物 ${Object.keys(d.got || {}).length}・国旗 ${Object.keys(d.flags || {}).length}・じっせき ${Object.keys(d.ach || {}).length}`;
+const fmtAt = t => new Date(t).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+function keepScreen(note) {
+  show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>きろくの ほぞん</b></div>
+    <div class="keep">
+    <div class="kbox c">${S.id
+      ? `<b>☁️ ID「<span data-nofuri>${esc(S.id)}</span>」で ほぞん中</b>
+        <small>記録は、あそぶたびに 自動で ネットにも ほぞんされる。<br>アプリの データが 消えても、スマホを かえても、この ID で ログインすれば もどせる。</small>
+        <small>${S.cloudAt ? 'さいごの ほぞん: ' + fmtAt(S.cloudAt) : 'まだ ネットに ほぞんできていない'}</small>
+        <button class="btn main" id="now">☁️ いま ほぞんする</button>`
+      : `<b>まだ この スマホの 中だけに ほぞんされている</b>
+        <small>ID を きめると、ネットにも ほぞんされる。アプリの データが 消えても、スマホを かえても もどせるよ。</small>`}</div>
+    <div class="kbox"><b>${S.id ? 'べつの ID で ほぞんする' : 'ID を きめて ほぞんする'}</b>
+      <input class="txt" id="nid" maxlength="12" placeholder="すきな ID(2〜12文字)" autocomplete="off" autocapitalize="off">
+      <small>ひらがな・カタカナ・英数字。パスワードは いらない。ほかの 人と 同じ ID は つかえない。</small>
+      <button class="btn ${S.id ? '' : 'main'}" id="mkid">この ID で ほぞんする</button></div>
+    <div class="kbox"><b>ID で ログイン(記録を よみこむ)</b>
+      <input class="txt" id="lid" maxlength="12" placeholder="まえに きめた ID" autocomplete="off" autocapitalize="off">
+      <button class="btn" id="login">ログイン</button>
+      <small>ログインすると、この スマホの 今の 記録は その ID の 記録に 入れかわる。</small></div>
+    <p class="kmsg c" id="kmsg">${note || ''}</p></div>`, 'is-page');
+  $('#back').onclick = () => titleScreen();
+  const msg = t => { $('#kmsg').textContent = t; SE.play('ng'); };
+  const now = $('#now'); if (now) now.onclick = async () => { now.disabled = true; const ok = await CLOUD.save(); keepScreen(ok ? '☁️ ほぞんした!' : S.id ? 'ほぞんできなかった(インターネットを たしかめてね)' : ''); };
+  $('#mkid').onclick = async () => {
+    const id = CLOUD.normId($('#nid').value);
+    if (!CLOUD.idOk(id)) return msg('ID は 2〜12文字。ひらがな・カタカナ・英数字で きめてね');
+    if (id === S.id) return msg('いま つかっている ID だよ');
+    let used; try { used = await CLOUD.load(id); } catch (e) { return msg('インターネットに つながらない'); }
+    if (used) {
+      if (!await ask(`<b>ID「${esc(id)}」は もう つかわれている</b><p>${sumOf(used)}</p><p class="kn">自分の ID なら「ログイン」の 方を つかってね。<br>この 記録を 消して、今の 記録で 上書きする?</p>`, '上書きする')) return;
+      if (!await ask(`<b>ほんとうに 上書きする?</b><p class="kn">ID「${esc(id)}」に 入っていた 記録(${sumOf(used)})は 消えて、もどせない。</p>`, '消して 上書きする')) return;
+    }
+    const before = S.id, bAt = S.cloudAt; S.id = id; S.cloudAt = 0;
+    if (!await CLOUD.save(true)) { S.id = before; S.cloudAt = bAt; return msg('ほぞんできなかった。もういちど ためしてね'); }
+    SE.play('perfect'); checkAch(); keepScreen(`☁️ ID「${id}」で ほぞんした!`);
+  };
+  $('#login').onclick = async () => {
+    const id = CLOUD.normId($('#lid').value);
+    if (!CLOUD.idOk(id)) return msg('ID は 2〜12文字。ひらがな・カタカナ・英数字だよ');
+    if (id === S.id) return msg('いま つかっている ID だよ');
+    let d; try { d = await CLOUD.load(id); } catch (e) { return msg('インターネットに つながらない'); }
+    if (!d) return msg(`ID「${id}」の 記録は 見つからなかった`);
+    if (!await ask(`<b>ID「${esc(id)}」で ログインする?</b><p>${sumOf(d)}</p><p class="kn">この スマホの 今の 記録(${sumOf(S)})は 入れかわるよ。${S.id ? '' : '<br>今の 記録を のこしたい 時は、先に ID を きめて ほぞんしてね。'}</p>`, 'ログインする')) return;
+    CLOUD.adopt(d, id); await CLOUD.save(true); SE.play('perfect'); keepScreen('ログインした!');
+  };
+}
+
+// ---------- 最新に こうしん(ひなはるコレクトと同じ しくみ)
+// 1) この スマホに 保存して 読みなおし、同じか 確かめる 2) 控えを 作る 3) ネットを 確かめる 4) ID が あれば クラウドに 保存して 読みなおす
+// ぜんぶ うまくいった 時だけ、ゲームの キャッシュと サービスワーカーを 消して 読みなおす。記録(localStorage)は 消さない
+const UPD_BAK = 'sekai-update-backup', UPD_FLAG = 'sekai-relogin';
+async function appUpdate() {
+  if (!await ask('<b>ゲームを 最新に こうしんする?</b><p class="kn">記録は そのまま のこるよ</p>', '🔄 こうしんする')) return;
+  const d = document.createElement('div'); d.className = 'modal'; d.innerHTML = '<div class="mbox"><b>🔄 こうしん中…</b><p class="kn" id="upMsg"></p></div>'; document.body.appendChild(d);
+  const msg = t => { const e = d.querySelector('#upMsg'); if (e) e.textContent = t; };
+  const fail = t => { d.remove(); SE.play('ng'); ask(`<b>こうしん できなかった</b><p>${t}</p><p class="kn">記録は そのままだよ。あとで もう一度 ためしてね</p>`, 'OK', ''); };
+  msg('① この スマホに 保存して たしかめています');
+  save();
+  const snap = JSON.stringify(S);
+  let local = null; try { local = localStorage.getItem(SAVE_KEY); } catch (e) { /* 下で止める */ }
+  if (local !== snap) return fail('この スマホに 保存できなかった');
+  msg('② 控えを 作っています');
+  let bak = false;
+  try { localStorage.setItem(UPD_BAK, snap); bak = localStorage.getItem(UPD_BAK) === snap; } catch (e) { bak = false; }
+  msg('③ インターネットを たしかめています');
+  try { const r = await fetch('index.html?u=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; } catch (e) { return fail('インターネットに つながっていない'); }
+  let cloud = false;
+  if (S.id) {
+    msg(`④ ID「${S.id}」に 保存して たしかめています`);
+    if (!await CLOUD.save(true) || !S.id) return fail('ID に 保存できなかった(ほかの スマホで つかわれているかも)');
+    try { const c = await CLOUD.load(S.id); cloud = !!c && (c.t || 0) === (S.t || 0); } catch (e) { cloud = false; }
+    if (!cloud) return fail('ID の 記録を たしかめられなかった');
+  }
+  if (!bak && !cloud) return fail('控えが 作れなかった(スマホの 空きが 少ないかも)。ID を きめてから ためしてね');
+  msg('⑤ 最新の ゲームを 読みこみます');
+  try { localStorage.setItem(UPD_FLAG, JSON.stringify({ id: S.id || '', t: S.t || 0 })); } catch (e) { /* なくても 記録は のこる */ }
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* 消せなくても 読みなおす */ }
+  try { if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) { /* 同じ */ }
+  location.replace(location.pathname + '?u=' + Date.now());
+}
+// 読みなおした 後: 前の 記録の まま 続いているか 確かめる。なければ 控え → ID の 順に もどす
+function updateAfter() {
+  let f = null; try { f = JSON.parse(localStorage.getItem(UPD_FLAG) || 'null'); } catch (e) { f = null; }
+  if (!f) return;
+  try { localStorage.removeItem(UPD_FLAG); } catch (e) { /* 次の 起動で また 確かめるだけ */ }
+  history.replaceState(null, '', location.pathname);
+  const done = () => { toast(`🔄 最新に なったよ${S.id ? `(ID「${S.id}」で ログイン中)` : ''}`, 3000); try { localStorage.removeItem(UPD_BAK); } catch (e) { /* のこっても よい */ } };
+  if ((S.t || 0) >= f.t && (S.id || '') === f.id) { done(); return; }
+  let b = null; try { b = JSON.parse(localStorage.getItem(UPD_BAK) || 'null'); } catch (e) { b = null; }
+  const keep = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* 同上 */ } };
+  if (b && (b.t || 0) >= f.t) { S = fillSave(b); keep(); titleScreen(); done(); return; }
+  if (f.id) CLOUD.load(f.id).then(c => { if (c) { CLOUD.adopt(c, f.id); titleScreen(); done(); } }).catch(() => toast('記録を もどせなかった。「ID で ログイン」を ためしてね', 4000));
+}
+
+// ---------- 起動
+titleScreen();
+updateAfter();

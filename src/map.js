@@ -44,8 +44,10 @@ function mapScreen(selC) {
     const want = new Set();
     const sel = MAPV.sel;
     if (sel) { const o = W.c[sel]; placed.push([o.x * Z + tx, o.y * Z + ty]); want.add(sel); }
+    // 日本は いつも 出す(じぶんの 国が すぐ 見つかるように)
+    if (sel !== 'jp') { const o = W.c.jp; placed.push([o.x * Z + tx, o.y * Z + ty]); want.add('jp'); }
     for (const c of order) {
-      if (c === sel) continue;
+      if (c === sel || c === 'jp') continue;
       const o = W.c[c]; const x = o.x * Z + tx, y = o.y * Z + ty;
       if (x < -PW || y < -PH || x > vw + PW || y > vh + PH) continue;
       // 国の 大きさが 画面で ある程度 あるか、かなり 近づいた時に 出す
@@ -152,7 +154,7 @@ function mapScreen(selC) {
   size();
   if (selC && W.c[selC]) { Z = zMin * 2; const o = W.c[selC]; tx = vw / 2 - o.x * Z; ty = vh * 0.36 - o.y * Z; }
   else if (S.view) { Z = zMin * S.view.z; tx = vw / 2 - S.view.x * Z; ty = vh / 2 - S.view.y * Z; }
-  else { const o = W.c.jp; Z = zMin * 1.6; tx = vw / 2 - o.x * Z; ty = vh * 0.4 - o.y * Z; }
+  else { const o = W.c.jp; Z = zMin * 2.2; tx = vw / 2 - o.x * Z; ty = vh * 0.4 - o.y * Z; }
   clampView(); draw(); select(selC || null);
   if (selC && W.c[selC]) flyTo(selC, 2);
   const ro = new ResizeObserver(() => { const cx = (vw / 2 - tx) / Z, cy = (vh / 2 - ty) / Z, zr = Z / zMin; size(); Z = zMin * zr; tx = vw / 2 - cx * Z; ty = vh / 2 - cy * Z; clampView(); draw(); });

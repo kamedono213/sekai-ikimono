@@ -64,8 +64,9 @@ function gameFish({ st, im, sp, f, win, lose }) {
       say('まだだよ! うきが しずむまで まってね'); SE.play('ng'); flee();
     }
   });
+  const dbg = () => { window.GDBG = { game: 'fish', phase, cv: st.cv, W, H }; };
   return loop((dt, now) => {
-    t += dt; msgT -= dt;
+    t += dt; msgT -= dt; dbg();
     // 魚の うごき
     if (phase === 'wait') {
       next -= dt;
@@ -147,6 +148,7 @@ function gameBug({ st, im, sp, f, win, lose }) {
       if (i === right) { phase = 'chase'; SE.play('start'); say(`${sp.ja}が 出てきた!`); f.hint.textContent = '花に とまって ✨ が 出たら チャンス! あみを ふろう'; goFlower(); hud(); }
       else { wrong++; SE.play('ng'); say('ここには いないみたい'); shake = 0; }
     } else if (phase === 'chase') {
+      if (net.t < 0.6) return; // あみは 1回ずつ
       net.t = 0; net.x = p.x; net.y = p.y; SE.play('select');
       const d = Math.hypot(bug.x - p.x, bug.y - p.y);
       if (d < (bug.rest > 0 ? size * 0.75 : size * 0.5)) { phase = 'win'; say(`${sp.ja}を つかまえた!`, 9); win(); }
@@ -155,6 +157,7 @@ function gameBug({ st, im, sp, f, win, lose }) {
   });
   return loop((dt, now) => {
     t += dt; msgT -= dt; net.t += dt; shake += dt;
+    window.GDBG = { game: 'bug', phase, cv: st.cv, W, H, bush: bushes[right], shaking: phase === 'find' && Math.sin(shake * Math.PI / 1.4) ** 6 > 0.3, bug: { x: bug.x, y: bug.y, rest: bug.rest } };
     if (phase === 'chase') {
       limit -= dt; if (Math.ceil(limit) !== Math.ceil(limit + dt)) hud();
       if (limit <= 0) { phase = 'lose'; say('とんで いっちゃった…', 9); lose('花に とまった時に あみを ふろう'); }
@@ -216,11 +219,13 @@ function gameHunt({ st, im, sp, f, win, lose }) {
   const me = { x: W / 2, y: H - 30 };
   st.cv.addEventListener('pointerdown', e => {
     if (phase !== 'play') return;
+    if (nets.some(n => n.t < 0.6)) return; // あみは 1つずつ(連打では とれない)
     const p = st.at(e); tapFx(fx, p.x, p.y);
     nets.push({ x0: me.x, y0: me.y, x: p.x, y: p.y, t: 0, done: false }); SE.play('select');
   });
   return loop((dt, now) => {
     t += dt; msgT -= dt;
+    window.GDBG = { game: 'hunt', phase, cv: st.cv, W, H, an: { x: an.x, y: an.y, rest: an.rest } };
     if (phase === 'play') {
       limit -= dt; if (Math.ceil(limit) !== Math.ceil(limit + dt)) hud();
       if (limit <= 0) { phase = 'lose'; say('にげられちゃった…', 9); lose('休んでいる時に あみを なげよう'); }
@@ -237,7 +242,7 @@ function gameHunt({ st, im, sp, f, win, lose }) {
       n.t += dt;
       if (!n.done && n.t >= 0.3) {
         n.done = true;
-        if (phase === 'play' && Math.hypot(an.x - n.x, an.y - n.y) < size * 0.6) {
+        if (phase === 'play' && Math.hypot(an.x - n.x, an.y - n.y) < size * (an.rest > 0 ? 0.6 : 0.32)) { // 休んで いる時は 大きく あたる
           hits++; hud(); SE.play('ok');
           if (hits >= 2) { phase = 'win'; say(`${sp.ja}と なかよしに なった!`, 9); win(); }
           else { say('あみに かかった! もう1回!'); an.rest = 0; boost = 2.5; nextMove(); }
@@ -275,11 +280,10 @@ function catchResult(c, s, kind) {
   show(`<div class="result">
     <p class="say">${r.isNew ? '🆕 はじめて!' : `${r.n}回め`}</p>
     <div class="rimg ${r.isNew ? 'is-new' : ''}"><img src="${sp.img}" alt=""></div>
-    <h2>${esc(sp.ja)}</h2>
+    <div class="rtext"><h2>${esc(sp.ja)}</h2>
     <p class="kn">${esc(CI[c].ja)}で ${KIND[kind].verb}! (${GROUP[sp.g]})</p>
-    <p class="rfact">${esc(sp.fact)}</p>
-    <div class="row2"><button class="btn" id="again" data-noconfirm>${KIND[kind].icon} もう1回</button><button class="btn main" id="tomap" data-noconfirm>🗺️ 地図へ</button></div>
-    <button class="btn" id="tozk" data-noconfirm>📖 ${esc(CI[c].ja)}の ずかん</button>
+    <p class="rfact">${esc(sp.fact)}</p></div>
+    <div class="row3"><button class="btn" id="again" data-noconfirm>${KIND[kind].icon}<br>もう1回</button><button class="btn" id="tozk" data-noconfirm>📖<br>ずかん</button><button class="btn main" id="tomap" data-noconfirm>🗺️<br>地図へ</button></div>
   </div>`, 'is-page');
   SE.play(r.isNew ? 'perfect' : 'ok');
   $('#again').onclick = () => startGame(c, kind);

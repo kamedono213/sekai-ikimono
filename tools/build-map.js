@@ -20,7 +20,7 @@ const polysOf = f => f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates
 for (const f of feats) {
   const d = pth(f); if (!d) continue;
   if (!f.iso) { out.other.push(d); continue; }
-  const o = out.c[f.iso] || (out.c[f.iso] = { d: '', a: 0, best: 0 });
+  const o = out.c[f.iso] || (out.c[f.iso] = { d: '', a: 0, best: -1 });
   o.d += d;
   o.a += pth.area(f);
   for (const p of polysOf(f)) { const a = pth.area(p); if (a > o.best) { o.best = a; const [x, y] = pth.centroid(p); const b = pth.bounds(p); o.x = +x.toFixed(1); o.y = +y.toFixed(1); o.b = b.flat().map(v => +v.toFixed(1)); o.ll = d3.geoCentroid(p).map(v => +v.toFixed(2)); } }
