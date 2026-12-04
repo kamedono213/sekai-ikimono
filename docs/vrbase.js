@@ -379,7 +379,7 @@ function titleScreen() {
     <button class="btn main big" id="go" data-noconfirm>🗺️ 世界地図へ</button>
     <div class="row2"><button class="btn" id="zk" data-noconfirm>📖 ずかん</button><button class="btn" id="ach" data-noconfirm>🏅 じっせき</button></div>
     <div class="row2"><button class="btn" id="how" data-noconfirm>❓ あそびかた</button><button class="btn" id="keep" data-noconfirm>${S.id ? '☁️ ID ほぞん中' : '☁️ きろくの ほぞん'}</button></div>
-    <p class="tlinks"><a href="vr.html" id="vrlink" hidden>🥽 VRで あそぶ</a><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
+    <p class="tlinks"><a href="vr.html?go=1" id="vrlink" hidden>🥽 VRで あそぶ</a><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
   </div>`, 'is-page');
   $('#go').onclick = () => { SE.play('start'); mapScreen(); };
   $('#zk').onclick = () => zukanTop(() => titleScreen());

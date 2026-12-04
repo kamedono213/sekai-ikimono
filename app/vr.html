@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <title>せかい いきもの たんけん VR</title>
+<script>/* 最初の 画面は いつも スマホ版。VR は スマホ版の「🥽 VRで あそぶ」(vr.html?go=1)から 入る。直接 ひらいたら スマホ版へ もどす */ (function(){ var q=new URLSearchParams(location.search); if(!q.has("go")&&!q.has("iwer")) location.replace("./"); })();</script>
 <style>
 :root { --accent: #2f80d0; }
 * { box-sizing: border-box; }
