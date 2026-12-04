@@ -1,1 +1,1 @@
-{"name":"sekai-ikimono","private":true,"dependencies":{"d3-geo":"^3.1.2","topojson-client":"^3.1.0","topojson-simplify":"^3.0.3"}}
+{"name":"sekai-ikimono","private":true,"dependencies":{"d3-geo":"^3.1.2","topojson-client":"^3.1.0","topojson-simplify":"^3.0.3"},"devDependencies":{"iwer":"^2.9.2","three":"^0.187.0"}}

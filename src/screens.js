@@ -11,7 +11,7 @@ function titleScreen() {
     <button class="btn main big" id="go" data-noconfirm>🗺️ 世界地図へ</button>
     <div class="row2"><button class="btn" id="zk" data-noconfirm>📖 ずかん</button><button class="btn" id="ach" data-noconfirm>🏅 じっせき</button></div>
     <div class="row2"><button class="btn" id="how" data-noconfirm>❓ あそびかた</button><button class="btn" id="keep" data-noconfirm>${S.id ? '☁️ ID ほぞん中' : '☁️ きろくの ほぞん'}</button></div>
-    <p class="tlinks"><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
+    <p class="tlinks"><a href="vr.html" id="vrlink" hidden>🥽 VRで あそぶ</a><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
   </div>`, 'is-page');
   $('#go').onclick = () => { SE.play('start'); mapScreen(); };
   $('#zk').onclick = () => zukanTop(() => titleScreen());
@@ -20,6 +20,8 @@ function titleScreen() {
   $('#keep').onclick = () => keepScreen();
   $('#upd').onclick = e => { e.preventDefault(); appUpdate(); };
   $('#about').onclick = e => { e.preventDefault(); aboutScreen(); };
+  // VRゴーグル(Meta Quest など)で ひらいた 時だけ VR の 入り口を 出す
+  if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { const a = $('#vrlink'); if (ok && a) a.hidden = false; }).catch(() => {});
 }
 function howScreen() {
   show(`<div class="phead"><button id="back" class="btn sm" data-noconfirm>← タイトル</button><b>あそびかた</b></div>
@@ -43,6 +45,7 @@ function aboutScreen() {
       <p>🖼️ 生き物の 絵: いらすとや</p>
       <p>🏳️ 国旗と ゆらい: Wikipedia(英語版「Flag of 〜」)と Wikimedia Commons</p>
       <p>🗺️ 地図: Natural Earth</p>
+      <p>🥽 VRの 360°写真: Wikimedia Commons(Coyau / Domob / Daniel Schwen / Daniel Kraft、CC BY-SA)</p>
       <p class="kn">国は 日本が みとめている 195か国と 日本・北朝鮮の 197か国(外務省の 一覧)。</p>
     </div>`, 'is-page');
   $('#back').onclick = () => titleScreen();
