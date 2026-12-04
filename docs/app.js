@@ -732,61 +732,73 @@ function gameBug({ st, im, sp, f, win, lose }) {
   });
 }
 
-// ===== つかまえる: 休んで いる時に あみを なげる(2回)。鳥は 木に とまった時
+// ===== つかまえる: ますいじゅう。止まった時に ねらって うつ(2回 当てると ねむる)→ ねむった 生き物を タップで つかまえる
+// (たおすのでは なく、ねむらせて つかまえる。VR版では じゅうを かまえる 動きに する)
 function gameHunt({ st, im, sp, f, win, lose }) {
   const { ctx, W, H } = st;
   const bird = sp.g === 'tori', slow = sp.g === 'hachu';
   const ground = H * 0.62;
   const size = Math.min(W, H) * (bird ? 0.24 : 0.3);
   const perches = bird ? [{ x: W * 0.18, y: H * 0.3 }, { x: W * 0.82, y: H * 0.26 }, { x: W * 0.5, y: H * 0.5 }] : null;
-  let phase = 'play', t = 0, hits = 0, msg = '', msgT = 0, limit = 35, boost = 0;
-  const an = { x: W * 0.8, y: bird ? H * 0.2 : ground + size * 0.25, tx: W * 0.3, ty: 0, rest: 0, move: 0, flip: false };
+  let phase = 'play', t = 0, hits = 0, msg = '', msgT = 0, limit = 35, boost = 0, last = -9;
+  const an = { x: W * 0.8, y: bird ? H * 0.2 : ground + size * 0.25, tx: W * 0.3, ty: 0, rest: 0, flip: false, rot: 0 };
   an.ty = an.y;
-  const nets = [], fx = [];
+  const darts = [], fx = [];
+  const aim = { x: W / 2, y: H * 0.45 };
+  const me = { x: W / 2, y: H - 30 };
   const say = (m, s = 1.3) => { msg = m; msgT = s; };
-  f.hint.textContent = bird ? '木に とまって 💤 が 出たら チャンス! タップで あみを なげよう' : 'とまって 💤 休んでいる時が チャンス! タップで あみを なげよう';
-  const hud = () => { f.hud.textContent = `${hearts(hits, 2)}　のこり ${Math.ceil(Math.max(0, limit))}びょう`; };
+  f.hint.textContent = '止まって 👀 の時に ねらって タップ! ねむりの はりを 2回 当てて ねむらせよう';
+  const hud = () => { f.hud.textContent = phase === 'play' ? hearts(hits, 2) + '　のこり ' + Math.ceil(Math.max(0, limit)) + 'びょう' : '💤 ねむった'; };
   hud();
   const nextMove = () => {
-    an.move = 1.6 + Math.random() * 1.2;
     if (bird) { const p = Math.random() < 0.75 ? pick(perches) : { x: W * (0.15 + Math.random() * 0.7), y: H * (0.12 + Math.random() * 0.25) }; an.tx = p.x; an.ty = p.y - size * 0.3; an.perch = perches.includes(p); }
     else { an.tx = W * (0.12 + Math.random() * 0.76); an.ty = ground + size * (0.05 + Math.random() * 0.35); }
   };
   nextMove();
-  const me = { x: W / 2, y: H - 30 };
+  const sleepY = () => bird ? ground + size * 0.2 : an.y;
+  st.cv.addEventListener('pointermove', e => { const p = st.at(e); aim.x = p.x; aim.y = p.y; });
   st.cv.addEventListener('pointerdown', e => {
-    if (phase !== 'play') return;
-    if (nets.some(n => n.t < 0.6)) return; // あみは 1つずつ(連打では とれない)
-    const p = st.at(e); tapFx(fx, p.x, p.y);
-    nets.push({ x0: me.x, y0: me.y, x: p.x, y: p.y, t: 0, done: false }); SE.play('select');
+    const p = st.at(e); aim.x = p.x; aim.y = p.y;
+    if (phase === 'sleep') { // ねむった 生き物を つかまえる
+      if (Math.hypot(an.x - p.x, an.y - p.y) < size * 0.9) { phase = 'win'; hud(); SE.play('ok'); say(sp.ja + 'を つかまえた! (あとで 元気に 目を さますよ)', 9); win(); }
+      else { tapFx(fx, p.x, p.y); say('ねむっている ' + sp.ja + 'を タップ!'); }
+      return;
+    }
+    if (phase !== 'play' || t - last < 0.6) return; // はりは 1本ずつ(連打では とれない)
+    last = t; tapFx(fx, p.x, p.y, '#ffe680');
+    darts.push({ x: p.x, y: p.y, t: 0, done: false }); SE.play('select');
   });
   return loop((dt, now) => {
     t += dt; msgT -= dt;
     window.GDBG = { game: 'hunt', phase, cv: st.cv, W, H, an: { x: an.x, y: an.y, rest: an.rest } };
     if (phase === 'play') {
       limit -= dt; if (Math.ceil(limit) !== Math.ceil(limit + dt)) hud();
-      if (limit <= 0) { phase = 'lose'; say('にげられちゃった…', 9); lose('休んでいる時に あみを なげよう'); }
+      if (limit <= 0) { phase = 'lose'; say('にげられちゃった…', 9); lose('止まって 👀 の時に ねらって うとう'); }
       boost = Math.max(0, boost - dt);
       if (an.rest > 0) { an.rest -= dt; if (an.rest <= 0) nextMove(); }
       else {
         const dx = an.tx - an.x, dy = an.ty - an.y, d = Math.hypot(dx, dy);
-        const v = (bird ? 150 : slow ? 70 : 120) * (boost > 0 ? 1.6 : 1);
-        if (d < 4) { an.move -= 0; if (bird ? an.perch : Math.random() < 0.6) { an.rest = boost > 0 ? 1.4 : 2.2; } else nextMove(); }
+        const v = (bird ? 150 : slow ? 70 : 120) * (boost > 0 ? 1.6 : 1) * (hits ? 0.7 : 1); // 1回 当たると ねむくて おそくなる
+        if (d < 4) { if (bird ? an.perch : Math.random() < 0.6) an.rest = boost > 0 ? 1.4 : hits ? 2.8 : 2.2; else nextMove(); }
         else { const m = Math.min(d, v * dt); an.x += dx / d * m; an.y += dy / d * m; if (Math.abs(dx) > 1) an.flip = dx > 0; }
       }
+    } else if (phase === 'sleep' || phase === 'win') { // ねむって ゆっくり よこに なる(鳥は ふわっと 下へ)
+      an.rot += (0.45 * (an.flip ? -1 : 1) - an.rot) * Math.min(1, dt * 3);
+      an.y += (sleepY() - an.y) * Math.min(1, dt * 2.5);
     }
-    for (const n of nets) {
-      n.t += dt;
-      if (!n.done && n.t >= 0.3) {
-        n.done = true;
-        if (phase === 'play' && Math.hypot(an.x - n.x, an.y - n.y) < size * (an.rest > 0 ? 0.6 : 0.32)) { // 休んで いる時は 大きく あたる
-          hits++; hud(); SE.play('ok');
-          if (hits >= 2) { phase = 'win'; say(`${sp.ja}と なかよしに なった!`, 9); win(); }
-          else { say('あみに かかった! もう1回!'); an.rest = 0; boost = 2.5; nextMove(); }
-        }
+    for (const d of darts) {
+      d.t += dt;
+      if (!d.done && d.t >= 0.18) {
+        d.done = true;
+        const dist = Math.hypot(an.x - d.x, an.y - d.y);
+        if (phase === 'play' && dist < size * (an.rest > 0 ? 0.6 : 0.3)) { // 止まって いる時は 大きく 当たる
+          hits++; SE.play('ok'); d.hit = true;
+          if (hits >= 2) { phase = 'sleep'; an.rest = 0; hud(); SE.play('land'); say('ねむった! タップで つかまえよう', 9); f.hint.textContent = '💤 ねむった 生き物を タップして つかまえよう'; }
+          else { hud(); say('当たった! ねむく なってきた… もう1回!'); an.rest = 0; nextMove(); }
+        } else if (phase === 'play' && dist < size * 1.3) { say('はずれ! びっくりして にげた'); an.rest = 0; boost = 1.5; nextMove(); }
       }
     }
-    for (let i = nets.length - 1; i >= 0; i--) if (nets[i].t > 0.7) nets.splice(i, 1);
+    for (let i = darts.length - 1; i >= 0; i--) if (darts[i].t > 0.6) darts.splice(i, 1);
     // ---- 絵
     const gr = ctx.createLinearGradient(0, 0, 0, ground); gr.addColorStop(0, '#8fd3ff'); gr.addColorStop(1, '#fff3c9'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, ground);
     ctx.fillStyle = '#f6d36b'; ctx.beginPath(); ctx.arc(W * 0.85, H * 0.1, 20, 0, 7); ctx.fill();
@@ -795,21 +807,28 @@ function gameHunt({ st, im, sp, f, win, lose }) {
     if (bird) for (const p of perches) { ctx.strokeStyle = '#7a5230'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(p.x < W / 2 ? 0 : W, p.y + 10); ctx.lineTo(p.x + (p.x < W / 2 ? 40 : -40), p.y + 4); if (p.x > W * 0.3 && p.x < W * 0.7) { ctx.moveTo(p.x - 50, p.y + 6); ctx.lineTo(p.x + 50, p.y + 6); } ctx.stroke(); emoji(ctx, '🍃', p.x + (p.x < W / 2 ? 46 : -46), p.y - 4, 22); }
     else { emoji(ctx, '🌳', W * 0.08, ground - 30, 70); emoji(ctx, '🪨', W * 0.9, ground + 6, 40); }
     for (let i = 0; i < 8; i++) emoji(ctx, '🌱', (i * 97 + 30) % W, ground + 30 + (i * 53) % (H - ground - 60), 18);
-    const bob = an.rest > 0 ? Math.sin(t * 2) * 2 : Math.abs(Math.sin(t * (bird ? 16 : 10))) * -6;
-    ctx.fillStyle = 'rgba(0,0,0,.15)'; if (!bird) { ctx.beginPath(); ctx.ellipse(an.x, an.y + size * 0.42, size * 0.4, 8, 0, 0, 7); ctx.fill(); }
-    drawSp(ctx, im, an.x, an.y + bob, size, an.flip);
-    if (an.rest > 0 && phase === 'play') { label(ctx, '💤', an.x + size * 0.4, an.y - size * 0.5 - Math.sin(t * 3) * 4, 26); ctx.strokeStyle = 'rgba(255,240,80,.9)'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.arc(an.x, an.y, size * 0.65, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
-    emoji(ctx, '🧒', me.x, me.y - 6, 42);
-    for (const n of nets) {
-      const k = Math.min(1, n.t / 0.3), x = n.x0 + (n.x - n.x0) * k, y = n.y0 + (n.y - n.y0) * k - Math.sin(k * Math.PI) * 60;
-      if (!n.done) emoji(ctx, '🥅', x, y, 30, k * 6);
-      else { const a = 1 - (n.t - 0.3) / 0.4; ctx.save(); ctx.globalAlpha = Math.max(0, a); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(n.x, n.y, size * 0.6, 0, 7); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fill(); ctx.restore(); }
+    const still = an.rest > 0 || phase !== 'play';
+    const bob = still ? Math.sin(t * 2) * 2 : Math.abs(Math.sin(t * (bird ? 16 : 10))) * -6;
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; if (!bird || phase !== 'play') { ctx.beginPath(); ctx.ellipse(an.x, an.y + size * 0.42, size * 0.4, 8, 0, 0, 7); ctx.fill(); }
+    drawSp(ctx, im, an.x, an.y + bob, size, an.flip, an.rot);
+    if (phase === 'play' && an.rest > 0) { label(ctx, '👀', an.x + size * 0.42, an.y - size * 0.5, 24); ctx.strokeStyle = 'rgba(255,240,80,.9)'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.arc(an.x, an.y, size * 0.65, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
+    if (phase === 'sleep' || phase === 'win') { label(ctx, '💤', an.x + size * 0.4, an.y - size * 0.45 - Math.sin(t * 3) * 5, 28); if (phase === 'sleep') { ctx.strokeStyle = 'rgba(255,255,255,' + (0.6 + Math.sin(t * 6) * 0.3) + ')'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(an.x, an.y, size * 0.7, 0, 7); ctx.stroke(); } }
+    if (phase === 'win') emoji(ctx, '🧺', an.x, an.y + size * 0.2, size * 0.8);
+    // ねらい(照準)
+    if (phase === 'play') { ctx.save(); ctx.strokeStyle = 'rgba(220,40,40,.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(aim.x, aim.y, 16, 0, 7); ctx.moveTo(aim.x - 24, aim.y); ctx.lineTo(aim.x - 8, aim.y); ctx.moveTo(aim.x + 8, aim.y); ctx.lineTo(aim.x + 24, aim.y); ctx.moveTo(aim.x, aim.y - 24); ctx.lineTo(aim.x, aim.y - 8); ctx.moveTo(aim.x, aim.y + 8); ctx.lineTo(aim.x, aim.y + 24); ctx.stroke(); ctx.restore(); }
+    // ますいじゅう(子どもの 手元から ねらいの 方へ)
+    const ang = Math.atan2(aim.y - me.y, aim.x - me.x);
+    emoji(ctx, '🧒', me.x - 26, me.y - 6, 40);
+    ctx.save(); ctx.translate(me.x, me.y - 4); ctx.rotate(ang); ctx.fillStyle = '#3d4f63'; roundRect(ctx, -6, -6, 50, 12, 5); ctx.fill(); ctx.fillStyle = '#ffcf3f'; ctx.fillRect(36, -6, 6, 12); ctx.restore();
+    for (const d of darts) {
+      const k = Math.min(1, d.t / 0.18), x = me.x + (d.x - me.x) * k, y = me.y + (d.y - me.y) * k;
+      if (!d.done) { ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(d.y - me.y, d.x - me.x)); ctx.strokeStyle = '#555'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-14, 0); ctx.lineTo(6, 0); ctx.stroke(); ctx.fillStyle = '#ff6fa0'; ctx.beginPath(); ctx.arc(-14, 0, 5, 0, 7); ctx.fill(); ctx.restore(); }
+      else if (d.hit) { const a = 1 - (d.t - 0.18) / 0.42; ctx.save(); ctx.globalAlpha = Math.max(0, a); label(ctx, '💫', d.x, d.y - 10, 26); ctx.restore(); }
     }
     drawFx(ctx, fx, dt);
-    if (msgT > 0) label(ctx, msg, W / 2, H * 0.08 + 22, 20);
+    if (msgT > 0) label(ctx, msg, W / 2, H * 0.08 + 22, msg.length > 18 ? 15 : 20);
   });
 }
-
 // ===== けっか
 function catchResult(c, s, kind) {
   const sp = SP[s];
@@ -977,7 +996,7 @@ function howScreen() {
     <div class="howto">
       <p>🗺️ 世界地図を 2本の 指で 広げたり ちぢめたり できる。近づくと 小さい国の 国旗も 出てくるよ。</p>
       <p>👆 国旗か 国を おすと、その国が 光る。「つかまえる・つり・むしとり」から えらぼう。</p>
-      <p>🦁 <b>つかまえる</b>: 生き物が 止まって 💤 休んだら チャンス。タップで あみを なげる。2回 かかれば なかよし!</p>
+      <p>🦁 <b>つかまえる</b>: ますいじゅうで ねむらせて つかまえる。生き物が 止まって 👀 の時に ねらって タップ。2回 当たると ねむるので、ねむった 生き物を タップして つかまえよう。(けがは させないよ)</p>
       <p>🎣 <b>つり</b>: うきが ぐっと しずんで「！」が 出たら おす。2回 ひっかけたら、れんだで まきあげる。</p>
       <p>🦋 <b>むしとり</b>: がさがさ ゆれる 草を おして、虫が 花に とまったら あみで タップ。</p>
       <p>🏳️ その国の 生き物を ぜんぶ あつめると、国旗が もらえる。国旗の ずかんで 国旗の ゆらいが 読めるよ。</p>

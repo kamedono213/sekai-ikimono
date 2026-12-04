@@ -32,7 +32,8 @@ const REACT = 450;
         else if (s.phase === 'chase' && s.bug.rest > 0.3) { if (shotName && !shotDone) { await p.screenshot({ path: path.join(OUT, shotName + '-cue.png') }); shotDone = true; } await sleep(REACT); const s2 = await st(); await tapAt(s2, s2.bug.x, s2.bug.y); await sleep(700); }
         else await sleep(50);
       } else {
-        if (s.phase === 'play' && s.an.rest > 0.6) { if (shotName && !shotDone) { await p.screenshot({ path: path.join(OUT, shotName + '-cue.png') }); shotDone = true; } await sleep(REACT); const s2 = await st(); await tapAt(s2, s2.an.x, s2.an.y); await sleep(900); }
+        if (s.phase === 'sleep') { await sleep(REACT); await tapAt(s, s.an.x, s.an.y); await sleep(300); }
+        else if (s.phase === 'play' && s.an.rest > 0.6) { if (shotName && !shotDone) { await p.screenshot({ path: path.join(OUT, shotName + '-cue.png') }); shotDone = true; } await sleep(REACT); const s2 = await st(); await tapAt(s2, s2.an.x, s2.an.y); await sleep(900); }
         else await sleep(50);
       }
     }
