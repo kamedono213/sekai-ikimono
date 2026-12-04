@@ -1,0 +1,5504 @@
+{
+ "アジ": {
+  "sci": "Trachurus japonicus",
+  "key": 5210503,
+  "rank": "SPECIES",
+  "gbifName": "Trachurus japonicus (Temminck & Schlegel, 1844)",
+  "how": "fix"
+ },
+ "マイワシ": {
+  "sci": "Sardinops melanostictus",
+  "key": 2412583,
+  "rank": "SPECIES",
+  "gbifName": "Sardinops melanostictus (Temminck & Schlegel, 1846)",
+  "how": "fix"
+ },
+ "マサバ": {
+  "sci": "Scomber japonicus",
+  "key": 7599552,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q815837",
+  "checked": 1
+ },
+ "ムツゴロウ": {
+  "sci": "Boleophthalmus pectinirostris",
+  "key": 2378429,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1186232",
+  "checked": 1
+ },
+ "シロギス": {
+  "sci": "Sillago japonica",
+  "key": 2391948,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2879988",
+  "checked": 1
+ },
+ "カサゴ": {
+  "sci": "Sebastiscus marmoratus",
+  "key": 2335355,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q830466",
+  "checked": 1
+ },
+ "クサフグ": {
+  "sci": "Takifugu niphobles",
+  "key": 2407534,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2418053",
+  "checked": 1
+ },
+ "サザエ": {
+  "sci": "Turbo sazae",
+  "key": 9444233,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q60452494",
+  "checked": 1
+ },
+ "ミズクラゲ": {
+  "sci": "Aurelia aurita",
+  "key": 2264442,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26864",
+  "checked": 1
+ },
+ "スズキ": {
+  "sci": "Lateolabrax japonicus",
+  "key": 2392025,
+  "rank": "SPECIES",
+  "gbifName": "Lateolabrax japonicus (Cuvier, 1828)",
+  "how": "fix"
+ },
+ "アオリイカ": {
+  "sci": "Sepioteuthis lessoniana",
+  "key": 8920970,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1870469",
+  "oldKey": 2290412,
+  "checked": 1
+ },
+ "マダコ": {
+  "sci": "Octopus sinensis",
+  "key": 6521626,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q61684087",
+  "checked": 1
+ },
+ "ヒラメ": {
+  "sci": "Paralichthys olivaceus",
+  "key": 2408877,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1322753",
+  "checked": 1
+ },
+ "マダイ": {
+  "sci": "Pagrus major",
+  "key": 5210935,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1196387",
+  "checked": 1
+ },
+ "ブリ": {
+  "sci": "Seriola quinqueradiata",
+  "key": 5961724,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1202973",
+  "checked": 1
+ },
+ "メダカ": {
+  "sci": "Oryzias",
+  "key": 2347774,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q2371293",
+  "checked": 1
+ },
+ "ギンブナ": {
+  "sci": "Carassius langsdorfii",
+  "key": 4837765,
+  "rank": "SPECIES",
+  "gbifName": "Carassius langsdorfii Temminck & Schlegel, 1846",
+  "how": "fix"
+ },
+ "コイ": {
+  "sci": "Cyprinus carpio",
+  "key": 4286975,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q81110",
+  "checked": 1
+ },
+ "ドジョウ": {
+  "sci": "Misgurnus anguillicaudatus",
+  "key": 2367919,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q697487",
+  "checked": 1
+ },
+ "アメリカザリガニ": {
+  "sci": "Procambarus clarkii",
+  "key": 2227300,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1133124",
+  "checked": 1
+ },
+ "ブルーギル": {
+  "sci": "Lepomis macrochirus",
+  "key": 2394503,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1148148",
+  "checked": 1
+ },
+ "ナマズ": {
+  "sci": "Silurus asotus",
+  "key": 2337594,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q481718",
+  "checked": 1
+ },
+ "アユ": {
+  "sci": "Plecoglossus altivelis",
+  "key": 4283980,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q642906",
+  "checked": 1
+ },
+ "ヤマメ": {
+  "sci": "Oncorhynchus masou",
+  "key": 5711979,
+  "rank": "SPECIES",
+  "gbifName": "Oncorhynchus masou (Brevoort, 1856)",
+  "how": "fix"
+ },
+ "ニジマス": {
+  "sci": "Oncorhynchus mykiss",
+  "key": 5204019,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q187986",
+  "checked": 1
+ },
+ "イワナ": {
+  "sci": "Salvelinus leucomaenis",
+  "key": 4284019,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2636424",
+  "checked": 1
+ },
+ "オオウナギ": {
+  "sci": "Anguilla marmorata",
+  "key": 5213048,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q496154",
+  "checked": 1
+ },
+ "イトウ": {
+  "sci": "Hucho perryi",
+  "key": 2351406,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2245191",
+  "oldKey": 2351405,
+  "checked": 1
+ },
+ "ヒキガエル": {
+  "sci": "Bufo japonicus",
+  "key": 5217143,
+  "rank": "SPECIES",
+  "gbifName": "Bufo japonicus Temminck & Schlegel, 1838",
+  "how": "fix"
+ },
+ "ゲンゴロウ": {
+  "sci": "Cybister chinensis",
+  "key": 6000778,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3140500",
+  "checked": 1
+ },
+ "ニホンアマガエル": {
+  "sci": "Hyla japonica",
+  "key": 10857535,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q733704",
+  "oldKey": 2427601,
+  "checked": 1
+ },
+ "クサガメ": {
+  "sci": "Mauremys reevesii",
+  "key": 2443597,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q495153",
+  "checked": 1
+ },
+ "ミシシッピアカミミガメ": {
+  "sci": "Trachemys scripta",
+  "key": 2443002,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q142985",
+  "checked": 1
+ },
+ "ウシガエル": {
+  "sci": "Rana catesbeiana",
+  "key": 2427091,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q159404",
+  "oldKey": 2427092,
+  "checked": 1
+ },
+ "アカハライモリ": {
+  "sci": "Cynops pyrrhogaster",
+  "key": 2431862,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q394395",
+  "checked": 1
+ },
+ "ウーパールーパー": {
+  "sci": "Ambystoma mexicanum",
+  "key": 2431950,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q22718",
+  "checked": 1
+ },
+ "オオサンショウウオ": {
+  "sci": "Andrias japonicus",
+  "key": 2432039,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q112045",
+  "checked": 1
+ },
+ "モンシロチョウ": {
+  "sci": "Pieris rapae",
+  "key": 1920496,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27653",
+  "checked": 1
+ },
+ "アゲハ": {
+  "sci": "Papilio xuthus",
+  "key": 1937819,
+  "rank": "SPECIES",
+  "gbifName": "Papilio xuthus Linnaeus, 1767",
+  "how": "fix"
+ },
+ "ナナホシテントウ": {
+  "sci": "Coccinella septempunctata",
+  "key": 4990191,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q159543",
+  "checked": 1
+ },
+ "ショウリョウバッタ": {
+  "sci": "Acrida cinerea",
+  "key": 5099473,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q10400045",
+  "checked": 1
+ },
+ "アブラゼミ": {
+  "sci": "Graptopsaltria nigrofuscata",
+  "key": 8357478,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q904355",
+  "checked": 1
+ },
+ "ミンミンゼミ": {
+  "sci": "Hyalessa maculaticollis",
+  "key": 8015248,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5976819",
+  "checked": 1
+ },
+ "ギンヤンマ": {
+  "sci": "Anax parthenope",
+  "key": 5051752,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1746487",
+  "checked": 1
+ },
+ "カブトムシ": {
+  "sci": "Trypoxylus dichotomus",
+  "key": 1076217,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1334311",
+  "checked": 1
+ },
+ "ノコギリクワガタ": {
+  "sci": "Prosopocoilus inclinatus",
+  "key": 7487564,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1189294",
+  "checked": 1
+ },
+ "オオカマキリ": {
+  "sci": "Tenodera aridifolia",
+  "key": 1405597,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q705799",
+  "checked": 1
+ },
+ "オニヤンマ": {
+  "sci": "Anotogaster sieboldii",
+  "key": 1421222,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1303921",
+  "checked": 1
+ },
+ "ゲンジボタル": {
+  "sci": "Nipponoluciola cruciata",
+  "key": 6990480,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q133677982",
+  "oldKey": 12340380,
+  "checked": 1
+ },
+ "オオスズメバチ": {
+  "sci": "Vespa mandarinia",
+  "key": 5871429,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q121791",
+  "checked": 1
+ },
+ "タマムシ": {
+  "sci": "Chrysochroa fulgidissima",
+  "key": 5878509,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1952770",
+  "checked": 1
+ },
+ "オオムラサキ": {
+  "sci": "Sasakia charonda",
+  "key": 5128519,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q714716",
+  "checked": 1
+ },
+ "スズメ": {
+  "sci": "Passer montanus",
+  "key": 5231198,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25968",
+  "checked": 1
+ },
+ "キジバト": {
+  "sci": "Streptopelia orientalis",
+  "key": 2495681,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q704987",
+  "checked": 1
+ },
+ "ハシブトガラス": {
+  "sci": "Corvus macrorhynchos",
+  "key": 2482487,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q111674",
+  "checked": 1
+ },
+ "メジロ": {
+  "sci": "Zosterops japonicus",
+  "key": 9300456,
+  "rank": "SPECIES",
+  "gbifName": "Zosterops japonicus Temminck & Schlegel, 1845",
+  "how": "fix"
+ },
+ "シジュウカラ": {
+  "sci": "Parus minor",
+  "key": 5844847,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q177798",
+  "checked": 1
+ },
+ "ツバメ": {
+  "sci": "Hirundo rustica",
+  "key": 9515886,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25429",
+  "checked": 1
+ },
+ "ヒヨドリ": {
+  "sci": "Hypsipetes amaurotis",
+  "key": 7342055,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q10770477",
+  "checked": 1
+ },
+ "カワセミ": {
+  "sci": "Alcedo atthis",
+  "key": 2475532,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q79915",
+  "checked": 1
+ },
+ "アカゲラ": {
+  "sci": "Dendrocopos major",
+  "key": 2477968,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26209",
+  "checked": 1
+ },
+ "キジ": {
+  "sci": "Phasianus versicolor",
+  "key": 5227775,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q425900",
+  "checked": 1
+ },
+ "フクロウ": {
+  "sci": "Strix uralensis",
+  "key": 2497509,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q190083",
+  "checked": 1
+ },
+ "ライチョウ": {
+  "sci": "Lagopus muta",
+  "key": 5227679,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q205930",
+  "checked": 1
+ },
+ "ニホンリス": {
+  "sci": "Sciurus lis",
+  "key": 5219673,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q838575",
+  "checked": 1
+ },
+ "タヌキ": {
+  "sci": "Nyctereutes",
+  "key": 2434551,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q2900104",
+  "checked": 1
+ },
+ "ニホンジカ": {
+  "sci": "Cervus nippon",
+  "key": 2440954,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q190516",
+  "checked": 1
+ },
+ "ニホンザル": {
+  "sci": "Macaca fuscata",
+  "key": 2436608,
+  "rank": "SPECIES",
+  "gbifName": "Macaca fuscata (Blyth, 1875)",
+  "how": "fix",
+  "only": [
+   "JP"
+  ]
+ },
+ "イノシシ": {
+  "sci": "Sus scrofa",
+  "key": 7705930,
+  "rank": "SPECIES",
+  "gbifName": "Sus scrofa Linnaeus, 1758",
+  "how": "fix",
+  "note": "ブタ(家畜)の記録は引いた",
+  "minus": 11374585
+ },
+ "ムササビ": {
+  "sci": "Petaurista leucogenys",
+  "key": 5219695,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1765345",
+  "checked": 1
+ },
+ "ニホンカモシカ": {
+  "sci": "Capricornis crispus",
+  "key": 4262615,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q754034",
+  "checked": 1
+ },
+ "ツキノワグマ": {
+  "sci": "Ursus thibetanus",
+  "key": 9335699,
+  "rank": "SPECIES",
+  "gbifName": "Ursus thibetanus G",
+  "how": "fix",
+  "region": "asia"
+ },
+ "ニホンヤモリ": {
+  "sci": "Gekko japonicus",
+  "key": 2447295,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1077651",
+  "checked": 1
+ },
+ "フトアゴヒゲトカゲ": {
+  "sci": "Pogona vitticeps",
+  "key": 2465641,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q792301",
+  "checked": 1
+ },
+ "アオダイショウ": {
+  "sci": "Elaphe climacophora",
+  "key": 2458390,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2562020",
+  "checked": 1
+ },
+ "ヌー": {
+  "sci": "Connochaetes",
+  "key": 2441104,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q7609",
+  "checked": 1
+ },
+ "イボイノシシ": {
+  "sci": "Phacochoerus",
+  "key": 2441210,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q3645260",
+  "checked": 1
+ },
+ "シマウマ": {
+  "sci": "Equus quagga",
+  "key": 2440892,
+  "rank": "SPECIES",
+  "gbifName": "Equus quagga Boddaert, 1785",
+  "how": "fix"
+ },
+ "ミーアキャット": {
+  "sci": "Suricata suricatta",
+  "key": 2434126,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q134015",
+  "checked": 1
+ },
+ "ブチハイエナ": {
+  "sci": "Crocuta crocuta",
+  "key": 5218781,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q178089",
+  "checked": 1
+ },
+ "アカカンガルー": {
+  "sci": "Osphranter rufus",
+  "key": 5219963,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q104831614",
+  "oldKey": 12019022,
+  "checked": 1
+ },
+ "キリン": {
+  "sci": "Giraffa camelopardalis",
+  "key": 2441205,
+  "rank": "SPECIES",
+  "gbifName": "Giraffa camelopardalis (Linnaeus, 1758)",
+  "how": "fix"
+ },
+ "チーター": {
+  "sci": "Acinonyx jubatus",
+  "key": 2435270,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q23907",
+  "checked": 1
+ },
+ "カバ": {
+  "sci": "Hippopotamus amphibius",
+  "key": 2441247,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q34505",
+  "checked": 1
+ },
+ "ライオン": {
+  "sci": "Panthera leo",
+  "key": 5219404,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q140",
+  "checked": 1
+ },
+ "アフリカゾウ": {
+  "sci": "Loxodonta africana",
+  "key": 2435350,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q36557",
+  "checked": 1
+ },
+ "シロサイ": {
+  "sci": "Ceratotherium simum",
+  "key": 2440880,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q159918",
+  "checked": 1
+ },
+ "フラミンゴ": {
+  "sci": "Phoenicopterus roseus",
+  "key": 4352332,
+  "rank": "SPECIES",
+  "gbifName": "Phoenicopterus roseus Pallas, 1811",
+  "how": "fix",
+  "free": true
+ },
+ "ハゲワシ": {
+  "sci": "Gyps africanus",
+  "key": 9487001,
+  "rank": "SPECIES",
+  "gbifName": "Gyps africanus Salvadori, 1865",
+  "how": "fix"
+ },
+ "ダチョウ": {
+  "sci": "Struthio camelus",
+  "key": 2495150,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q17592",
+  "checked": 1
+ },
+ "ヘビクイワシ": {
+  "sci": "Sagittarius serpentarius",
+  "key": 5229409,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q168748",
+  "checked": 1
+ },
+ "ハシビロコウ": {
+  "sci": "Balaeniceps rex",
+  "key": 2480347,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q18700",
+  "checked": 1
+ },
+ "スカラベ": {
+  "sci": "Scarabaeus",
+  "key": 9074838,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q771526",
+  "checked": 1
+ },
+ "ヒョウモントカゲモドキ": {
+  "sci": "Eublepharis macularius",
+  "key": 5221283,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q256860",
+  "checked": 1
+ },
+ "ナイルワニ": {
+  "sci": "Crocodylus niloticus",
+  "key": 2441341,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q168745",
+  "checked": 1
+ },
+ "カピバラ": {
+  "sci": "Hydrochoerus hydrochaeris",
+  "key": 5786666,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q131538",
+  "checked": 1
+ },
+ "ナマケモノ": {
+  "sci": "Bradypus",
+  "key": 2436350,
+  "rank": "GENUS",
+  "gbifName": "Bradypus Linnaeus, 1758",
+  "how": "fix"
+ },
+ "レッサーパンダ": {
+  "sci": "Ailurus fulgens",
+  "key": 5219446,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q41960",
+  "checked": 1
+ },
+ "マレーバク": {
+  "sci": "Tapirus indicus",
+  "key": 7818962,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q192710",
+  "oldKey": 2440896,
+  "checked": 1
+ },
+ "ジャガー": {
+  "sci": "Panthera onca",
+  "key": 5219426,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q35694",
+  "checked": 1
+ },
+ "オランウータン": {
+  "sci": "Pongo",
+  "key": 5219531,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q41050",
+  "checked": 1
+ },
+ "ゴリラ": {
+  "sci": "Gorilla",
+  "key": 2436440,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q36611",
+  "checked": 1
+ },
+ "ジャイアントパンダ": {
+  "sci": "Ailuropoda melanoleuca",
+  "key": 2433399,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q33602",
+  "checked": 1
+ },
+ "オニオオハシ": {
+  "sci": "Ramphastos toco",
+  "key": 2478765,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q376038",
+  "checked": 1
+ },
+ "ベニコンゴウインコ": {
+  "sci": "Ara chloropterus",
+  "key": 5959225,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q739089",
+  "checked": 1
+ },
+ "インドクジャク": {
+  "sci": "Pavo cristatus",
+  "key": 9451184,
+  "rank": "SPECIES",
+  "gbifName": "Pavo cristatus Linnaeus, 1758",
+  "how": "fix",
+  "only": [
+   "IN",
+   "LK",
+   "PK",
+   "NP",
+   "BD",
+   "BT"
+  ],
+  "note": "公園などで飼われる国が多いので、もともとすむ南アジアだけ"
+ },
+ "ハチドリ": {
+  "sci": "Trochilidae",
+  "key": 5289,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q43624",
+  "checked": 1
+ },
+ "ケツァール": {
+  "sci": "Pharomachrus mocinno",
+  "key": 2496723,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q459267",
+  "checked": 1
+ },
+ "ヘラクレスオオカブト": {
+  "sci": "Dynastes hercules",
+  "key": 1074504,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q503799",
+  "checked": 1
+ },
+ "コーカサスオオカブト": {
+  "sci": "Chalcosoma chiron",
+  "key": 1074597,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q11963401",
+  "checked": 1
+ },
+ "オウゴンオニクワガタ": {
+  "sci": "Allotopus rosenbergi",
+  "key": 6957697,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2584690",
+  "checked": 1
+ },
+ "モルフォチョウ": {
+  "sci": "Morpho",
+  "key": 1909888,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q645804",
+  "checked": 1
+ },
+ "ハナカマキリ": {
+  "sci": "Hymenopus coronatus",
+  "key": 1406471,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q137890",
+  "checked": 1
+ },
+ "ヨナグニサン": {
+  "sci": "Attacus atlas",
+  "key": 5124716,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q167435",
+  "checked": 1
+ },
+ "グリーンイグアナ": {
+  "sci": "Iguana loca",
+  "key": 2459658,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q215376",
+  "checked": 1
+ },
+ "エボシカメレオン": {
+  "sci": "Chamaeleo calyptratus",
+  "key": 2449133,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1124882",
+  "checked": 1
+ },
+ "イチゴヤドクガエル": {
+  "sci": "Oophaga pumilio",
+  "key": 2429135,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q786955",
+  "checked": 1
+ },
+ "オオアナコンダ": {
+  "sci": "Eunectes murinus",
+  "key": 5225712,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q207347",
+  "checked": 1
+ },
+ "キングコブラ": {
+  "sci": "Ophiophagus hannah",
+  "key": 2469850,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q48186",
+  "checked": 1
+ },
+ "コモドオオトカゲ": {
+  "sci": "Varanus komodoensis",
+  "key": 2470854,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q4504",
+  "checked": 1
+ },
+ "ネオンテトラ": {
+  "sci": "Paracheirodon innesi",
+  "key": 2353909,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q131431",
+  "checked": 1
+ },
+ "エンゼルフィッシュ": {
+  "sci": "Pterophyllum",
+  "key": 2373891,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q214145",
+  "checked": 1
+ },
+ "ニジイロクワガタ": {
+  "sci": "Phalacrognathus muelleri",
+  "key": 4736468,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q783295",
+  "checked": 1
+ },
+ "ゴホンヅノカブト": {
+  "sci": "Eupatorus",
+  "key": 1073326,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q1943307",
+  "checked": 1
+ },
+ "ガラパゴスゾウガメ": {
+  "sci": "Chelonoidis niger",
+  "key": 9527499,
+  "rank": "SPECIES",
+  "gbifName": "Chelonoidis niger (Quoy & Gaimard, 1824)",
+  "how": "fix"
+ },
+ "ピラニア": {
+  "sci": "Pygocentrus nattereri",
+  "key": 2352479,
+  "rank": "SPECIES",
+  "gbifName": "Pygocentrus nattereri Kner, 1858",
+  "how": "fix"
+ },
+ "シルバーアロワナ": {
+  "sci": "Osteoglossum bicirrhosum",
+  "key": 5212838,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q333375",
+  "checked": 1
+ },
+ "デンキウナギ": {
+  "sci": "Electrophorus electricus",
+  "key": 2401958,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q201235",
+  "checked": 1
+ },
+ "ピラルク": {
+  "sci": "Arapaima gigas",
+  "key": 5212877,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q145409",
+  "checked": 1
+ },
+ "ルリスズメダイ": {
+  "sci": "Chrysiptera cyanea",
+  "key": 2399295,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1123833",
+  "checked": 1
+ },
+ "トゲチョウチョウウオ": {
+  "sci": "Chaetodon auriga",
+  "key": 2385390,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q580920",
+  "checked": 1
+ },
+ "ハコフグ": {
+  "sci": "Ostracion immaculatus",
+  "key": 5213785,
+  "rank": "SPECIES",
+  "gbifName": "Ostracion immaculatus Temminck & Schlegel, 1850",
+  "how": "fix"
+ },
+ "カクレクマノミ": {
+  "sci": "Amphiprion ocellaris",
+  "key": 5212106,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1126155",
+  "checked": 1
+ },
+ "ナンヨウハギ": {
+  "sci": "Paracanthurus hepatus",
+  "key": 2379534,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q278307",
+  "checked": 1
+ },
+ "ハナミノカサゴ": {
+  "sci": "Pterois volitans",
+  "key": 2334438,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q824672",
+  "checked": 1
+ },
+ "ウツボ": {
+  "sci": "Gymnothorax kidako",
+  "key": 2403745,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1071805",
+  "checked": 1
+ },
+ "タツノオトシゴ": {
+  "sci": "Hippocampus",
+  "key": 8156547,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q74363",
+  "checked": 1
+ },
+ "マンボウ": {
+  "sci": "Mola mola",
+  "key": 5213725,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q192285",
+  "checked": 1
+ },
+ "シャコガイ": {
+  "sci": "Tridacnidae",
+  "key": 3247671,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q2724253",
+  "checked": 1
+ },
+ "イセエビ": {
+  "sci": "Panulirus japonicus",
+  "key": 2221649,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1147579",
+  "checked": 1
+ },
+ "アオウミガメ": {
+  "sci": "Chelonia mydas",
+  "key": 2442225,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q199458",
+  "checked": 1
+ },
+ "メガネモチノウオ": {
+  "sci": "Cheilinus undulatus",
+  "key": 2383313,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q179377",
+  "checked": 1
+ },
+ "オニイトマキエイ": {
+  "sci": "Mobula birostris",
+  "key": 9548142,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q321976",
+  "checked": 1
+ },
+ "クロマグロ": {
+  "sci": "Thunnus orientalis",
+  "key": 2374058,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1766955",
+  "checked": 1
+ },
+ "マカジキ": {
+  "sci": "Kajikia audax",
+  "key": 2397938,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1210054",
+  "checked": 1
+ },
+ "ジンベエザメ": {
+  "sci": "Rhincodon typus",
+  "key": 2417522,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q80378",
+  "checked": 1
+ },
+ "キンメダイ": {
+  "sci": "Beryx splendens",
+  "key": 2356612,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1519055",
+  "checked": 1
+ },
+ "アカムツ": {
+  "sci": "Doederleinia berycoides",
+  "key": 5209535,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2048473",
+  "checked": 1
+ },
+ "メンダコ": {
+  "sci": "Opisthoteuthis depressa",
+  "key": 2289260,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2012643",
+  "checked": 1
+ },
+ "タカアシガニ": {
+  "sci": "Macrocheira kaempferi",
+  "key": 5729749,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q273655",
+  "checked": 1
+ },
+ "デメニギス": {
+  "sci": "Macropinna microstoma",
+  "key": 2411162,
+  "rank": "SPECIES",
+  "gbifName": "Macropinna microstoma Chapman, 1939",
+  "how": "fix"
+ },
+ "チョウチンアンコウ": {
+  "sci": "Himantolophus sagamius",
+  "key": 2415104,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q4016818",
+  "checked": 1
+ },
+ "ダイオウグソクムシ": {
+  "sci": "Bathynomus giganteus",
+  "key": 5177166,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1366514",
+  "checked": 1
+ },
+ "ラブカ": {
+  "sci": "Chlamydoselachus anguineus",
+  "key": 2420627,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q194312",
+  "checked": 1
+ },
+ "リュウグウノツカイ": {
+  "sci": "Regalecus russelii",
+  "key": 2400584,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5300744",
+  "checked": 1
+ },
+ "ダイオウイカ": {
+  "sci": "Architeuthis dux",
+  "key": 2290184,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q13537131",
+  "checked": 1
+ },
+ "シーラカンス": {
+  "sci": "Latimeria",
+  "key": 2441272,
+  "rank": "GENUS",
+  "gbifName": "Latimeria Smith, 1939",
+  "how": "fix"
+ },
+ "カタクチイワシ": {
+  "sci": "Engraulis japonicus",
+  "key": 2413997,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q516676",
+  "checked": 1
+ },
+ "ボラ": {
+  "sci": "Mugil cephalus",
+  "key": 8189568,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q234014",
+  "checked": 1
+ },
+ "サヨリ": {
+  "sci": "Hyporhamphus sajori",
+  "key": 2368929,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2210199",
+  "checked": 1
+ },
+ "メバル": {
+  "sci": "Sebastes inermis",
+  "key": 2333687,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q4280088",
+  "checked": 1
+ },
+ "カレイ": {
+  "sci": "Pleuronectidae",
+  "key": 8611,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q647087",
+  "checked": 1
+ },
+ "ウマヅラハギ": {
+  "sci": "Thamnaconus modestus",
+  "key": 2406652,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2099848",
+  "checked": 1
+ },
+ "ゴンズイ": {
+  "sci": "Plotosus japonicus",
+  "key": 2341927,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3366944",
+  "checked": 1
+ },
+ "ハリセンボン": {
+  "sci": "Diodon holocanthus",
+  "key": 5213361,
+  "rank": "SPECIES",
+  "gbifName": "Diodon holocanthus Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ムラサキウニ": {
+  "sci": "Heliocidaris crassispina",
+  "key": 5842743,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1894680",
+  "checked": 1
+ },
+ "イトマキヒトデ": {
+  "sci": "Patiria pectinifera",
+  "key": 2272169,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3200306",
+  "checked": 1
+ },
+ "イシダイ": {
+  "sci": "Oplegnathus fasciatus",
+  "key": 2392240,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1058149",
+  "checked": 1
+ },
+ "タチウオ": {
+  "sci": "Trichiurus lepturus",
+  "key": 2389407,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1139971",
+  "checked": 1
+ },
+ "コウイカ": {
+  "sci": "Sepia esculenta",
+  "key": 12193375,
+  "rank": "SPECIES",
+  "gbifName": "Sepia esculenta Hoyle, 1885",
+  "how": "fix"
+ },
+ "ヤリイカ": {
+  "sci": "Loligo bleekeri",
+  "key": 6521427,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q872262",
+  "oldKey": 2290403,
+  "checked": 1
+ },
+ "アカエイ": {
+  "sci": "Hemitrygon akajei",
+  "key": 9541869,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q28776833",
+  "checked": 1
+ },
+ "ホウボウ": {
+  "sci": "Chelidonichthys spinosus",
+  "key": 2336783,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2723618",
+  "checked": 1
+ },
+ "イサキ": {
+  "sci": "Parapristipoma trilineatum",
+  "key": 9715060,
+  "rank": "SPECIES",
+  "gbifName": "Parapristipoma trilineatum (Thunberg, 1793)",
+  "how": "fix"
+ },
+ "マアナゴ": {
+  "sci": "Conger myriaster",
+  "key": 2403530,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1328851",
+  "checked": 1
+ },
+ "クエ": {
+  "sci": "Epinephelus bruneus",
+  "key": 2388240,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q707049",
+  "checked": 1
+ },
+ "キンギョ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ブラックバス": {
+  "sci": "Micropterus",
+  "key": 2391100,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q654061",
+  "checked": 1
+ },
+ "ワカサギ": {
+  "sci": "Hypomesus nipponensis",
+  "key": 2410890,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1039191",
+  "checked": 1
+ },
+ "ドンコ": {
+  "sci": "Odontobutis obscura",
+  "key": 2390043,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1044404",
+  "checked": 1
+ },
+ "ライギョ": {
+  "sci": "Channidae",
+  "key": 4259,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q503788",
+  "checked": 1
+ },
+ "ニシキゴイ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "サケ": {
+  "sci": "Oncorhynchus keta",
+  "key": 5204014,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q475211",
+  "checked": 1
+ },
+ "ヤツメウナギ": {
+  "sci": "Lethenteron camtschaticum",
+  "key": 2421341,
+  "rank": "SPECIES",
+  "gbifName": "Lethenteron camtschaticum (Tilesius, 1811)",
+  "how": "fix"
+ },
+ "ベニザケ": {
+  "sci": "Oncorhynchus nerka",
+  "key": 5204039,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q44064",
+  "checked": 1
+ },
+ "チョウザメ": {
+  "sci": "Acipenseridae",
+  "key": 2947,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q181871",
+  "checked": 1
+ },
+ "タガメ": {
+  "sci": "Lethocerus deyrollei",
+  "key": 9490978,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q430655",
+  "oldKey": 6129941,
+  "checked": 1
+ },
+ "ミズカマキリ": {
+  "sci": "Ranatra chinensis",
+  "key": 5866448,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q18382479",
+  "checked": 1
+ },
+ "アメンボ": {
+  "sci": "Aquarius paludum",
+  "key": 5866108,
+  "rank": "SPECIES",
+  "gbifName": "Aquarius paludum (Fabricius, 1794)",
+  "how": "fix"
+ },
+ "イトトンボ": {
+  "sci": "Ischnura asiatica",
+  "key": 1423350,
+  "rank": "SPECIES",
+  "gbifName": "Ischnura asiatica (Brauer, 1865)",
+  "how": "fix"
+ },
+ "ワニガメ": {
+  "sci": "Macrochelys temminckii",
+  "key": 5220318,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q457872",
+  "checked": 1
+ },
+ "カミツキガメ": {
+  "sci": "Chelydra serpentina",
+  "key": 2441905,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q289435",
+  "checked": 1
+ },
+ "キツネ": {
+  "sci": "Vulpes vulpes",
+  "key": 5219243,
+  "rank": "SPECIES",
+  "gbifName": "Vulpes vulpes (Linnaeus, 1758)",
+  "how": "fix"
+ },
+ "クマゼミ": {
+  "sci": "Cryptotympana facialis",
+  "key": 7874703,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q11239839",
+  "checked": 1
+ },
+ "カナブン": {
+  "sci": "Rhomborhina japonica",
+  "key": 1082083,
+  "rank": "SPECIES",
+  "gbifName": "Rhomborhina japonica Hope, 1841",
+  "how": "fix"
+ },
+ "コガネムシ": {
+  "sci": "Mimela splendens",
+  "key": 5991287,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q7734794",
+  "checked": 1
+ },
+ "カミキリムシ": {
+  "sci": "Anoplophora chinensis",
+  "key": 7987143,
+  "rank": "SPECIES",
+  "gbifName": "Anoplophora chinensis (Forster, 1771)",
+  "how": "fix"
+ },
+ "ナナフシ": {
+  "sci": "Ramulus irregulariterdentata",
+  "key": 9501971,
+  "rank": "SPECIES",
+  "gbifName": "Ramulus irregulariterdentata (Brunner von Wattenwyl, 1907)",
+  "how": "fix"
+ },
+ "ミツバチ": {
+  "sci": "Apis cerana",
+  "key": 1341979,
+  "rank": "SPECIES",
+  "gbifName": "Apis cerana Fabricius, 1793",
+  "how": "fix"
+ },
+ "クマバチ": {
+  "sci": "Xylocopa appendiculata",
+  "key": 1342422,
+  "rank": "SPECIES",
+  "gbifName": "Xylocopa appendiculata Smith, 1852",
+  "how": "fix"
+ },
+ "コオロギ": {
+  "sci": "Teleogryllus emma",
+  "key": 1723508,
+  "rank": "SPECIES",
+  "gbifName": "Teleogryllus emma (Ohmachi & Matsuura, 1951)",
+  "how": "fix"
+ },
+ "キリギリス": {
+  "sci": "Gampsocleis sedakovii",
+  "key": 1694535,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q10502628",
+  "checked": 1
+ },
+ "スズムシ": {
+  "sci": "Meloimorpha japonica",
+  "key": 1719343,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3506153",
+  "checked": 1
+ },
+ "トノサマバッタ": {
+  "sci": "Locusta migratoria",
+  "key": 1713418,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1059580",
+  "checked": 1
+ },
+ "アオスジアゲハ": {
+  "sci": "Graphium sarpedon",
+  "key": 5141212,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1377249",
+  "checked": 1
+ },
+ "ハンミョウ": {
+  "sci": "Cicindela japonica",
+  "key": 11159868,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q22661952",
+  "checked": 1
+ },
+ "アキアカネ": {
+  "sci": "Sympetrum frequens",
+  "key": 1428237,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1314491",
+  "checked": 1
+ },
+ "ジョロウグモ": {
+  "sci": "Trichonephila clavata",
+  "key": 10670284,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q104386227",
+  "checked": 1
+ },
+ "カタツムリ": {
+  "sci": "Euhadra",
+  "key": 4598825,
+  "rank": "GENUS",
+  "gbifName": "Euhadra Pilsbry, 1890",
+  "how": "fix"
+ },
+ "ウグイス": {
+  "sci": "Horornis diphone",
+  "key": 8351644,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27075456",
+  "checked": 1
+ },
+ "ヤマガラ": {
+  "sci": "Sittiparus varius",
+  "key": 6101068,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27075354",
+  "oldKey": 7341813,
+  "checked": 1
+ },
+ "シマエナガ": {
+  "sci": "Aegithalos caudatus",
+  "key": 2495000,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q170831",
+  "checked": 1
+ },
+ "ホオジロ": {
+  "sci": "Emberiza cioides",
+  "key": 2491538,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1076007",
+  "checked": 1
+ },
+ "ムクドリ": {
+  "sci": "Spodiopsar cineraceus",
+  "key": 6100944,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27075595",
+  "checked": 1
+ },
+ "オナガ": {
+  "sci": "Cyanopica cyanus",
+  "key": 7341881,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q503807",
+  "checked": 1
+ },
+ "キビタキ": {
+  "sci": "Ficedula narcissina",
+  "key": 5231288,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1367236",
+  "checked": 1
+ },
+ "モズ": {
+  "sci": "Lanius bucephalus",
+  "key": 2492850,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q804145",
+  "checked": 1
+ },
+ "トビ": {
+  "sci": "Milvus migrans",
+  "key": 5229167,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q80362",
+  "checked": 1
+ },
+ "アオサギ": {
+  "sci": "Ardea cinerea",
+  "key": 9797180,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25273",
+  "checked": 1
+ },
+ "ヤマセミ": {
+  "sci": "Megaceryle lugubris",
+  "key": 2475476,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q371843",
+  "checked": 1
+ },
+ "アカショウビン": {
+  "sci": "Halcyon coromanda",
+  "key": 5228311,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1110083",
+  "checked": 1
+ },
+ "オオタカ": {
+  "sci": "Accipiter gentilis",
+  "key": 2480589,
+  "rank": "SPECIES",
+  "gbifName": "Accipiter gentilis (Linnaeus, 1758)",
+  "how": "fix"
+ },
+ "ハヤブサ": {
+  "sci": "Falco peregrinus",
+  "key": 2481047,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q30535",
+  "checked": 1
+ },
+ "コウノトリ": {
+  "sci": "Ciconia boyciana",
+  "key": 2481916,
+  "rank": "SPECIES",
+  "gbifName": "Ciconia boyciana Swinhoe, 1873",
+  "how": "fix",
+  "region": "asia"
+ },
+ "トキ": {
+  "sci": "Nipponia nippon",
+  "key": 2480810,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q493173",
+  "checked": 1
+ },
+ "アナグマ": {
+  "sci": "Meles anakuma",
+  "key": 2433884,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1576038",
+  "checked": 1
+ },
+ "ハクビシン": {
+  "sci": "Paguma larvata",
+  "key": 2434654,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q626049",
+  "checked": 1
+ },
+ "テン": {
+  "sci": "Martes melampus",
+  "key": 5218859,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1052830",
+  "checked": 1
+ },
+ "イタチ": {
+  "sci": "Mustela",
+  "key": 2433922,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q28521",
+  "checked": 1
+ },
+ "オコジョ": {
+  "sci": "Mustela erminea",
+  "key": 5219019,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25345",
+  "checked": 1
+ },
+ "ヤマネ": {
+  "sci": "Glirulus japonicus",
+  "key": 2439681,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1422952",
+  "checked": 1
+ },
+ "モモンガ": {
+  "sci": "Pteromys",
+  "key": 2437257,
+  "rank": "GENUS",
+  "gbifName": "Pteromys G.Cuvier, 1800",
+  "how": "fix"
+ },
+ "ノウサギ": {
+  "sci": "Lepus brachyurus",
+  "key": 2436711,
+  "rank": "SPECIES",
+  "gbifName": "Lepus brachyurus Temminck, 1844",
+  "how": "fix"
+ },
+ "モグラ": {
+  "sci": "Talpidae",
+  "key": 9469,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q104825",
+  "checked": 1
+ },
+ "ヒグマ": {
+  "sci": "Ursus arctos",
+  "key": 2433433,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q36341",
+  "checked": 1
+ },
+ "イリオモテヤマネコ": {
+  "sci": "Prionailurus bengalensis",
+  "key": 2434903,
+  "rank": "SPECIES",
+  "gbifName": "Prionailurus bengalensis (Kerr, 1792)",
+  "how": "fix",
+  "only": [
+   "JP"
+  ],
+  "note": "西表島だけにすむベンガルヤマネコの亜種"
+ },
+ "ハブ": {
+  "sci": "Protobothrops flavoviridis",
+  "key": 2444178,
+  "rank": "SPECIES",
+  "gbifName": "Protobothrops flavoviridis (Hallowell, 1861)",
+  "how": "fix"
+ },
+ "トムソンガゼル": {
+  "sci": "Eudorcas thomsonii",
+  "key": 7261427,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q271705",
+  "checked": 1
+ },
+ "インパラ": {
+  "sci": "Aepyceros melampus",
+  "key": 2441144,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q132576",
+  "checked": 1
+ },
+ "オリックス": {
+  "sci": "Oryx",
+  "key": 2441123,
+  "rank": "GENUS",
+  "gbifName": "Oryx Blainville, 1816",
+  "how": "fix"
+ },
+ "リカオン": {
+  "sci": "Lycaon pictus",
+  "key": 5219317,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q173651",
+  "checked": 1
+ },
+ "サーバル": {
+  "sci": "Leptailurus serval",
+  "key": 2435172,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q42699",
+  "checked": 1
+ },
+ "アフリカスイギュウ": {
+  "sci": "Syncerus caffer",
+  "key": 2441034,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q160042",
+  "checked": 1
+ },
+ "ツチブタ": {
+  "sci": "Orycteropus afer",
+  "key": 5218416,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q46212",
+  "checked": 1
+ },
+ "センザンコウ": {
+  "sci": "Manidae",
+  "key": 5480,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q9027425",
+  "checked": 1
+ },
+ "ラーテル": {
+  "sci": "Mellivora capensis",
+  "key": 2433695,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q173128",
+  "checked": 1
+ },
+ "ヒョウ": {
+  "sci": "Panthera pardus",
+  "key": 5219436,
+  "rank": "SPECIES",
+  "gbifName": "Panthera pardus (Linnaeus, 1758)",
+  "how": "fix",
+  "free": true
+ },
+ "クロサイ": {
+  "sci": "Diceros bicornis",
+  "key": 5220111,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q95036",
+  "checked": 1
+ },
+ "マントヒヒ": {
+  "sci": "Papio hamadryas",
+  "key": 5219586,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q189484",
+  "checked": 1
+ },
+ "エランド": {
+  "sci": "Taurotragus oryx",
+  "key": 5220167,
+  "rank": "SPECIES",
+  "gbifName": "Taurotragus oryx (Pallas, 1766)",
+  "how": "fix"
+ },
+ "ホワイトライオン": {
+  "sci": "Panthera leo",
+  "key": 5219404,
+  "rank": "SPECIES",
+  "gbifName": "Panthera leo (Linnaeus, 1758)",
+  "how": "fix",
+  "only": [
+   "ZA"
+  ],
+  "note": "白いライオンは南アフリカのティンババティ地域だけ"
+ },
+ "ホロホロチョウ": {
+  "sci": "Numida meleagris",
+  "key": 2473341,
+  "rank": "SPECIES",
+  "gbifName": "Numida meleagris (Linnaeus, 1758)",
+  "how": "fix",
+  "region": "africa",
+  "note": "家畜として飼われる国が多いので、もともとすむアフリカだけ"
+ },
+ "ダルマワシ": {
+  "sci": "Terathopius ecaudatus",
+  "key": 2480377,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q726387",
+  "checked": 1
+ },
+ "ペリカン": {
+  "sci": "Pelecanus onocrotalus",
+  "key": 2480350,
+  "rank": "SPECIES",
+  "gbifName": "Pelecanus onocrotalus Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ニシキヘビ": {
+  "sci": "Pythonidae",
+  "key": 4287591,
+  "rank": "FAMILY",
+  "gbifName": "Pythonidae",
+  "how": "fix"
+ },
+ "レッドヘッドアガマ": {
+  "sci": "Agama agama",
+  "key": 5226308,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q770750",
+  "checked": 1
+ },
+ "ツノダシ": {
+  "sci": "Zanclus cornutus",
+  "key": 2374663,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q941448",
+  "checked": 1
+ },
+ "キイロハギ": {
+  "sci": "Zebrasoma flavescens",
+  "key": 2379869,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q900868",
+  "checked": 1
+ },
+ "ハナゴイ": {
+  "sci": "Pseudanthias pascalus",
+  "key": 2387675,
+  "rank": "SPECIES",
+  "gbifName": "Pseudanthias pascalus (Jordan & Tanaka, 1927)",
+  "how": "fix"
+ },
+ "キンギョハナダイ": {
+  "sci": "Pseudanthias squamipinnis",
+  "key": 2387652,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1051716",
+  "checked": 1
+ },
+ "ハタタテハゼ": {
+  "sci": "Nemateleotris magnifica",
+  "key": 2385839,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1409451",
+  "checked": 1
+ },
+ "チンアナゴ": {
+  "sci": "Heteroconger hassi",
+  "key": 2403157,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1232721",
+  "checked": 1
+ },
+ "ニシキテグリ": {
+  "sci": "Synchiropus splendidus",
+  "key": 2386640,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q77062",
+  "checked": 1
+ },
+ "クダゴンベ": {
+  "sci": "Oxycirrhites typus",
+  "key": 2375203,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1798327",
+  "checked": 1
+ },
+ "ヘコアユ": {
+  "sci": "Aeoliscus strigatus",
+  "key": 2333562,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1519664",
+  "checked": 1
+ },
+ "フエヤッコダイ": {
+  "sci": "Forcipiger flavissimus",
+  "key": 2385706,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1499346",
+  "checked": 1
+ },
+ "モンガラカワハギ": {
+  "sci": "Balistoides conspicillum",
+  "key": 2407129,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q973548",
+  "checked": 1
+ },
+ "アオブダイ": {
+  "sci": "Scarus ovifrons",
+  "key": 2393765,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1831824",
+  "checked": 1
+ },
+ "カツオ": {
+  "sci": "Katsuwonus pelamis",
+  "key": 2374191,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q633957",
+  "checked": 1
+ },
+ "シイラ": {
+  "sci": "Coryphaena hippurus",
+  "key": 2381939,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q14443",
+  "checked": 1
+ },
+ "トビウオ": {
+  "sci": "Exocoetidae",
+  "key": 2968,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q183686",
+  "checked": 1
+ },
+ "オニカマス": {
+  "sci": "Sphyraena barracuda",
+  "key": 9784990,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2306485",
+  "checked": 1
+ },
+ "コバンザメ": {
+  "sci": "Echeneis naucrates",
+  "key": 2375300,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1156517",
+  "checked": 1
+ },
+ "シュモクザメ": {
+  "sci": "Sphyrnidae",
+  "key": 2207,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q208490",
+  "checked": 1
+ },
+ "ホホジロザメ": {
+  "sci": "Carcharodon carcharias",
+  "key": 2420694,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q129026",
+  "checked": 1
+ },
+ "バンドウイルカ": {
+  "sci": "Tursiops truncatus",
+  "key": 2440447,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q174199",
+  "checked": 1
+ },
+ "ジュゴン": {
+  "sci": "Dugong dugon",
+  "key": 9729967,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q129544",
+  "checked": 1
+ },
+ "ウミヘビ": {
+  "sci": "Laticauda",
+  "key": 2450145,
+  "rank": "GENUS",
+  "gbifName": "Laticauda Laurenti, 1768",
+  "how": "fix"
+ },
+ "オニヒトデ": {
+  "sci": "Acanthaster planci",
+  "key": 2271208,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26634",
+  "checked": 1
+ },
+ "アオミノウミウシ": {
+  "sci": "Glaucus atlanticus",
+  "key": 5190072,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q131757",
+  "checked": 1
+ },
+ "リーフィーシードラゴン": {
+  "sci": "Phycodurus eques",
+  "key": 2332986,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q501644",
+  "checked": 1
+ },
+ "テナガザル": {
+  "sci": "Hylobatidae",
+  "key": 5484,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q185939",
+  "checked": 1
+ },
+ "マンドリル": {
+  "sci": "Mandrillus sphinx",
+  "key": 5219556,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q189868",
+  "checked": 1
+ },
+ "チンパンジー": {
+  "sci": "Pan troglodytes",
+  "key": 5219534,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q4126704",
+  "checked": 1
+ },
+ "ボノボ": {
+  "sci": "Pan paniscus",
+  "key": 5219533,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q19537",
+  "checked": 1
+ },
+ "スローロリス": {
+  "sci": "Nycticebus",
+  "key": 2436627,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q74941",
+  "checked": 1
+ },
+ "ワオキツネザル": {
+  "sci": "Lemur catta",
+  "key": 2436412,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q185385",
+  "checked": 1
+ },
+ "ウンピョウ": {
+  "sci": "Neofelis nebulosa",
+  "key": 2435079,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q36135",
+  "checked": 1
+ },
+ "クロヒョウ": {
+  "sci": "Panthera pardus",
+  "key": 5219436,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q34706",
+  "checked": 1
+ },
+ "オカピ": {
+  "sci": "Okapia johnstoni",
+  "key": 2441207,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q82037",
+  "checked": 1
+ },
+ "コビトカバ": {
+  "sci": "Choeropsis liberiensis",
+  "key": 2441249,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q22110899",
+  "oldKey": 5787064,
+  "checked": 1
+ },
+ "オオアリクイ": {
+  "sci": "Myrmecophaga tridactyla",
+  "key": 2436346,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q203033",
+  "checked": 1
+ },
+ "アルマジロ": {
+  "sci": "Dasypus novemcinctus",
+  "key": 2440779,
+  "rank": "SPECIES",
+  "gbifName": "Dasypus novemcinctus Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ピグミーマーモセット": {
+  "sci": "Callithrix pygmaea",
+  "key": 4827382,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q244361",
+  "oldKey": 5219535,
+  "checked": 1
+ },
+ "リスザル": {
+  "sci": "Saimiri",
+  "key": 2436659,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q309200",
+  "checked": 1
+ },
+ "サイチョウ": {
+  "sci": "Buceros rhinoceros",
+  "key": 2476004,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q751036",
+  "checked": 1
+ },
+ "ヨウム": {
+  "sci": "Psittacus erithacus",
+  "key": 2480181,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q220328",
+  "checked": 1
+ },
+ "コバタン": {
+  "sci": "Cacatua sulphurea",
+  "key": 2479893,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q372906",
+  "checked": 1
+ },
+ "ルリコンゴウインコ": {
+  "sci": "Ara ararauna",
+  "key": 5959231,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q205477",
+  "checked": 1
+ },
+ "ショウジョウコウカンチョウ": {
+  "sci": "Cardinalis cardinalis",
+  "key": 2490384,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q726389",
+  "checked": 1
+ },
+ "アンデスイワドリ": {
+  "sci": "Rupicola peruvianus",
+  "key": 5230374,
+  "rank": "SPECIES",
+  "gbifName": "Rupicola peruvianus (Latham, 1790)",
+  "how": "fix"
+ },
+ "フキナガシフウチョウ": {
+  "sci": "Pteridophora alberti",
+  "key": 2494888,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q795560",
+  "checked": 1
+ },
+ "カンザシフウチョウ": {
+  "sci": "Parotia sefilata",
+  "key": 2494892,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1080361",
+  "checked": 1
+ },
+ "ヒクイドリ": {
+  "sci": "Casuarius casuarius",
+  "key": 5231783,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q375790",
+  "checked": 1
+ },
+ "アレクサンドラトリバネアゲハ": {
+  "sci": "Ornithoptera alexandrae",
+  "key": 1937441,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q932602",
+  "checked": 1
+ },
+ "ゴライアスオオツノハナムグリ": {
+  "sci": "Goliathus",
+  "key": 1076778,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q492946",
+  "checked": 1
+ },
+ "ヤンバルテナガコガネ": {
+  "sci": "Cheirotonus jambar",
+  "key": 1072111,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q7735824",
+  "checked": 1
+ },
+ "ツマベニチョウ": {
+  "sci": "Hebomoia glaucippe",
+  "key": 1919951,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1306410",
+  "checked": 1
+ },
+ "ジンメンカメムシ": {
+  "sci": "Catacanthus incarnatus",
+  "key": 10202227,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q7779279",
+  "checked": 1
+ },
+ "コノハムシ": {
+  "sci": "Phylliidae",
+  "key": 9461,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q282198",
+  "checked": 1
+ },
+ "ニセハナマオウカマキリ": {
+  "sci": "Idolomantis diabolica",
+  "key": 1406692,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2407018",
+  "checked": 1
+ },
+ "タランチュラ": {
+  "sci": "Theraphosidae",
+  "key": 5650,
+  "rank": "FAMILY",
+  "gbifName": "Theraphosidae",
+  "how": "fix"
+ },
+ "ヨツコブツノゼミ": {
+  "sci": "Bocydium tintinnabuliferum",
+  "key": 2022243,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q10431931",
+  "checked": 1
+ },
+ "クレステッドゲッコー": {
+  "sci": "Rhacodactylus ciliatus",
+  "key": 2446592,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1394001",
+  "checked": 1
+ },
+ "バシリスク": {
+  "sci": "Basiliscus",
+  "key": 2448619,
+  "rank": "GENUS",
+  "gbifName": "Basiliscus Laurenti, 1768",
+  "how": "fix"
+ },
+ "マタマタ": {
+  "sci": "Chelus fimbriatus",
+  "key": 2441927,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q317386",
+  "checked": 1
+ },
+ "インドガビアル": {
+  "sci": "Gavialis gangeticus",
+  "key": 2441360,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q17134",
+  "checked": 1
+ },
+ "テッポウウオ": {
+  "sci": "Toxotes",
+  "key": 2369587,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q732534",
+  "checked": 1
+ },
+ "レッドテールキャットフィッシュ": {
+  "sci": "Phractocephalus hemioliopterus",
+  "key": 2338793,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1854173",
+  "checked": 1
+ },
+ "ピライーバ": {
+  "sci": "Brachyplatystoma filamentosum",
+  "key": 2338822,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1577680",
+  "checked": 1
+ },
+ "アリゲーターガー": {
+  "sci": "Atractosteus spatula",
+  "key": 2346754,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q522735",
+  "checked": 1
+ },
+ "ベタ": {
+  "sci": "Betta",
+  "key": 2393980,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q4164940",
+  "checked": 1
+ },
+ "グッピー": {
+  "sci": "Poecilia reticulata",
+  "key": 2350050,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q178202",
+  "checked": 1
+ },
+ "カージナルテトラ": {
+  "sci": "Paracheirodon axelrodi",
+  "key": 2353911,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q590731",
+  "checked": 1
+ },
+ "ハイギョ": {
+  "sci": "Protopterus",
+  "key": 2441252,
+  "rank": "GENUS",
+  "gbifName": "Protopterus Owen, 1839",
+  "how": "fix"
+ },
+ "アマゾンカワイルカ": {
+  "sci": "Inia geoffrensis",
+  "key": 2440314,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q205329",
+  "checked": 1
+ },
+ "マナティー": {
+  "sci": "Trichechus",
+  "key": 2435291,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q42797",
+  "checked": 1
+ },
+ "ホタルイカ": {
+  "sci": "Watasenia scintillans",
+  "key": 2290275,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q303718",
+  "checked": 1
+ },
+ "ハダカイワシ": {
+  "sci": "Myctophidae",
+  "key": 4217,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q1975704",
+  "checked": 1
+ },
+ "ヌタウナギ": {
+  "sci": "Myxinidae",
+  "key": 5870,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q75713",
+  "checked": 1
+ },
+ "オニキンメ": {
+  "sci": "Anoplogaster cornuta",
+  "key": 2356711,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1885885",
+  "checked": 1
+ },
+ "ミズウオ": {
+  "sci": "Alepisaurus ferox",
+  "key": 2401692,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q621223",
+  "checked": 1
+ },
+ "ホウライエソ": {
+  "sci": "Chauliodus sloani",
+  "key": 5203203,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q849341",
+  "checked": 1
+ },
+ "キチジ": {
+  "sci": "Sebastolobus macrochir",
+  "key": 2335324,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2751602",
+  "checked": 1
+ },
+ "ユノハナガニ": {
+  "sci": "Gandalfus yunohana",
+  "key": 5863755,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5520598",
+  "checked": 1
+ },
+ "テングギンザメ": {
+  "sci": "Rhinochimaera pacifica",
+  "key": 2417445,
+  "rank": "SPECIES",
+  "gbifName": "Rhinochimaera pacifica (Mitsukuri, 1895)",
+  "how": "fix"
+ },
+ "フクロウナギ": {
+  "sci": "Eurypharynx pelecanoides",
+  "key": 2415381,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1332088",
+  "checked": 1
+ },
+ "オオクラゲダコ": {
+  "sci": "Grimpoteuthis",
+  "key": 2289261,
+  "rank": "GENUS",
+  "gbifName": "Grimpoteuthis G.C.Robson, 1932",
+  "how": "fix"
+ },
+ "ニュウドウカジカ": {
+  "sci": "Psychrolutes phrictus",
+  "key": 2334917,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q141387",
+  "checked": 1
+ },
+ "フウセンウナギ": {
+  "sci": "Saccopharynx",
+  "key": 2415364,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q1538889",
+  "checked": 1
+ },
+ "ミツクリザメ": {
+  "sci": "Mitsukurina owstoni",
+  "key": 2420637,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q499461",
+  "checked": 1
+ },
+ "メガマウス": {
+  "sci": "Megachasma pelagios",
+  "key": 2420718,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q106728",
+  "checked": 1
+ },
+ "マリアナスネイルフィッシュ": {
+  "sci": "Pseudoliparis swirei",
+  "key": 9627685,
+  "rank": "SPECIES",
+  "gbifName": "Pseudoliparis swirei Gerringer & Linley, 2017",
+  "how": "fix"
+ },
+ "マッコウクジラ": {
+  "sci": "Physeter macrocephalus",
+  "key": 8123917,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q81214",
+  "checked": 1
+ },
+ "ホッケ": {
+  "sci": "Pleurogrammus azonus",
+  "key": 2336513,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q857739",
+  "checked": 1
+ },
+ "マダラ": {
+  "sci": "Gadus macrocephalus",
+  "key": 2415853,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q783575",
+  "checked": 1
+ },
+ "スケトウダラ": {
+  "sci": "Theragra chalcogramma",
+  "key": 2415769,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q846231",
+  "oldKey": 2415762,
+  "checked": 1
+ },
+ "ニシン": {
+  "sci": "Clupea pallasii",
+  "key": 4284072,
+  "rank": "SPECIES",
+  "gbifName": "Clupea pallasii Valenciennes, 1847",
+  "how": "fix"
+ },
+ "ハタハタ": {
+  "sci": "Arctoscopus japonicus",
+  "key": 2390493,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2386554",
+  "checked": 1
+ },
+ "クリオネ": {
+  "sci": "Clione limacina",
+  "key": 5193700,
+  "rank": "SPECIES",
+  "gbifName": "Clione limacina (Phipps, 1774)",
+  "how": "fix"
+ },
+ "ダンゴウオ": {
+  "sci": "Lethotremus awae",
+  "key": 2336824,
+  "rank": "SPECIES",
+  "gbifName": "Lethotremus awae Jordan & Snyder, 1902",
+  "how": "fix"
+ },
+ "ゲンゲ": {
+  "sci": "Astragalus sinicus",
+  "key": 5345082,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5368920",
+  "checked": 1
+ },
+ "オオカミウオ": {
+  "sci": "Anarhichas orientalis",
+  "key": 2392206,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q28810",
+  "checked": 1
+ },
+ "シロイルカ": {
+  "sci": "Delphinapterus leucas",
+  "key": 5220003,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q132072",
+  "checked": 1
+ },
+ "イッカク": {
+  "sci": "Monodon monoceros",
+  "key": 5220008,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q159426",
+  "checked": 1
+ },
+ "シャチ": {
+  "sci": "Orcinus orca",
+  "key": 2440483,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26843",
+  "checked": 1
+ },
+ "ラッコ": {
+  "sci": "Enhydra lutris",
+  "key": 2433670,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q41407",
+  "checked": 1
+ },
+ "ゴマフアザラシ": {
+  "sci": "Phoca largha",
+  "key": 2434791,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q494968",
+  "checked": 1
+ },
+ "トド": {
+  "sci": "Eumetopias jubatus",
+  "key": 2433462,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q431981",
+  "checked": 1
+ },
+ "オットセイ": {
+  "sci": "Callorhinus ursinus",
+  "key": 2433487,
+  "rank": "SPECIES",
+  "gbifName": "Callorhinus ursinus (Linnaeus, 1758)",
+  "how": "fix"
+ },
+ "ズキンアザラシ": {
+  "sci": "Cystophora cristata",
+  "key": 5219378,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q214287",
+  "checked": 1
+ },
+ "セイウチ": {
+  "sci": "Odobenus rosmarus",
+  "key": 5218819,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q40994",
+  "checked": 1
+ },
+ "ホッキョクグマ": {
+  "sci": "Ursus maritimus",
+  "key": 2433451,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q33609",
+  "checked": 1
+ },
+ "ホッキョクギツネ": {
+  "sci": "Vulpes lagopus",
+  "key": 5219303,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q82738",
+  "checked": 1
+ },
+ "エトピリカ": {
+  "sci": "Fratercula cirrhata",
+  "key": 2481357,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q838607",
+  "checked": 1
+ },
+ "ニシツノメドリ": {
+  "sci": "Fratercula arctica",
+  "key": 2481353,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26685",
+  "checked": 1
+ },
+ "シロフクロウ": {
+  "sci": "Bubo scandiacus",
+  "key": 5959143,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q170177",
+  "checked": 1
+ },
+ "シマフクロウ": {
+  "sci": "Bubo blakistoni",
+  "key": 5959145,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1137288",
+  "checked": 1
+ },
+ "アホウドリ": {
+  "sci": "Phoebastria albatrus",
+  "key": 2481385,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q853412",
+  "checked": 1
+ },
+ "オオミズナギドリ": {
+  "sci": "Calonectris leucomelas",
+  "key": 2481519,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q181320",
+  "checked": 1
+ },
+ "カラフトフクロウ": {
+  "sci": "Strix nebulosa",
+  "key": 2497522,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q200724",
+  "checked": 1
+ },
+ "ヒトコブラクダ": {
+  "sci": "Camelus dromedarius",
+  "key": 9055455,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q71516",
+  "checked": 1
+ },
+ "フェネック": {
+  "sci": "Vulpes zerda",
+  "key": 5219310,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q131564",
+  "checked": 1
+ },
+ "チベットスナギツネ": {
+  "sci": "Vulpes ferrilata",
+  "key": 5219309,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q319070",
+  "checked": 1
+ },
+ "オオミミギツネ": {
+  "sci": "Otocyon megalotis",
+  "key": 2434349,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q200400",
+  "checked": 1
+ },
+ "サバクキンモグラ": {
+  "sci": "Eremitalpa granti",
+  "key": 2432155,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q965668",
+  "checked": 1
+ },
+ "コミミトビネズミ": {
+  "sci": "Salpingotus kozlovi",
+  "key": 2439498,
+  "rank": "SPECIES",
+  "gbifName": "Salpingotus kozlovi Vinogradov, 1922",
+  "how": "fix"
+ },
+ "サイガ": {
+  "sci": "Saiga tatarica",
+  "key": 2441067,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q126683",
+  "checked": 1
+ },
+ "カラカル": {
+  "sci": "Caracal caracal",
+  "key": 2435010,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q30847",
+  "checked": 1
+ },
+ "ジェレヌク": {
+  "sci": "Litocranius walleri",
+  "key": 2441093,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q208112",
+  "checked": 1
+ },
+ "セーブルアンテロープ": {
+  "sci": "Hippotragus niger",
+  "key": 2441031,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q239381",
+  "checked": 1
+ },
+ "ガラガラヘビ": {
+  "sci": "Crotalus",
+  "key": 2444354,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q463637",
+  "checked": 1
+ },
+ "アルマジロトカゲ": {
+  "sci": "Ouroborus cataphractus",
+  "key": 7536957,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q777490",
+  "checked": 1
+ },
+ "エリマキトカゲ": {
+  "sci": "Chlamydosaurus kingii",
+  "key": 2466087,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q501566",
+  "checked": 1
+ },
+ "サソリ": {
+  "sci": "Androctonus",
+  "key": 4656247,
+  "rank": "GENUS",
+  "gbifName": "Androctonus Ehrenberg, 1828",
+  "how": "fix"
+ },
+ "カカトアルキ": {
+  "sci": "Mantophasmatidae",
+  "key": 7924,
+  "rank": "FAMILY",
+  "gbifName": "Mantophasmatidae",
+  "how": "fix"
+ },
+ "オオミチバシリ": {
+  "sci": "Geococcyx californianus",
+  "key": 2496459,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q634804",
+  "checked": 1
+ },
+ "コンドル": {
+  "sci": "Vultur gryphus",
+  "key": 2481907,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q170598",
+  "checked": 1
+ },
+ "コウテイペンギン": {
+  "sci": "Aptenodytes forsteri",
+  "key": 2481661,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q161829",
+  "checked": 1
+ },
+ "アデリーペンギン": {
+  "sci": "Pygoscelis adeliae",
+  "key": 2481663,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q187958",
+  "checked": 1
+ },
+ "イワトビペンギン": {
+  "sci": "Eudyptes chrysocome",
+  "key": 2481635,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q688641",
+  "checked": 1
+ },
+ "ジェンツーペンギン": {
+  "sci": "Pygoscelis papua",
+  "key": 2481666,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q213021",
+  "checked": 1
+ },
+ "キングペンギン": {
+  "sci": "Aptenodytes patagonicus",
+  "key": 2481660,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q182209",
+  "checked": 1
+ },
+ "マカロニペンギン": {
+  "sci": "Eudyptes chrysolophus",
+  "key": 2481643,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q217494",
+  "checked": 1
+ },
+ "ナンキョクオキアミ": {
+  "sci": "Euphausia superba",
+  "key": 2228010,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q571443",
+  "checked": 1
+ },
+ "ミナミゾウアザラシ": {
+  "sci": "Mirounga leonina",
+  "key": 2434814,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q215343",
+  "checked": 1
+ },
+ "ザトウクジラ": {
+  "sci": "Megaptera novaeangliae",
+  "key": 5220086,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q132905",
+  "checked": 1
+ },
+ "ナガスクジラ": {
+  "sci": "Balaenoptera physalus",
+  "key": 2440718,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q179020",
+  "checked": 1
+ },
+ "シロナガスクジラ": {
+  "sci": "Balaenoptera musculus",
+  "key": 2440735,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q42196",
+  "checked": 1
+ },
+ "ユキヒョウ": {
+  "sci": "Panthera uncia",
+  "key": 2435238,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q30197",
+  "oldKey": 5787213,
+  "checked": 1
+ },
+ "アルパカ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "リャマ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ヤマビスカッチャ": {
+  "sci": "Lagidium viscacia",
+  "key": 2439834,
+  "rank": "SPECIES",
+  "gbifName": "Lagidium viscacia (Molina, 1782)",
+  "how": "fix"
+ },
+ "マーコール": {
+  "sci": "Capra falconeri",
+  "key": 2441050,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q187927",
+  "checked": 1
+ },
+ "メガネグマ": {
+  "sci": "Tremarctos ornatus",
+  "key": 2433401,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q137641",
+  "checked": 1
+ },
+ "ゲラダヒヒ": {
+  "sci": "Theropithecus gelada",
+  "key": 2436553,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q194080",
+  "checked": 1
+ },
+ "ヘラジカ": {
+  "sci": "Alces alces",
+  "key": 2440940,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q35517",
+  "checked": 1
+ },
+ "トナカイ": {
+  "sci": "Rangifer tarandus",
+  "key": 5220114,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q39624",
+  "checked": 1
+ },
+ "アメリカバイソン": {
+  "sci": "Bison bison",
+  "key": 2441176,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q82728",
+  "checked": 1
+ },
+ "オオカミ": {
+  "sci": "Canis lupus",
+  "key": 5219173,
+  "rank": "SPECIES",
+  "gbifName": "Canis lupus Linnaeus, 1758",
+  "how": "fix",
+  "note": "イヌ(家畜)の記録は引いた",
+  "minus": 6164210
+ },
+ "イヌワシ": {
+  "sci": "Aquila chrysaetos",
+  "key": 2480506,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q41181",
+  "checked": 1
+ },
+ "カカポ": {
+  "sci": "Strigops habroptila",
+  "key": 2479236,
+  "rank": "SPECIES",
+  "gbifName": "Strigops habroptila G.R.Gray, 1845",
+  "how": "fix",
+  "only": [
+   "NZ"
+  ],
+  "note": "保護のため GBIF では位置がかくされている。ニュージーランドだけにすむ"
+ },
+ "キーウィ": {
+  "sci": "Apteryx",
+  "key": 2495138,
+  "rank": "GENUS",
+  "gbifName": "Apteryx Shaw, 1813",
+  "how": "fix"
+ },
+ "コアラ": {
+  "sci": "Phascolarctos cinereus",
+  "key": 2440012,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q36101",
+  "checked": 1
+ },
+ "ウォンバット": {
+  "sci": "Vombatus ursinus",
+  "key": 2440301,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q752436",
+  "checked": 1
+ },
+ "カモノハシ": {
+  "sci": "Ornithorhynchus anatinus",
+  "key": 2433376,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q15343",
+  "checked": 1
+ },
+ "ハリモグラ": {
+  "sci": "Tachyglossus aculeatus",
+  "key": 2433378,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q193182",
+  "checked": 1
+ },
+ "タスマニアデビル": {
+  "sci": "Sarcophilus harrisii",
+  "key": 2435451,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q134964",
+  "checked": 1
+ },
+ "クアッカワラビー": {
+  "sci": "Setonix brachyurus",
+  "key": 2440110,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q726151",
+  "checked": 1
+ },
+ "ワラビー": {
+  "sci": "Notamacropus rufogriseus",
+  "key": 9589697,
+  "rank": "SPECIES",
+  "gbifName": "Notamacropus rufogriseus (Desmarest, 1817)",
+  "how": "fix"
+ },
+ "フクロモモンガ": {
+  "sci": "Petaurus breviceps",
+  "key": 2440043,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q723435",
+  "checked": 1
+ },
+ "フクロミツスイ": {
+  "sci": "Tarsipes rostratus",
+  "key": 2440056,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q752020",
+  "checked": 1
+ },
+ "エミュー": {
+  "sci": "Dromaius novaehollandiae",
+  "key": 2495134,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q93208",
+  "checked": 1
+ },
+ "コクチョウ": {
+  "sci": "Cygnus atratus",
+  "key": 2498344,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q131044",
+  "checked": 1
+ },
+ "アブラコウモリ": {
+  "sci": "Pipistrellus abramus",
+  "key": 5707125,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1831672",
+  "checked": 1
+ },
+ "ウマヅラコウモリ": {
+  "sci": "Hypsignathus monstrosus",
+  "key": 2432958,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q304912",
+  "checked": 1
+ },
+ "シロヘラコウモリ": {
+  "sci": "Ectophylla alba",
+  "key": 2433222,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q301286",
+  "checked": 1
+ },
+ "ショウガラゴ": {
+  "sci": "Galago senegalensis",
+  "key": 9198359,
+  "rank": "SPECIES",
+  "gbifName": "Galago senegalensis É.Geoffroy Saint-Hilaire, 1796",
+  "how": "fix"
+ },
+ "アイアイ": {
+  "sci": "Daubentonia madagascariensis",
+  "key": 5219587,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q186778",
+  "checked": 1
+ },
+ "ハリネズミ": {
+  "sci": "Erinaceus europaeus",
+  "key": 5219616,
+  "rank": "SPECIES",
+  "gbifName": "Erinaceus europaeus Linnaeus, 1758",
+  "how": "fix"
+ },
+ "アライグマ": {
+  "sci": "Procyon lotor",
+  "key": 5218786,
+  "rank": "SPECIES",
+  "gbifName": "Procyon lotor (Linnaeus, 1758)",
+  "how": "fix",
+  "note": "日本やヨーロッパでは外来種として野生化している",
+  "free": true
+ },
+ "スカンク": {
+  "sci": "Mephitidae",
+  "key": 9679,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q83244",
+  "checked": 1
+ },
+ "ヤマアラシ": {
+  "sci": "Hystrix",
+  "key": 2311276,
+  "rank": "GENUS",
+  "gbifName": "Hystrix Linnaeus, 1758",
+  "how": "fix"
+ },
+ "メンフクロウ": {
+  "sci": "Tyto alba",
+  "key": 2497921,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25317",
+  "checked": 1
+ },
+ "ミミズク": {
+  "sci": "Bubo bubo",
+  "key": 5959092,
+  "rank": "SPECIES",
+  "gbifName": "Bubo bubo (Linnaeus, 1758)",
+  "how": "fix"
+ },
+ "ガマグチヨタカ": {
+  "sci": "Podargidae",
+  "key": 9337,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q788536",
+  "checked": 1
+ },
+ "ロージーメイプルモス": {
+  "sci": "Dryocampa rubicunda",
+  "key": 1865862,
+  "rank": "SPECIES",
+  "gbifName": "Dryocampa rubicunda Fabricius, 1793",
+  "how": "fix"
+ },
+ "オオスカシバ": {
+  "sci": "Cephonodes hylas",
+  "key": 1863034,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1937238",
+  "checked": 1
+ },
+ "コスズメ": {
+  "sci": "Theretra japonica",
+  "key": 11907754,
+  "rank": "SPECIES",
+  "gbifName": "Theretra japonica Boisduval, 1869",
+  "how": "fix"
+ },
+ "オオゴマダラ": {
+  "sci": "Idea leuconoe",
+  "key": 1893266,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q698259",
+  "checked": 1
+ },
+ "マルバネルリマダラ": {
+  "sci": "Euploea eunice",
+  "key": 5137085,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2674249",
+  "checked": 1
+ },
+ "ヒロオヒルヤモリ": {
+  "sci": "Phelsuma laticauda",
+  "key": 2447506,
+  "rank": "SPECIES",
+  "gbifName": "Phelsuma laticauda (Boettger, 1880)",
+  "how": "fix"
+ },
+ "ドードー": {
+  "skip": "ぜつめつ(いまは どの国にも いない)"
+ },
+ "モア": {
+  "skip": "ぜつめつ(いまは どの国にも いない)"
+ },
+ "オオウミガラス": {
+  "skip": "ぜつめつ(いまは どの国にも いない)"
+ },
+ "リョコウバト": {
+  "skip": "ぜつめつ(いまは どの国にも いない)"
+ },
+ "フクロオオカミ": {
+  "skip": "ぜつめつ(いまは どの国にも いない)"
+ },
+ "クアッガ": {
+  "skip": "ぜつめつ(いまは どの国にも いない)"
+ },
+ "ステラーカイギュウ": {
+  "skip": "ぜつめつ(いまは どの国にも いない)"
+ },
+ "タカヘ": {
+  "sci": "Porphyrio hochstetteri",
+  "key": 5228153,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q212302",
+  "checked": 1
+ },
+ "ヤンバルクイナ": {
+  "sci": "Hypotaenidia okinawae",
+  "key": 2474542,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q28114050",
+  "oldKey": 10948075,
+  "checked": 1
+ },
+ "ハワイガン": {
+  "sci": "Branta sandvicensis",
+  "key": 5232445,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q687695",
+  "checked": 1
+ },
+ "ハイランド牛": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "水牛": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "コブウシ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ベルテッドギャロウェイ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "サフォーク": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ヴァレーブラックノーズ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ダマスカスヤギ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "黒豚": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "木曽馬": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ポニー": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ロバ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ラバ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ラマ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ガチョウ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "チャボ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "烏骨鶏": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "軍鶏": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "七面鳥": {
+  "sci": "Meleagris gallopavo",
+  "key": 9606290,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26844",
+  "checked": 1
+ },
+ "ウズラ": {
+  "sci": "Coturnix japonica",
+  "key": 2474162,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q716869",
+  "checked": 1
+ },
+ "カンムリアヒル": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "モルモット": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ハムスター": {
+  "sci": "Mesocricetus auratus",
+  "key": 2438482,
+  "rank": "SPECIES",
+  "gbifName": "Mesocricetus auratus (Waterhouse, 1839)",
+  "how": "fix"
+ },
+ "チンチラ": {
+  "sci": "Chinchilla",
+  "key": 2439828,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q192930",
+  "checked": 1
+ },
+ "デグー": {
+  "sci": "Octodon degus",
+  "key": 5219900,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q281008",
+  "checked": 1
+ },
+ "フェレット": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ネザーランドドワーフ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ホーランドロップ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "アンゴラウサギ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "カヤネズミ": {
+  "sci": "Micromys minutus",
+  "key": 5219833,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q209516",
+  "checked": 1
+ },
+ "シマリス": {
+  "sci": "Tamias sibiricus",
+  "key": 2437450,
+  "rank": "SPECIES",
+  "gbifName": "Tamias sibiricus (Laxmann, 1769)",
+  "how": "fix"
+ },
+ "マメルリハインコ": {
+  "sci": "Forpus coelestis",
+  "key": 2479087,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q882870",
+  "checked": 1
+ },
+ "コザクラインコ": {
+  "sci": "Agapornis roseicollis",
+  "key": 9770031,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q632213",
+  "checked": 1
+ },
+ "オカメインコ": {
+  "sci": "Nymphicus hollandicus",
+  "key": 2479977,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q514809",
+  "checked": 1
+ },
+ "九官鳥": {
+  "sci": "Gracula religiosa",
+  "key": 2488999,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q337416",
+  "checked": 1
+ },
+ "キンカチョウ": {
+  "sci": "Taeniopygia guttata",
+  "key": 2493633,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q331065",
+  "checked": 1
+ },
+ "ジュウシマツ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "サクラブンチョウ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "カナリア": {
+  "sci": "Serinus canaria",
+  "key": 2494303,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q192524",
+  "checked": 1
+ },
+ "ランチュウ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "桜錦": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ピンポンパール": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "緋鯉": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ノーザンパイク": {
+  "sci": "Esox lucius",
+  "key": 2346633,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q165278",
+  "checked": 1
+ },
+ "パーチ": {
+  "sci": "Perca fluviatilis",
+  "key": 8140485,
+  "rank": "SPECIES",
+  "gbifName": "Perca fluviatilis Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ハイランドカープ": {
+  "sci": "Xenoophorus captivus",
+  "key": 2347701,
+  "rank": "SPECIES",
+  "gbifName": "Xenoophorus captivus (Hubbs, 1924)",
+  "how": "fix"
+ },
+ "コリドラス・ステルバイ": {
+  "sci": "Corydoras sterbai",
+  "key": 2342679,
+  "rank": "SPECIES",
+  "gbifName": "Corydoras sterbai Knaack, 1962",
+  "how": "fix"
+ },
+ "ブッシープレコ": {
+  "sci": "Ancistrus",
+  "key": 2339294,
+  "rank": "GENUS",
+  "gbifName": "Ancistrus Kner, 1854",
+  "how": "fix"
+ },
+ "エンドリケリー": {
+  "sci": "Polypterus endlicherii",
+  "key": 4287124,
+  "rank": "SPECIES",
+  "gbifName": "Polypterus endlicherii Heckel, 1847",
+  "how": "fix"
+ },
+ "ナイフフィッシュ": {
+  "sci": "Notopteridae",
+  "key": 4231,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q446602",
+  "checked": 1
+ },
+ "ウミシダ": {
+  "sci": "Anneissia japonica",
+  "key": 7545120,
+  "rank": "SPECIES",
+  "gbifName": "Anneissia japonica (Müller, 1841)",
+  "how": "fix"
+ },
+ "パイプウニ": {
+  "sci": "Heterocentrotus mamillatus",
+  "key": 5842749,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q277658",
+  "checked": 1
+ },
+ "ノコギリウニ": {
+  "sci": "Prionocidaris baculosa",
+  "key": 4341476,
+  "rank": "SPECIES",
+  "gbifName": "Prionocidaris baculosa (Lamarck, 1816)",
+  "how": "fix"
+ },
+ "シラヒゲウニ": {
+  "sci": "Tripneustes gratilla",
+  "key": 4341500,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1811877",
+  "checked": 1
+ },
+ "ハタンポ": {
+  "sci": "Pempheris japonica",
+  "key": 2374375,
+  "rank": "SPECIES",
+  "gbifName": "Pempheris japonica Döderlein, 1883",
+  "how": "fix"
+ },
+ "エリザベスウミウシ": {
+  "sci": "Chromodoris elisabethina",
+  "key": 5859615,
+  "rank": "SPECIES",
+  "gbifName": "Chromodoris elisabethina Bergh, 1877",
+  "how": "fix"
+ },
+ "シロウミウシ": {
+  "sci": "Chromodoris orientalis",
+  "key": 5859618,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5113869",
+  "checked": 1
+ },
+ "アオウミウシ": {
+  "sci": "Hypselodoris festiva",
+  "key": 9775639,
+  "rank": "SPECIES",
+  "gbifName": "Hypselodoris festiva (A.Adams, 1861)",
+  "how": "fix"
+ },
+ "カゴカキダイ": {
+  "sci": "Microcanthus strigatus",
+  "key": 2381246,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2110899",
+  "checked": 1
+ },
+ "マガキガイ": {
+  "sci": "Conomurex luhuanus",
+  "key": 6489952,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5162153",
+  "checked": 1
+ },
+ "トビイカ": {
+  "sci": "Sthenoteuthis oualaniensis",
+  "key": 2290451,
+  "rank": "SPECIES",
+  "gbifName": "Sthenoteuthis oualaniensis (Lesson, 1830)",
+  "how": "fix"
+ },
+ "クモヒトデ": {
+  "sci": "Ophiothrix",
+  "key": 2275832,
+  "rank": "GENUS",
+  "gbifName": "Ophiothrix Müller & Troschel, 1840",
+  "how": "fix"
+ },
+ "スカシカシパン": {
+  "sci": "Astriclypeus mannii",
+  "key": 7429775,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q60511889",
+  "checked": 1
+ },
+ "タコノマクラ": {
+  "sci": "Clypeaster japonicus",
+  "key": 5721230,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2505086",
+  "checked": 1
+ },
+ "イヌザメ": {
+  "sci": "Chiloscyllium punctatum",
+  "key": 2417604,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q29227",
+  "checked": 1
+ },
+ "ネコザメ": {
+  "sci": "Heterodontus japonicus",
+  "key": 8324168,
+  "rank": "SPECIES",
+  "gbifName": "Heterodontus japonicus Miklouho-Maclay & Macleay, 1884",
+  "how": "fix"
+ },
+ "カスザメ": {
+  "sci": "Squatina japonica",
+  "key": 2417801,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q28832",
+  "checked": 1
+ },
+ "トラフザメ": {
+  "sci": "Stegostoma fasciatum",
+  "key": 2417450,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q169468",
+  "checked": 1
+ },
+ "ノコギリザメ": {
+  "sci": "Pristiophoridae",
+  "key": 2196,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q3404184",
+  "checked": 1
+ },
+ "ノコギリエイ": {
+  "sci": "Pristis pristis",
+  "key": 5216276,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1094698",
+  "checked": 1
+ },
+ "ネムリブカ": {
+  "sci": "Triaenodon obesus",
+  "key": 2418054,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q695344",
+  "checked": 1
+ },
+ "ハナヒゲウツボ": {
+  "sci": "Rhinomuraena quaesita",
+  "key": 2404128,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q917209",
+  "checked": 1
+ },
+ "ヒョウモンダコ": {
+  "sci": "Hapalochlaena",
+  "key": 2289323,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q540649",
+  "checked": 1
+ },
+ "カツオノエボシ": {
+  "sci": "Physalia physalis",
+  "key": 2264734,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q202526",
+  "checked": 1
+ },
+ "ベニクラゲ": {
+  "sci": "Turritopsis nutricula",
+  "key": 2266024,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q134671",
+  "checked": 1
+ },
+ "エチゼンクラゲ": {
+  "sci": "Nemopilema nomurai",
+  "key": 2264583,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q133389",
+  "checked": 1
+ },
+ "テングハギ": {
+  "sci": "Naso unicornis",
+  "key": 5209124,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q882942",
+  "checked": 1
+ },
+ "ミツボシクロスズメダイ": {
+  "sci": "Dascyllus trimaculatus",
+  "key": 5212031,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q908364",
+  "checked": 1
+ },
+ "デバスズメダイ": {
+  "sci": "Chromis viridis",
+  "key": 5212219,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q98099531",
+  "checked": 1
+ },
+ "アカネハナゴイ": {
+  "sci": "Pseudanthias dispar",
+  "key": 2387591,
+  "rank": "SPECIES",
+  "gbifName": "Pseudanthias dispar (Herre, 1955)",
+  "how": "fix"
+ },
+ "アカハチハゼ": {
+  "sci": "Valenciennea strigata",
+  "key": 2377379,
+  "rank": "SPECIES",
+  "gbifName": "Valenciennea strigata (Broussonet, 1782)",
+  "how": "fix"
+ },
+ "スダレチョウチョウウオ": {
+  "sci": "Chaetodon ulietensis",
+  "key": 2385416,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2697327",
+  "checked": 1
+ },
+ "ヒフキアイゴ": {
+  "sci": "Siganus unimaculatus",
+  "key": 2390313,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1810182",
+  "checked": 1
+ },
+ "マンジュウイシモチ": {
+  "sci": "Sphaeramia orbicularis",
+  "key": 2396949,
+  "rank": "SPECIES",
+  "gbifName": "Sphaeramia orbicularis (Cuvier, 1828)",
+  "how": "fix"
+ },
+ "ウケグチノホソミオナガノオキナハギ": {
+  "sci": "Anacanthus barbatus",
+  "key": 5213465,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2115291",
+  "checked": 1
+ },
+ "ソコボウズ": {
+  "sci": "Spectrunculus grandis",
+  "key": 2345567,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2379931",
+  "checked": 1
+ },
+ "ナガヅエエソ": {
+  "sci": "Bathypterois atricolor",
+  "key": 2401372,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q598761",
+  "checked": 1
+ },
+ "オニボウズギス": {
+  "sci": "Chiasmodon niger",
+  "key": 2394676,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q142612",
+  "checked": 1
+ },
+ "デバアクマアンコウ": {
+  "sci": "Linophryne",
+  "key": 2414348,
+  "rank": "GENUS",
+  "gbifName": "Linophryne Collett, 1886",
+  "how": "fix"
+ },
+ "ミドリフサアンコウ": {
+  "sci": "Chaunax abei",
+  "key": 2415209,
+  "rank": "SPECIES",
+  "gbifName": "Chaunax abei Le Danois, 1978",
+  "how": "fix"
+ },
+ "フジクジラ": {
+  "sci": "Etmopterus lucifer",
+  "key": 2421047,
+  "rank": "SPECIES",
+  "gbifName": "Etmopterus lucifer Jordan & Snyder, 1902",
+  "how": "fix"
+ },
+ "ミズヒキイカ": {
+  "sci": "Magnapinna",
+  "key": 4357071,
+  "rank": "GENUS",
+  "gbifName": "Magnapinna Vecchione & R.E.Young, 1998",
+  "how": "fix"
+ },
+ "ビワアンコウ": {
+  "sci": "Ceratias holboelli",
+  "key": 5214853,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2722812",
+  "checked": 1
+ },
+ "オロシザメ": {
+  "sci": "Oxynotus japonicus",
+  "key": 5216312,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1683297",
+  "checked": 1
+ },
+ "ポインティーノーズドブルーキメラ": {
+  "sci": "Hydrolagus trolli",
+  "key": 5215467,
+  "rank": "SPECIES",
+  "gbifName": "Hydrolagus trolli Didier & Séret, 2002",
+  "how": "fix"
+ },
+ "アブラボウズ": {
+  "sci": "Erilepis zonifer",
+  "key": 2335057,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q4959539",
+  "checked": 1
+ },
+ "アブラソコムツ": {
+  "sci": "Lepidocybium flavobrunneum",
+  "key": 2397724,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1367312",
+  "checked": 1
+ },
+ "メヒカリ": {
+  "sci": "Chlorophthalmus albatrossis",
+  "key": 2401409,
+  "rank": "SPECIES",
+  "gbifName": "Chlorophthalmus albatrossis Jordan & Starks, 1904",
+  "how": "fix"
+ },
+ "イバラヒゲ": {
+  "sci": "Coryphaenoides acrolepis",
+  "key": 5215201,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2738457",
+  "checked": 1
+ },
+ "カガミダイ": {
+  "sci": "Zenopsis nebulosa",
+  "key": 2415257,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q142084",
+  "checked": 1
+ },
+ "アカマンボウ": {
+  "sci": "Lampris guttatus",
+  "key": 2400463,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2021864",
+  "checked": 1
+ },
+ "ウルトラブンブク": {
+  "sci": "Linopneustes murrayi",
+  "key": 5964231,
+  "rank": "SPECIES",
+  "gbifName": "Linopneustes murrayi (A.Agassiz, 1879)",
+  "how": "fix"
+ },
+ "オナガアゲハ": {
+  "sci": "Papilio macilentus",
+  "key": 1938058,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1058992",
+  "checked": 1
+ },
+ "マイマイカブリ": {
+  "sci": "Carabus blaptoides",
+  "key": 7345907,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5037383",
+  "checked": 1
+ },
+ "サシガメ": {
+  "sci": "Agriosphodrus dohrni",
+  "key": 8849444,
+  "rank": "SPECIES",
+  "gbifName": "Agriosphodrus dohrni (Signoret, 1862)",
+  "how": "fix"
+ },
+ "ワラジムシ": {
+  "sci": "Porcellio scaber",
+  "key": 6284337,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q21171",
+  "checked": 1
+ },
+ "シミ": {
+  "sci": "Lepisma saccharinum",
+  "key": 1421091,
+  "rank": "SPECIES",
+  "gbifName": "Lepisma saccharinum Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ミツツボアリ": {
+  "sci": "Camponotus inflatus",
+  "key": 5034501,
+  "rank": "SPECIES",
+  "gbifName": "Camponotus inflatus Lubbock, 1880",
+  "how": "fix"
+ },
+ "カタゾウムシ": {
+  "sci": "Pachyrhynchus",
+  "key": 11252421,
+  "rank": "GENUS",
+  "gbifName": "Pachyrhynchus Germar, 1823",
+  "how": "fix"
+ },
+ "クジャクグモ": {
+  "sci": "Maratus volans",
+  "key": 2176160,
+  "rank": "SPECIES",
+  "gbifName": "Maratus volans (O.Pickard-Cambridge, 1874)",
+  "how": "fix"
+ },
+ "アカバナビワハゴロモ": {
+  "sci": "Pyrops",
+  "key": 2064910,
+  "rank": "GENUS",
+  "gbifName": "Pyrops Spinola, 1839",
+  "how": "fix"
+ },
+ "コメツキムシ": {
+  "sci": "Agrypnus binodulus",
+  "key": 6979481,
+  "rank": "SPECIES",
+  "gbifName": "Agrypnus binodulus",
+  "how": "fix"
+ },
+ "アブ": {
+  "sci": "Tabanus trigonus",
+  "key": 1499776,
+  "rank": "SPECIES",
+  "gbifName": "Tabanus trigonus Coquillett, 1898",
+  "how": "fix"
+ },
+ "アリジゴク": {
+  "sci": "Hagenomyia micans",
+  "key": 5164646,
+  "rank": "SPECIES",
+  "gbifName": "Hagenomyia micans (McLachlan, 1875)",
+  "how": "fix"
+ },
+ "オケラ": {
+  "sci": "Gryllotalpa orientalis",
+  "key": 1716183,
+  "rank": "SPECIES",
+  "gbifName": "Gryllotalpa orientalis Burmeister, 1838",
+  "how": "fix"
+ },
+ "ゾウムシ": {
+  "sci": "Curculio",
+  "key": 10656453,
+  "rank": "GENUS",
+  "gbifName": "Curculio C.Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ミズグモ": {
+  "sci": "Argyroneta aquatica",
+  "key": 2179068,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q119195",
+  "checked": 1
+ },
+ "カギムシ": {
+  "sci": "Peripatidae",
+  "key": 1899,
+  "rank": "FAMILY",
+  "gbifName": "Peripatidae",
+  "how": "fix"
+ },
+ "ヤスデ": {
+  "sci": "Oxidus gracilis",
+  "key": 1017419,
+  "rank": "SPECIES",
+  "gbifName": "Oxidus gracilis (C.L.Koch, 1847)",
+  "how": "fix"
+ },
+ "フナムシ": {
+  "sci": "Ligia",
+  "key": 2201501,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q148814",
+  "checked": 1
+ },
+ "シャクトリムシ": {
+  "sci": "Ascotis selenaria",
+  "key": 1980521,
+  "rank": "SPECIES",
+  "gbifName": "Ascotis selenaria (Denis & Schiffermüller) , 1775",
+  "how": "fix"
+ },
+ "カイコ": {
+  "sci": "Bombyx mori",
+  "key": 1868664,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q134747",
+  "checked": 1
+ },
+ "イナゴ": {
+  "sci": "Oxya",
+  "key": 1700877,
+  "rank": "GENUS",
+  "gbifName": "Oxya Serville, 1831",
+  "how": "fix"
+ },
+ "ミノムシ": {
+  "sci": "Eumeta variegatus",
+  "key": 5122430,
+  "rank": "SPECIES",
+  "gbifName": "Eumeta variegatus (Snellen, 1879)",
+  "how": "fix"
+ },
+ "クマゲラ": {
+  "sci": "Dryocopus martius",
+  "key": 2477872,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q143284",
+  "checked": 1
+ },
+ "ヤツガシラ": {
+  "sci": "Upupa epops",
+  "key": 2498415,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25247",
+  "checked": 1
+ },
+ "オオルリ": {
+  "sci": "Cyanoptila cyanomelana",
+  "key": 2492391,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q73477",
+  "checked": 1
+ },
+ "コマドリ": {
+  "sci": "Larvivora akahige",
+  "key": 2492461,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27075673",
+  "oldKey": 7341264,
+  "checked": 1
+ },
+ "アカヒゲ": {
+  "sci": "Larvivora komadori",
+  "key": 2492463,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27075672",
+  "oldKey": 7341260,
+  "checked": 1
+ },
+ "コルリ": {
+  "sci": "Larvivora cyane",
+  "key": 2492543,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27075670",
+  "oldKey": 7341250,
+  "checked": 1
+ },
+ "カタカケフウチョウ": {
+  "sci": "Lophorina superba",
+  "key": 2494916,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q691336",
+  "checked": 1
+ },
+ "ピンクロビン": {
+  "sci": "Petroica rodinogaster",
+  "key": 2489314,
+  "rank": "SPECIES",
+  "gbifName": "Petroica rodinogaster (Drapiez, 1819)",
+  "how": "fix"
+ },
+ "インカアジサシ": {
+  "sci": "Larosterna inca",
+  "key": 2481125,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q839862",
+  "checked": 1
+ },
+ "カグー": {
+  "sci": "Rhynochetos jubatus",
+  "key": 2474354,
+  "rank": "SPECIES",
+  "gbifName": "Rhynochetos jubatus J.Verreaux & Des Murs, 1860",
+  "how": "fix"
+ },
+ "オオグンカンドリ": {
+  "sci": "Fregata minor",
+  "key": 2480187,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q648494",
+  "checked": 1
+ },
+ "アオカケス": {
+  "sci": "Cyanocitta cristata",
+  "key": 2482593,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q199758",
+  "checked": 1
+ },
+ "コウヨウチョウ": {
+  "sci": "Quelea quelea",
+  "key": 2493987,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q367327",
+  "checked": 1
+ },
+ "タシギ": {
+  "sci": "Gallinago gallinago",
+  "key": 2481819,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25692",
+  "checked": 1
+ },
+ "オナガガモ": {
+  "sci": "Anas acuta",
+  "key": 2498112,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25450",
+  "checked": 1
+ },
+ "キンクロハジロ": {
+  "sci": "Aythya fuligula",
+  "key": 2498261,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26444",
+  "checked": 1
+ },
+ "コガモ": {
+  "sci": "Anas crecca",
+  "key": 8214667,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25700",
+  "checked": 1
+ },
+ "マガモ": {
+  "sci": "Anas platyrhynchos",
+  "key": 9761484,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25348",
+  "checked": 1
+ },
+ "アオツラカツオドリ": {
+  "sci": "Sula dactylatra",
+  "key": 2480967,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q602084",
+  "checked": 1
+ },
+ "ヤイロチョウ": {
+  "sci": "Pitta nympha",
+  "key": 2489521,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q494888",
+  "checked": 1
+ },
+ "ムナグロ": {
+  "sci": "Pluvialis fulva",
+  "key": 2480331,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q18865",
+  "checked": 1
+ },
+ "ゴイサギ": {
+  "sci": "Nycticorax nycticorax",
+  "key": 2480863,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q126216",
+  "checked": 1
+ },
+ "シジュウカラガン": {
+  "sci": "Branta hutchinsii",
+  "key": 5232452,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q244189",
+  "checked": 1
+ },
+ "ツメバケイ": {
+  "sci": "Opisthocomus hoazin",
+  "key": 2496202,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q188660",
+  "checked": 1
+ },
+ "ヘラサギ": {
+  "sci": "Platalea leucorodia",
+  "key": 2480801,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q171360",
+  "checked": 1
+ },
+ "ハクセキレイ": {
+  "sci": "Motacilla alba",
+  "key": 9687165,
+  "rank": "SPECIES",
+  "gbifName": "Motacilla alba Linnaeus, 1758",
+  "how": "fix"
+ },
+ "オオヨシキリ": {
+  "sci": "Acrocephalus orientalis",
+  "key": 5817100,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q73456",
+  "checked": 1
+ },
+ "コアジサシ": {
+  "sci": "Sternula albifrons",
+  "key": 5789279,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q12267692",
+  "checked": 1
+ },
+ "コジュケイ": {
+  "sci": "Bambusicola thoracicus",
+  "key": 5227939,
+  "rank": "SPECIES",
+  "gbifName": "Bambusicola thoracicus (Temminck, 1815)",
+  "how": "fix",
+  "region": "asia"
+ },
+ "ホトトギス": {
+  "sci": "Cuculus poliocephalus",
+  "key": 5231927,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q495144",
+  "checked": 1
+ },
+ "ヒバリ": {
+  "sci": "Alauda arvensis",
+  "key": 8077224,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25961",
+  "checked": 1
+ },
+ "カッコウ": {
+  "sci": "Cuculus canorus",
+  "key": 5231918,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q18845",
+  "checked": 1
+ },
+ "クビナガカイツブリ": {
+  "sci": "Aechmophorus occidentalis",
+  "key": 2482033,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q679154",
+  "checked": 1
+ },
+ "アオアシカツオドリ": {
+  "sci": "Sula nebouxii",
+  "key": 2480978,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q457267",
+  "checked": 1
+ },
+ "フサオマキザル": {
+  "sci": "Sapajus apella",
+  "key": 7477334,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q18324712",
+  "checked": 1
+ },
+ "シロガオサキ": {
+  "sci": "Pithecia pithecia",
+  "key": 2436373,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q832345",
+  "checked": 1
+ },
+ "コモンマーモセット": {
+  "sci": "Callithrix jacchus",
+  "key": 5219542,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q838947",
+  "checked": 1
+ },
+ "ヤブイヌ": {
+  "sci": "Speothos venaticus",
+  "key": 2434444,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q191737",
+  "checked": 1
+ },
+ "オオカワウソ": {
+  "sci": "Pteronura brasiliensis",
+  "key": 2433681,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q83774",
+  "checked": 1
+ },
+ "アメリカバク": {
+  "sci": "Tapirus terrestris",
+  "key": 2440898,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q220271",
+  "checked": 1
+ },
+ "ヤマバク": {
+  "sci": "Tapirus pinchaque",
+  "key": 2440899,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q223960",
+  "checked": 1
+ },
+ "ベアードバク": {
+  "sci": "Tapirus bairdii",
+  "key": 8395500,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q215997",
+  "oldKey": 2440897,
+  "checked": 1
+ },
+ "マーラ": {
+  "sci": "Dolichotis patagonum",
+  "key": 2437619,
+  "rank": "SPECIES",
+  "gbifName": "Dolichotis patagonum (Zimmermann, 1780)",
+  "how": "fix"
+ },
+ "アカハナグマ": {
+  "sci": "Nasua nasua",
+  "key": 2433536,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q148462",
+  "checked": 1
+ },
+ "オリンギート": {
+  "sci": "Bassaricyon neblina",
+  "key": 8365779,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q14592562",
+  "checked": 1
+ },
+ "ヌートリア": {
+  "sci": "Myocastor coypus",
+  "key": 4264680,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q187704",
+  "checked": 1
+ },
+ "ピューマ": {
+  "sci": "Puma concolor",
+  "key": 2435099,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q35255",
+  "checked": 1
+ },
+ "オタリア": {
+  "sci": "Otaria flavescens",
+  "key": 5218774,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q333649",
+  "oldKey": 5218773,
+  "checked": 1
+ },
+ "フォッサ": {
+  "sci": "Cryptoprocta ferox",
+  "key": 2433516,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q183330",
+  "checked": 1
+ },
+ "テンレック": {
+  "sci": "Tenrec ecaudatus",
+  "key": 5218435,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q852769",
+  "checked": 1
+ },
+ "ハイラックス": {
+  "sci": "Procaviidae",
+  "key": 9378,
+  "rank": "FAMILY",
+  "gbifName": "Procaviidae",
+  "how": "fix"
+ },
+ "ゲレザ": {
+  "sci": "Colobus guereza",
+  "key": 5963045,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q628239",
+  "checked": 1
+ },
+ "ブラッザグエノン": {
+  "sci": "Cercopithecus neglectus",
+  "key": 5219567,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q301031",
+  "checked": 1
+ },
+ "サバンナモンキー": {
+  "sci": "Chlorocebus",
+  "key": 2436565,
+  "rank": "GENUS",
+  "gbifName": "Chlorocebus Gray, 1870",
+  "how": "fix"
+ },
+ "アードウルフ": {
+  "sci": "Proteles cristatus",
+  "key": 2433502,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q185295",
+  "checked": 1
+ },
+ "ケニアボンゴ": {
+  "sci": "Tragelaphus eurycerus",
+  "key": 5220180,
+  "rank": "SPECIES",
+  "gbifName": "Tragelaphus eurycerus (Ogilby, 1837)",
+  "how": "fix"
+ },
+ "ハダカデバネズミ": {
+  "sci": "Heterocephalus glaber",
+  "key": 5219654,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q276290",
+  "checked": 1
+ },
+ "ドゥクラングール": {
+  "sci": "Pygathrix nemaeus",
+  "key": 2436529,
+  "rank": "SPECIES",
+  "gbifName": "Pygathrix nemaeus (Linnaeus, 1771)",
+  "how": "fix"
+ },
+ "インドオオリス": {
+  "sci": "Ratufa indica",
+  "key": 2437565,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2668978",
+  "checked": 1
+ },
+ "ナマケグマ": {
+  "sci": "Melursus ursinus",
+  "key": 2433395,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q145016",
+  "checked": 1
+ },
+ "マレーグマ": {
+  "sci": "Helarctos malayanus",
+  "key": 2433403,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q144923",
+  "checked": 1
+ },
+ "マメジカ": {
+  "sci": "Tragulidae",
+  "key": 9672,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q8535351",
+  "checked": 1
+ },
+ "バビルサ": {
+  "sci": "Babyrousa babyrussa",
+  "key": 2441209,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q629015",
+  "checked": 1
+ },
+ "ジャコウネコ": {
+  "sci": "Viverridae",
+  "key": 5312,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q185864",
+  "checked": 1
+ },
+ "ハネオツパイ": {
+  "sci": "Ptilocercus lowii",
+  "key": 2436257,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q747125",
+  "checked": 1
+ },
+ "キョン": {
+  "sci": "Muntiacus reevesi",
+  "key": 2440946,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q695973",
+  "checked": 1
+ },
+ "クズリ": {
+  "sci": "Gulo gulo",
+  "key": 5219073,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q14334",
+  "checked": 1
+ },
+ "レミング": {
+  "sci": "Lemmus",
+  "key": 5219834,
+  "rank": "GENUS",
+  "gbifName": "Lemmus Link, 1795",
+  "how": "fix"
+ },
+ "ホッキョクウサギ": {
+  "sci": "Lepus arcticus",
+  "key": 2436696,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q231625",
+  "checked": 1
+ },
+ "コヨーテ": {
+  "sci": "Canis latrans",
+  "key": 5219153,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q44299",
+  "checked": 1
+ },
+ "プロングホーン": {
+  "sci": "Antilocapra americana",
+  "key": 2440902,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q187943",
+  "checked": 1
+ },
+ "エゾリス": {
+  "sci": "Sciurus vulgaris",
+  "key": 8211070,
+  "rank": "SPECIES",
+  "gbifName": "Sciurus vulgaris Linnaeus, 1758",
+  "how": "fix"
+ },
+ "トガリネズミ": {
+  "sci": "Sorex",
+  "key": 2435935,
+  "rank": "GENUS",
+  "gbifName": "Sorex Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ホシバナモグラ": {
+  "sci": "Condylura cristata",
+  "key": 2436248,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q547663",
+  "checked": 1
+ },
+ "オポッサム": {
+  "sci": "Didelphidae",
+  "key": 5455,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q21834",
+  "checked": 1
+ },
+ "アシカ": {
+  "sci": "Zalophus californianus",
+  "key": 2433458,
+  "rank": "SPECIES",
+  "gbifName": "Zalophus californianus (Lesson, 1828)",
+  "how": "fix"
+ },
+ "シロアリ": {
+  "sci": "Termitidae",
+  "key": 4355,
+  "rank": "FAMILY",
+  "gbifName": "Termitidae",
+  "how": "fix"
+ },
+ "グンタイアリ": {
+  "sci": "Eciton burchellii",
+  "key": 1319394,
+  "rank": "SPECIES",
+  "gbifName": "Eciton burchellii (Westwood, 1842)",
+  "how": "fix"
+ },
+ "サルパ": {
+  "sci": "Salpidae",
+  "key": 7343,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q1068611",
+  "checked": 1
+ },
+ "ヨコエビ": {
+  "sci": "Gammarus",
+  "key": 2218440,
+  "rank": "GENUS",
+  "gbifName": "Gammarus Fabricius, 1775",
+  "how": "fix"
+ },
+ "イロワケイルカ": {
+  "sci": "Cephalorhynchus commersonii",
+  "key": 8697392,
+  "rank": "SPECIES",
+  "gbifName": "Cephalorhynchus commersonii (Lacépède, 1804)",
+  "how": "fix"
+ },
+ "セキセイインコ": {
+  "sci": "Melopsittacus undulatus",
+  "key": 2479798,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q121221",
+  "checked": 1
+ },
+ "バーバリーライオン": {
+  "skip": "ぜつめつ(いまは どの国にも いない)(野生では いない)"
+ },
+ "カモメ": {
+  "sci": "Larus canus",
+  "key": 7982160,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26427",
+  "checked": 1
+ },
+ "オオハクチョウ": {
+  "sci": "Cygnus cygnus",
+  "key": 2498347,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q25612",
+  "checked": 1
+ },
+ "タンチョウ": {
+  "sci": "Grus japonensis",
+  "key": 2474944,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q232906",
+  "checked": 1
+ },
+ "シシャモ": {
+  "sci": "Spirinchus lanceolatus",
+  "key": 2410895,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3276297",
+  "checked": 1
+ },
+ "サンマ": {
+  "sci": "Cololabis saira",
+  "key": 2369261,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1195079",
+  "checked": 1
+ },
+ "サケビクニン": {
+  "sci": "Careproctus rastrinus",
+  "key": 2336250,
+  "rank": "SPECIES",
+  "gbifName": "Careproctus rastrinus Gilbert & Burke, 1912",
+  "how": "fix"
+ },
+ "キビナゴ": {
+  "sci": "Spratelloides gracilis",
+  "key": 2412980,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3236464",
+  "checked": 1
+ },
+ "イカナゴ": {
+  "sci": "Ammodytes personatus",
+  "key": 2389997,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q311633",
+  "checked": 1
+ },
+ "サワラ": {
+  "sci": "Scomberomorus niphonius",
+  "key": 2374296,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q247720",
+  "checked": 1
+ },
+ "ハモ": {
+  "sci": "Muraenesox cinereus",
+  "key": 2405369,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1151328",
+  "checked": 1
+ },
+ "ワラスボ": {
+  "sci": "Odontamblyopus lacepedii",
+  "key": 2375857,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2624061",
+  "checked": 1
+ },
+ "イソギンチャク": {
+  "sci": "Anthopleura",
+  "key": 2256813,
+  "rank": "GENUS",
+  "gbifName": "Anthopleura Duchassaing de Fonbressin & Michelotti, 1860",
+  "how": "fix"
+ },
+ "ホヤ": {
+  "sci": "Halocynthia roretzi",
+  "key": 2331879,
+  "rank": "SPECIES",
+  "gbifName": "Halocynthia roretzi (Drasche, 1884)",
+  "how": "fix"
+ },
+ "ウミサボテン": {
+  "sci": "Cavernularia obesa",
+  "key": 5184436,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q5295963",
+  "checked": 1
+ },
+ "ギンユゴイ": {
+  "sci": "Kuhlia mugil",
+  "key": 5208693,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2008129",
+  "checked": 1
+ },
+ "ヨスジリュウキュウスズメダイ": {
+  "sci": "Dascyllus melanurus",
+  "key": 5212037,
+  "rank": "SPECIES",
+  "gbifName": "Dascyllus melanurus Bleeker, 1854",
+  "how": "fix"
+ },
+ "シリキルリスズメダイ": {
+  "sci": "Chrysiptera parasema",
+  "key": 2399271,
+  "rank": "SPECIES",
+  "gbifName": "Chrysiptera parasema (Fowler, 1918)",
+  "how": "fix"
+ },
+ "アカマツカサ": {
+  "sci": "Myripristis berndti",
+  "key": 2357002,
+  "rank": "SPECIES",
+  "gbifName": "Myripristis berndti Jordan & Evermann, 1903",
+  "how": "fix"
+ },
+ "ミヤコテングハギ": {
+  "sci": "Naso lituratus",
+  "key": 5209096,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q674381",
+  "checked": 1
+ },
+ "ダツ": {
+  "sci": "Strongylura anastomella",
+  "key": 5208032,
+  "rank": "SPECIES",
+  "gbifName": "Strongylura anastomella (Valenciennes, 1846)",
+  "how": "fix"
+ },
+ "ツマグロ": {
+  "sci": "Carcharhinus melanopterus",
+  "key": 2417981,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q726384",
+  "checked": 1
+ },
+ "ガンガゼ": {
+  "sci": "Diadema setosum",
+  "key": 5721108,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2270025",
+  "checked": 1
+ },
+ "ムラサキクルマナマコ": {
+  "sci": "Polycheira rufescens",
+  "key": 2279473,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q2491342",
+  "checked": 1
+ },
+ "シロワニ": {
+  "sci": "Carcharias taurus",
+  "key": 2420766,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q625161",
+  "checked": 1
+ },
+ "ウデフリツノザヤウミウシ": {
+  "sci": "Thecacera pacifica",
+  "key": 4605680,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3881298",
+  "checked": 1
+ },
+ "シンデレラウミウシ": {
+  "sci": "Hypselodoris apolegma",
+  "key": 6519533,
+  "rank": "SPECIES",
+  "gbifName": "Hypselodoris apolegma (Yonow, 2001)",
+  "how": "fix"
+ },
+ "エリシア・クロロティカ": {
+  "sci": "Elysia chlorotica",
+  "key": 5192082,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q133568",
+  "checked": 1
+ },
+ "バットフィッシュ": {
+  "sci": "Ogcocephalidae",
+  "key": 4215,
+  "rank": "FAMILY",
+  "gbifName": "Ogcocephalidae",
+  "how": "fix"
+ },
+ "メルルーサ": {
+  "sci": "Merlucciidae",
+  "key": 3703,
+  "rank": "FAMILY",
+  "how": "wikidata",
+  "q": "Q609228",
+  "checked": 1
+ },
+ "デメキン": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ゼブラフィッシュ": {
+  "sci": "Danio rerio",
+  "key": 9797255,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q169444",
+  "checked": 1
+ },
+ "ドクターフィッシュ": {
+  "sci": "Garra rufa",
+  "key": 2366850,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q908440",
+  "checked": 1
+ },
+ "ホウネンエビ": {
+  "sci": "Branchinella kugenumaensis",
+  "key": 2235222,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q4561892",
+  "checked": 1
+ },
+ "ユキムシ": {
+  "sci": "Prociphilus oriens",
+  "key": 2069698,
+  "rank": "SPECIES",
+  "gbifName": "Prociphilus oriens Mordvilko, 1935",
+  "how": "fix"
+ },
+ "ナミテントウ": {
+  "sci": "Harmonia axyridis",
+  "key": 4989904,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q499627",
+  "checked": 1
+ },
+ "コクゾウムシ": {
+  "sci": "Sitophilus zeamais",
+  "key": 4291553,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q3272137",
+  "checked": 1
+ },
+ "クビアカツヤカミキリ": {
+  "sci": "Aromia bungii",
+  "key": 5001658,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q14808043",
+  "checked": 1
+ },
+ "カツオブシムシ": {
+  "sci": "Anthrenus verbasci",
+  "key": 1095895,
+  "rank": "SPECIES",
+  "gbifName": "Anthrenus verbasci (Linnaeus, 1767)",
+  "how": "fix"
+ },
+ "マダニ": {
+  "sci": "Haemaphysalis longicornis",
+  "key": 2183299,
+  "rank": "SPECIES",
+  "gbifName": "Haemaphysalis longicornis Neumann, 1901",
+  "how": "fix"
+ },
+ "アオバアリガタハネカクシ": {
+  "sci": "Paederus littoralis",
+  "key": 5746412,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1031501",
+  "checked": 1
+ },
+ "ナメクジ": {
+  "sci": "Meghimatium bilineatum",
+  "key": 5858946,
+  "rank": "SPECIES",
+  "gbifName": "Meghimatium bilineatum (W.H.Benson, 1842)",
+  "how": "fix"
+ },
+ "ムカデ": {
+  "sci": "Scolopendra subspinipes",
+  "key": 5179562,
+  "rank": "SPECIES",
+  "gbifName": "Scolopendra subspinipes Leach, 1815",
+  "how": "fix"
+ },
+ "ゴキブリ": {
+  "sci": "Periplaneta fuliginosa",
+  "key": 2000167,
+  "rank": "SPECIES",
+  "gbifName": "Periplaneta fuliginosa Serville, 1838",
+  "how": "fix"
+ },
+ "ハエ": {
+  "sci": "Musca domestica",
+  "key": 1524843,
+  "rank": "SPECIES",
+  "gbifName": "Musca domestica Linnaeus, 1758",
+  "how": "fix"
+ },
+ "アカイエカ": {
+  "sci": "Culex pipiens",
+  "key": 1652991,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q27958",
+  "checked": 1
+ },
+ "ヒトスジシマカ": {
+  "sci": "Aedes albopictus",
+  "key": 1651430,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q477918",
+  "checked": 1
+ },
+ "ボウフラ": {
+  "sci": "Culex pipiens",
+  "key": 1652991,
+  "rank": "SPECIES",
+  "gbifName": "Culex pipiens Linnaeus, 1758",
+  "how": "fix"
+ },
+ "ブヨ": {
+  "sci": "Simulium japonicum",
+  "key": 1644831,
+  "rank": "SPECIES",
+  "gbifName": "Simulium japonicum Matsumura, 1931",
+  "how": "fix"
+ },
+ "ハリガネムシ": {
+  "sci": "Gordius",
+  "key": 9660818,
+  "rank": "GENUS",
+  "gbifName": "Gordius",
+  "how": "fix"
+ },
+ "セアカゴケグモ": {
+  "sci": "Latrodectus hasselti",
+  "key": 2157928,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q82544",
+  "checked": 1
+ },
+ "バイオリンムシ": {
+  "sci": "Mormolyce",
+  "key": 4753271,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q1936656",
+  "checked": 1
+ },
+ "ヒアリ": {
+  "sci": "Solenopsis invicta",
+  "key": 5035230,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1194382",
+  "checked": 1
+ },
+ "ビスカッチャ": {
+  "sci": "Lagostomus maximus",
+  "key": 5219945,
+  "rank": "SPECIES",
+  "gbifName": "Lagostomus maximus (Desmarest, 1817)",
+  "how": "fix"
+ },
+ "エリマキキツネザル": {
+  "sci": "Varecia",
+  "key": 2436423,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q640161",
+  "checked": 1
+ },
+ "プレーリードッグ": {
+  "sci": "Cynomys",
+  "key": 2437231,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q30359",
+  "checked": 1
+ },
+ "ビーバー": {
+  "sci": "Castor",
+  "key": 3240758,
+  "rank": "GENUS",
+  "how": "wikidata",
+  "q": "Q47542",
+  "checked": 1
+ },
+ "アメリカクロクマ": {
+  "sci": "Ursus americanus",
+  "key": 2433407,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q122783",
+  "checked": 1
+ },
+ "ドブネズミ": {
+  "sci": "Rattus norvegicus",
+  "key": 2439261,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q184224",
+  "checked": 1
+ },
+ "ヒツジ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ブタ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ホルスタイン": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "黒毛和牛": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ },
+ "ハツカネズミ": {
+  "sci": "Mus musculus",
+  "key": 7429082,
+  "rank": "SPECIES",
+  "gbifName": "Mus musculus Linnaeus, 1758",
+  "how": "fix"
+ },
+ "シロサギ": {
+  "sci": "Ardea alba",
+  "key": 9752617,
+  "rank": "SPECIES",
+  "gbifName": "Ardea alba Linnaeus, 1758",
+  "how": "fix"
+ },
+ "カルガモ": {
+  "sci": "Anas zonorhyncha",
+  "key": 2498061,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q1268169",
+  "checked": 1
+ },
+ "オシドリ": {
+  "sci": "Aix galericulata",
+  "key": 2498388,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q200339",
+  "checked": 1
+ },
+ "ワカケホンセイインコ": {
+  "sci": "Psittacula krameri",
+  "key": 2479226,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q208060",
+  "checked": 1
+ },
+ "コチドリ": {
+  "sci": "Charadrius dubius",
+  "key": 7937336,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q18851",
+  "checked": 1
+ },
+ "ハジロコチドリ": {
+  "sci": "Charadrius hiaticula",
+  "key": 9566659,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q26816",
+  "checked": 1
+ },
+ "ヨシゴイ": {
+  "sci": "Ixobrychus sinensis",
+  "key": 2480848,
+  "rank": "SPECIES",
+  "how": "wikidata",
+  "q": "Q888536",
+  "checked": 1
+ },
+ "オオカタカケフウチョウ": {
+  "sci": "Lophorina superba",
+  "key": 2494916,
+  "rank": "SPECIES",
+  "gbifName": "Lophorina superba (J.R.Forster, 1781)",
+  "how": "fix"
+ },
+ "ヒヨコ": {
+  "skip": "家畜・ペットの品種(野生で その国に すむ生き物ではない)"
+ }
+}
