@@ -58,6 +58,13 @@ function countryBook(c, back) {
   $$('.chip').forEach(b => { b.onclick = () => { ZK.kind = b.dataset.k; SE.play('select'); countryBook(c, back); }; });
   $$('.card').forEach(b => { b.onclick = () => { SE.play('select'); spDetail(+b.dataset.s, list, () => countryBook(c, back)); }; });
 }
+// まだの 生き物の ヒント:「大きな ネコの なかま。🦁つかまえる で 出るよ」
+const SIZE_STEP = { kemono: [0.3, 1, 2], tori: [0.2, 0.5, 1], hachu: [0.2, 1, 3], sakana: [0.15, 0.5, 2], mushi: [0.02, 0.05, 0.1] };
+function spHint(s) {
+  const sp = SP[s], m = sizeOf(sp.size), st = SIZE_STEP[sp.g] || [0.3, 1, 2];
+  const big = m < st[0] ? '小さな ' : m < st[1] ? '' : m < st[2] ? '大きな ' : 'とても 大きな ';
+  return `${big}${NAKAMA[sp.id] || GROUP[sp.g]}の なかま。${KIND[sp.kind].icon}${KIND[sp.kind].name}で 出るよ`;
+}
 // 生き物 1しゅるいの くわしく
 function spDetail(s, list, back) {
   const sp = SP[s], got = has(s), g = S.got[sp.id];
@@ -72,7 +79,7 @@ function spDetail(s, list, back) {
       ${got ? `<div class="memo"><p>${esc(sp.fact)}</p>
         <p class="dinfo">📏 大きさ: ${esc(sp.size)}<br>🏞️ すんでいる所: ${esc(sp.place)}<br><span data-nofuri>🔬 ${esc(sp.sci)}</span> ${unit}${sp.note ? `<br>📝 ${esc(sp.note)}` : ''}</p>
         <p class="dinfo">🎉 はじめて: ${esc(g.d)}(${esc(CI[g.c] ? CI[g.c].ja : '')})・${g.n}回<br>🎮 つかまえた ゲーム: ${g.vs ? Object.keys(g.vs).filter(v => VAR[v]).map(v => `${VAR[v].icon}${VAR[v].name}(${g.vs[v]}回)`).join('・') : 'まえの きろく'}</p></div>`
-      : `<div class="memo"><p>まだ 見つけていない。下の 国で さがしてみよう!</p></div>`}
+      : `<div class="memo hint"><p><b>🔍 ヒント</b><br>${esc(spHint(s))}</p><p class="dinfo">📏 大きさ: ${esc(sp.size)}</p><p>まだ 見つけていない。下の 国で さがしてみよう!</p></div>`}
       <p class="wh">🌍 すんでいる国 ${where.length}か国</p>
       <div class="wflags">${where.map(x => `<button class="wf ${S.flags[x.c] ? 'is-flag' : ''}" data-c="${x.c}" data-noconfirm title="${esc(x.ja)}">${flagImg(x.c, 'fimg')}<span>${esc(x.ja)}</span></button>`).join('')}</div>
       <div class="nav"><button id="prev" data-noconfirm ${i <= 0 ? 'disabled' : ''}>← まえ</button><button id="next" data-noconfirm ${i >= list.length - 1 ? 'disabled' : ''}>つぎ →</button></div>

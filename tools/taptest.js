@@ -16,7 +16,10 @@ const which = process.argv[2] === 'chromium' ? pw.chromium : pw.webkit;
     const tap = async sel => { await p.tap(sel); await p.waitForTimeout(350); };
     const where = async () => p.evaluate(() => (document.querySelector('.zhead b, .phead b, .gtitle, .title h1, .sname b, .result .say') || {}).textContent);
     await cover('title');
+    // 今日の ミッション(タイトル と 地図)
+    await tap('#ms'); await cover('mission'); log.push('ミッション窓=' + await p.evaluate(() => document.querySelectorAll('.mlist li').length)); await tap('#mok'); log.push('とじる=' + !(await p.$('.modal')));
     await tap('#go'); await cover('map');
+    await tap('#msm'); await cover('map-mission'); await tap('#mok'); log.push('地図の📋=' + !(await p.$('.modal')) + ' ' + await p.textContent('#msm'));
     // 日本の ピンを タップ → パネル
     await tap('.pin[data-c="jp"]'); await cover('map-jp'); log.push('選んだ国=' + await p.textContent('.sname b'));
     await tap('#zin'); await tap('#zin'); await tap('#zout'); log.push('ピン数=' + await p.evaluate(() => document.querySelectorAll('.pin').length));
@@ -35,6 +38,7 @@ const which = process.argv[2] === 'chromium' ? pw.chromium : pw.webkit;
     await tap('#zk'); await cover('zukan');
     await tap('.chip[data-r="africa"]'); await tap('.book[data-c="ke"]'); await cover('book'); log.push('本=' + await where());
     await tap('.chip[data-k="fish"]'); await tap('.card'); await cover('detail'); log.push('くわしく=' + await where());
+    log.push('ヒント=' + await p.evaluate(() => { const h = document.querySelector('.memo.hint'); return h ? h.textContent.replace(/s+/g, ' ').slice(0, 40) : 'なし'; }));
     await tap('#next'); log.push('つぎ=' + await where());
     await tap('.wf'); await cover('book2'); log.push('すむ国→本=' + await where());
     await tap('#back'); await tap('#back'); await tap('#back');

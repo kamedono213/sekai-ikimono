@@ -336,11 +336,27 @@ const hasFlag = c => !!S.flags[c];
 const gotCount = () => SP.filter(s => S.got[s.id]).length;
 // 生き物が 1つも いない 国(データに 記録が ない)は、おとずれたら 国旗
 const emptyCountry = c => LIVES[c].length === 0;
-// ゲームで 出てくる 生き物を えらぶ: まだ もっていない 生き物が 出やすい(4回に3回)
+// ゲームで 出てくる 生き物を えらぶ: まだ もっていない 生き物ほど 出やすい
+// その国の 入手率が 上がるほど まだの 生き物の おもみを 強くし、もっている 生き物が 2回 つづいたら 次は かならず まだの 生き物
+const DRY_MAX = 2;
+// まだの 生き物 1しゅるいの おもみ(もっている 生き物は 1)。のこりが 少ないほど、もっている 数に あわせて 大きく(最後の 1しゅるいでも 半分は 出る)
+const newWeight = (rate, gotN) => 3 + rate * rate * gotN;
+function pNewOf(c, kind) {
+  const list = livesBy(c, kind), n = list.filter(i => !has(i)).length; if (!n) return 0;
+  const st = cStat(c), rate = Math.max(st.have / st.total, 1 - n / list.length), w = newWeight(rate, list.length - n);
+  return n * w / (n * w + list.length - n);
+}
 function chooseTarget(c, kind, rnd = Math.random) {
-  const list = livesBy(c, kind); if (!list.length) return null;
-  const notYet = list.filter(i => !has(i));
-  return notYet.length && rnd() < 0.75 ? pick(notYet, rnd) : pick(list, rnd);
+  let list = livesBy(c, kind); if (!list.length) return null;
+  // 今日の ミッションに あう 生き物が いれば、3回に 2回は その中から(mission.js)
+  if (typeof missionPool === 'function') { const m = missionPool(c, kind, list); if (m && m.length && rnd() < 0.65) list = m; }
+  const notYet = list.filter(i => !has(i)), got = list.filter(has);
+  if (!notYet.length) return pick(list, rnd);
+  if (!got.length) return pick(notYet, rnd);
+  S.dry = S.dry || {}; const key = c + ':' + kind, dry = S.dry[key] || 0;
+  const isNew = dry >= DRY_MAX || rnd() < pNewOf(c, kind);
+  S.dry[key] = isNew ? 0 : dry + 1;
+  return pick(isNew ? notYet : got, rnd);
 }
 // つかまえた → 記録。もどり値: { isNew, flag(この国の国旗を はじめて もらった), n }
 function awardCatch(c, s) {
@@ -447,6 +463,94 @@ function markVariant(kind, v) { S.lastV = S.lastV || {}; S.lastV[kind] = v; bump
 // つかまえた ゲームを 図鑑に のこす
 function markCatchVariant(s, v) { const g = S.got[SP[s].id]; if (!g || !v) return; g.vs = g.vs || {}; g.vs[v] = (g.vs[v] || 0) + 1; bump('v_' + v); save(); }
 
+// ---------- 生き物ごとの「○○の なかま」(tools/build-nakama.js が つくる。ずかんの ヒント)
+const NAKAMA = {"aji":"タイや スズキ","iwashi":"イワシ","saba":"マグロや サバ","haze":"ハゼ","kisu":"タイや スズキ","kasago":"海の 魚","fugu":"フグや カワハギ","sazae":"貝","mizukurage":"クラゲ","suzuki":"タイ","aoriika":"イカ","tako":"タコ","hirame":"平たい 魚","madai":"タイや スズキ","buri":"アジ","medaka":"サンマや トビウオ","funa":"コイや フナ","koi":"フナ","dojou":"コイや フナ","zarigani":"エビや カニ","bluegill":"タイや スズキ","namazu":"川や 池の 魚","ayu":"ワカサギ","yamame":"サケや マス","nijimasu":"サケや マス","iwana":"サケや マス","unagi":"ウナギや アナゴ","itou":"サケや マス","hikigaeru":"カエル","gengorou":"かたい はねを もつ 虫(こうちゅう)","amagaeru":"カエル","kusagame":"カメ","akamimi":"カメ","ushigaeru":"カエル","imori":"イモリや サンショウウオ","upa":"イモリや サンショウウオ","oosansho":"イモリや サンショウウオ","monshiro":"シロチョウ","ageha":"アゲハチョウ","tentou":"テントウムシ","shouryou":"バッタ","abura":"セミ","minmin":"セミ","shiokara":"トンボ","kabuto":"コガネムシ","nokogiri":"クワガタ","kamakiri":"カマキリ","onyanma":"トンボ","hotaru":"ホタル","suzumebachi":"スズメバチ","tamamushi":"かたい はねを もつ 虫(こうちゅう)","oomurasaki":"タテハチョウ","suzume":"カラス","kijibato":"ハト","karasu":"カラス","mejiro":"スズメや カラス","shijukara":"スズメや カラス","tsubame":"スズメや カラス","hiyodori":"スズメや カラス","kawasemi":"鳥","kitsutsuki":"キツツキ","kiji":"ニワトリ","fukurou":"鳥","raichou":"ニワトリや キジ","risu":"リス","tanuki":"イヌ","shika":"シカ","saru":"サル","inoshishi":"ウシや シカ","musasabi":"リス","kamoshika":"ウシ","tsukinowa":"クマ","yamori":"ヤモリ","tokage":"トカゲ","aodaishou":"ヘビ","nu":"ウシ","iboinoshishi":"イノシシ","shimauma":"ウマや サイ","meerkat":"マングース","hyena":"ハイエナ","kangaroo":"カンガルーや コアラ","kirin":"ウシや シカ","cheetah":"ネコ","kaba":"ウシや シカ","lion":"ネコ","zou":"ゾウ","sai":"ウマや サイ","flamingo":"水べの 鳥","hagewashi":"タカや ワシ","dachou":"とべない 大きな 鳥","hebikui":"タカや ワシ","hashibiro":"サギや コウノトリ","sukarabe":"カブトムシや コガネムシ","leopardgecko":"ヤモリ","wani":"ワニ","capybara":"モルモット","namakemono":"アリクイ","lesserpanda":"ネコや イヌ","baku":"ウマや サイ","jaguar":"ネコ","orangutan":"ゴリラや チンパンジー","gorilla":"チンパンジー","panda":"クマ","oohashi":"キツツキ","kongou":"インコや オウム","kujaku":"ニワトリや キジ","hachidori":"小さな 鳥","quetzal":"めずらしい 鳥","hercules":"カブトムシや コガネムシ","caucasus":"カブトムシや コガネムシ","ougononi":"クワガタ","morpho":"タテハチョウ","hanakamakiri":"カマキリ","yonagunisan":"大きな ガ","iguana":"イグアナ","chameleon":"カメレオン","yadoku":"カエル","anaconda":"ヘビ","kingcobra":"ヘビ","komodo":"トカゲ","neontetra":"南アメリカの 川の 魚","angelfish":"川や 池の 魚","nijiiro":"クワガタ","gohon":"カブトムシや コガネムシ","zougame":"カメ","piranha":"南アメリカの 川の 魚","arowana":"大昔から いる 魚","denkiunagi":"電気を 出す 魚","pirarucu":"大昔から いる 魚","sorasuzume":"クマノミや スズメダイ","chouchouuo":"チョウチョウウオ","hakofugu":"フグや カワハギ","kumanomi":"クマノミや スズメダイ","nanyouhagi":"ニザダイ","minokasago":"カサゴ","utsubo":"ウナギや アナゴ","tatsu":"海の 魚","manbou":"フグや カワハギ","shakogai":"貝","iseebi":"エビや カニ","aoumigame":"カメ","napoleon":"タイや スズキ","manta":"エイ","maguro":"マグロや サバ","kajiki":"タイや スズキ","jinbei":"サメ","kinmedai":"海の 魚","nodoguro":"タイや スズキ","mendako":"タコ","takaashi":"エビや カニ","demenigisu":"アユや ワカサギ","chouchin":"アンコウ","gusokumushi":"ダンゴムシ","rabuka":"サメ","ryuuguu":"ふしぎな 形の 魚","daiouika":"イカ","coelacanth":"大昔から いる 魚","katakuchi":"イワシ","bora":"海の 魚","sayori":"サンマや トビウオ","mebaru":"カサゴ","karei":"平たい 魚","umazura":"フグや カワハギ","gonzui":"ナマズ","harisenbon":"フグや カワハギ","uni":"ウニ","hitode":"ヒトデ","ishidai":"タイや スズキ","tachiuo":"タイや スズキ","kouika":"イカ","yariika":"イカ","akaei":"エイ","houbou":"カサゴ","isaki":"タイや スズキ","anago":"ウナギや アナゴ","kue":"ハタ","blackbass":"ブルーギル","wakasagi":"アユ","donko":"タイや スズキ","raigyo":"タイや スズキ","sake":"マス","yatsume":"ウナギに にた 魚","benizake":"サケや マス","chouzame":"大昔から いる 魚","tagame":"水に すむ カメムシ","mizukamakiri":"水に すむ カメムシ","amenbo":"水に すむ カメムシ","ito":"トンボ","wanigame":"カメ","kamitsuki":"カメ","kitsune":"イヌ","kumazemi":"セミ","kanabun":"カブトムシや コガネムシ","koganemushi":"カブトムシ","kamikiri":"かたい はねを もつ 虫(こうちゅう)","nanafushi":"葉や 枝に にた 虫","mitsubachi":"ハチや アリ","kumabachi":"ミツバチ","koorogi":"バッタ","kirigirisu":"バッタや コオロギ","suzumushi":"バッタや コオロギ","tonosamabatta":"バッタ","aosuji":"アゲハチョウ","hanmyou":"オサムシ","akatonbo":"トンボ","jorougumo":"クモ","katatsumuri":"貝","uguisu":"スズメや カラス","yamagara":"シジュウカラ","shimaenaga":"スズメや カラス","hoojiro":"スズメや カラス","mukudori":"スズメや カラス","onaga":"カラス","kibitaki":"ヒタキ","mozu":"スズメや カラス","tonbi":"タカや ワシ","aosagi":"サギ","yamasemi":"カワセミ","akashoubin":"カワセミ","taka":"タカや ワシ","hayabusa":"タカや ワシ","koutori":"サギ","toki":"サギや コウノトリ","anaguma":"イタチ","hakubishin":"ジャコウネコ","ten":"イタチ","itachi":"テンや オコジョ","okojo":"イタチ","yamane":"ネズミ","momonga":"リス","nousagi":"ウサギ","mogura":"ハリネズミ","higuma":"クマ","iriomote":"ネコ","habu":"ヘビ","thomson":"ウシ","impala":"ウシ","oryx":"ウシ","rikaon":"イヌ","serval":"ネコ","buffalo":"ウシ","tsuchibuta":"めずらしい けもの","senzankou":"めずらしい けもの","ratel":"イタチ","hyou":"ネコ","kurosai":"ウマや サイ","manthihi":"サル","eland":"ウシ","whitelion":"ネコ","horohoro":"ニワトリや キジ","darumawashi":"タカや ワシ","pelican":"サギや コウノトリ","nishikihebi":"ヘビ","redagama":"トカゲ","tsunodashi":"タイや スズキ","kiirohagi":"ニザダイ","hanagoi":"ハタ","kingyohanadai":"ハタ","hatatate":"タイや スズキ","chinanago":"ウナギや アナゴ","mandarin":"タイや スズキ","kudagonbe":"タイや スズキ","hekoayu":"タツノオトシゴ","fueyakko":"チョウチョウウオ","mongara":"フグや カワハギ","aobudai":"タイや スズキ","katsuo":"マグロや サバ","shiira":"タイや スズキ","tobiuo":"サンマ","barracuda":"タイや スズキ","kobanzame":"タイや スズキ","shumoku":"サメ","hohojiro":"サメ","bandouiruka":"イルカ","jugon":"海で くらす けもの","umihebi":"ヘビ","onihitode":"ヒトデ","aomino":"ウミウシ","leafy":"タツノオトシゴ","tenagazaru":"サル","mandrill":"サル","chimpanzee":"ゴリラ","bonobo":"ゴリラや チンパンジー","slowloris":"サル","waokitsune":"キツネザル","unpyou":"ネコ","kurohyou":"ネコ","okapi":"キリン","kobitokaba":"ウシや シカ","ooarikui":"アリクイや ナマケモノ","armadillo":"アリクイや ナマケモノ","pygmymarmoset":"サル","risuzaru":"サル","saichou":"鳥","youmu":"インコや オウム","kobatan":"インコや オウム","rurikongou":"インコや オウム","shoujoukou":"スズメや カラス","andesiwa":"スズメや カラス","fukinagashi":"フウチョウ","kanzashi":"フウチョウ","hikuidori":"とべない 大きな 鳥","alexandra":"アゲハチョウ","goliath":"カブトムシや コガネムシ","yanbaru":"カブトムシや コガネムシ","tsumabeni":"シロチョウ","jinmen":"セミや カメムシ","konohamushi":"葉や 枝に にた 虫","nisehana":"カマキリ","tarantula":"クモ","yotsukobu":"セミや カメムシ","crested":"ヤモリ","basilisk":"トカゲ","matamata":"カメ","gavial":"ワニ","teppouuo":"タイや スズキ","redtail":"ナマズ","piraiba":"ナマズ","gar":"大昔から いる 魚","beta":"タイや スズキ","guppy":"メダカ","cardinal":"南アメリカの 川の 魚","haigyo":"大昔から いる 魚","amazonkawairuka":"イルカ","manatee":"海で くらす けもの","hotaruika":"イカ","hadakaiwashi":"深い 海の 魚","nutaunagi":"ウナギに にた 魚","onikinme":"キンメダイ","mizuuo":"深い 海の 魚","houraieso":"深い 海の 魚","kinki":"カサゴ","yunohanagani":"エビや カニ","tenguginzame":"ギンザメ","fukurounagi":"ウナギ","dumbo":"タコ","nyuudou":"カサゴ","fuusenunagi":"ウナギ","mitsukuri":"サメ","megamouth":"サメ","snailfish":"カサゴ","makkou":"クジラ","hokke":"カサゴ","tara":"タラ","sukesou":"タラ","nishin":"イワシ","hatahata":"タイや スズキ","clione":"貝","dangouo":"カサゴ","genge":"貝","ookamiuo":"タイや スズキ","shirowani":"イルカ","ikkaku":"イルカ","shachi":"イルカ","rakko":"イタチ","gomafu":"アザラシ","todo":"アシカ","ottosei":"アシカ","zukin":"アザラシ","seiuchi":"アシカや アザラシ","shirokuma":"クマ","hokkyokugitsune":"イヌ","etopirika":"ウミスズメ","tsunomedori":"ウミスズメ","shirofukurou":"フクロウ","shimafukurou":"フクロウ","ahoudori":"海の 鳥","oomizunagi":"海の 鳥","karafuto":"フクロウ","rakuda":"ラクダ","fennec":"イヌ","sunagitsune":"イヌ","oomimigitsune":"イヌ","kinmogura":"モグラや ハリネズミ","tobinezumi":"ネズミ","saiga":"ウシ","caracal":"ネコ","jerenuk":"ウシ","addax":"ウシ","rattlesnake":"ヘビ","armadillotokage":"トカゲ","erimaki":"トカゲ","sasori":"クモ","kakatoaruki":"虫","oomichibashiri":"カッコウ","condor":"タカや ワシ","emperor":"ペンギン","adelie":"ペンギン","iwatobi":"ペンギン","penguin":"ペンギン","kingpenguin":"ペンギン","macaroni":"ペンギン","okiami":"エビや カニ","zouazarashi":"アザラシ","zatou":"クジラ","nagasu":"クジラ","shironagasu":"クジラ","yukihyou":"ネコ","viscacha":"チンチラ","markhor":"ウシ","meganeguma":"クマ","geladahihi":"サル","herajika":"シカ","tonakai":"シカ","bison":"ウシ","ookami":"イヌ","washi":"タカや ワシ","kakapo":"インコや オウム","kiwi":"とべない 鳥","koala":"カンガルー","wombat":"カンガルーや コアラ","kamonohashi":"たまごを うむ けもの","harimogura":"たまごを うむ けもの","tasdevil":"おなかの ふくろで 子を そだてる けもの","quokka":"カンガルーや コアラ","wallaby":"カンガルーや コアラ","fukuromomonga":"カンガルーや コアラ","fukuromitsu":"カンガルーや コアラ","emu":"とべない 大きな 鳥","kokuchou":"カモや ハクチョウ","koumori":"コウモリ","umazurakoumori":"コウモリ","shiroherakoumori":"コウモリ","galago":"サル","aiai":"サル","harinezumi":"モグラ","araiguma":"ネコや イヌ","skunk":"ネコや イヌ","yamaarashi":"ネズミ","menfukurou":"フクロウ","mimizuku":"フクロウ","gamaguchi":"めずらしい 鳥","rosymaple":"大きな ガ","oosukashiba":"スズメガ","kosuzume":"スズメガ","oogomadara":"タテハチョウ","marubaneruri":"タテハチョウ","hiruyamori":"ヤモリ","takahe":"ツルや クイナ","yanbarukuina":"ツルや クイナ","hawaiigan":"カモや ハクチョウ","shichimenchou":"ニワトリや キジ","uzura":"ニワトリや キジ","hamster":"ネズミ","chinchilla":"ネズミ","degu":"ネズミ","kayanezumi":"ネズミ","shimarisu":"リス","mameruriha":"インコや オウム","kozakura":"インコや オウム","okame":"インコや オウム","kyuukanchou":"スズメや カラス","kinkachou":"スズメや カラス","canary":"スズメや カラス","northernpike":"カワカマス","perch":"タイや スズキ","highlandcarp":"メダカ","corydoras":"ナマズ","bushypleco":"ナマズ","endlicheri":"大昔から いる 魚","knifefish":"大昔から いる 魚","umishida":"ヒトデや ウニ","pipeuni":"ウニ","nokogiriuni":"ウニ","shirahigeuni":"ウニ","hatanpo":"タイや スズキ","elizabeth":"ウミウシ","shiroumiushi":"ウミウシ","aoumiushi":"ウミウシ","kagokakidai":"タイや スズキ","magakigai":"貝","tobiika":"イカ","kumohitode":"ヒトデ","sukashikashipan":"ウニ","takonomakura":"ウニ","inuzame":"サメ","nekozame":"サメ","kasuzame":"サメ","torafuzame":"サメ","nokogirizame":"サメ","nokogiriei":"エイ","nemuribuka":"サメ","hanahigeutsubo":"ウナギや アナゴ","hyoumondako":"タコ","katsuonoeboshi":"クラゲ","benikurage":"クラゲ","echizenkurage":"クラゲ","tenguhagi":"ニザダイ","mitsuboshi":"クマノミや スズメダイ","debasuzume":"クマノミや スズメダイ","akanehanagoi":"ハタ","akahachihaze":"ハゼ","sudarechou":"チョウチョウウオ","hifukiaigo":"タイや スズキ","manjuuishimochi":"タイや スズキ","ukeguchi":"フグや カワハギ","sokobouzu":"深い 海の 魚","nagazueeso":"深い 海の 魚","onibouzugisu":"タイや スズキ","debaakuma":"アンコウ","midorifusa":"アンコウ","fujikujira":"サメ","mizuhikiika":"イカ","biwaankou":"アンコウ","oroshizame":"サメ","bluechimaera":"ギンザメ","aburabouzu":"カサゴ","aburasokomutsu":"タイや スズキ","mehikari":"深い 海の 魚","ibarahige":"タラ","kagamidai":"平たい 魚","akamanbou":"ふしぎな 形の 魚","onagaageha":"アゲハチョウ","maimaikaburi":"オサムシ","sashigame":"セミや カメムシ","warajimushi":"ダンゴムシ","shimi":"虫","mitsutsubo":"アリ","katazoumushi":"ゾウムシ","kujakugumo":"クモ","akabanabiwa":"セミや カメムシ","kometsuki":"かたい はねを もつ 虫(こうちゅう)","abu":"ハエや カ","arijigoku":"ウスバカゲロウ","okera":"バッタや コオロギ","zoumushi":"かたい はねを もつ 虫(こうちゅう)","mizugumo":"クモ","kagimushi":"めずらしい 虫","yasude":"ムカデ","funamushi":"ダンゴムシ","shakutori":"チョウや ガ","kaiko":"チョウや ガ","inago":"バッタ","minomushi":"チョウや ガ","kumagera":"キツツキ","yatsugashira":"サイチョウ","oruri":"ヒタキ","komadori":"ヒタキ","akahige":"ヒタキ","koruri":"ヒタキ","katakake":"フウチョウ","pinkrobin":"スズメや カラス","incaajisashi":"カモメ","kagu":"めずらしい 鳥","oogunkandori":"海の 鳥","aokakesu":"カラス","kouyouchou":"スズメや カラス","tashigi":"カモメや シギ","onagagamo":"カモや ハクチョウ","kinkurohajiro":"カモや ハクチョウ","kogamo":"カモや ハクチョウ","magamo":"カモや ハクチョウ","aotsura":"海の 鳥","yairochou":"スズメや カラス","munaguro":"カモメや シギ","goisagi":"サギ","shijuukaragan":"カモや ハクチョウ","tsumebakei":"めずらしい 鳥","herasagi":"サギや コウノトリ","hakusekirei":"スズメや カラス","ooyoshikiri":"スズメや カラス","koajisashi":"カモメ","kojukei":"ニワトリや キジ","hototogisu":"カッコウ","hibari":"スズメや カラス","kakkou":"鳥","kubinagakaitsuburi":"水べの 鳥","aoashikatsuodori":"海の 鳥","fusaomaki":"サル","shirogaosaki":"サル","marmoset":"サル","yabuinu":"イヌ","ookawauso":"イタチ","amerikabaku":"ウマや サイ","yamabaku":"ウマや サイ","bairdbaku":"ウマや サイ","mara":"モルモット","akahanaguma":"アライグマ","olinguito":"アライグマ","nutria":"ネズミ","puma":"ネコ","otaria":"アシカ","fossa":"ネコや イヌ","tenrec":"モグラや ハリネズミ","hyrax":"めずらしい けもの","guereza":"サル","brazza":"サル","savannamonkey":"サル","aardwolf":"ハイエナ","bongo":"ウシ","hadakadebanezumi":"ネズミ","duc":"サル","indooorisu":"リス","namakeguma":"クマ","mareguma":"クマ","mamejika":"ウシや シカ","babirusa":"イノシシ","jakouneko":"ネコや イヌ","haneotsupai":"めずらしい けもの","kyon":"シカ","kuzuri":"イタチ","lemming":"ネズミ","hokkyokuusagi":"ウサギ","coyote":"イヌ","pronghorn":"ウシや シカ","ezorisu":"リス","togarinezumi":"モグラ","hoshibanamogura":"モグラ","opossum":"おなかの ふくろで 子を そだてる けもの","ashika":"ネコや イヌ","shiroari":"ゴキブリ","guntaiari":"アリ","salpa":"ホヤ","yokoebi":"エビや カニ","irowakeiruka":"イルカ","sekiseiinko":"インコや オウム","kamome":"シギ","oohakuchou":"カモや ハクチョウ","tanchou":"ツルや クイナ","shishamo":"アユや ワカサギ","sanma":"トビウオ","sakebikunin":"カサゴ","kibinago":"イワシ","ikanago":"タイや スズキ","sawara":"マグロや サバ","hamo":"ウナギや アナゴ","warasubo":"ハゼ","isoginchaku":"サンゴ","hoya":"海の 魚","umisaboten":"イソギンチャクや サンゴ","ginyugoi":"タイや スズキ","yosujiryukyu":"クマノミや スズメダイ","shirikiruri":"クマノミや スズメダイ","akamatsukasa":"キンメダイ","miyakotenguhagi":"ニザダイ","datsu":"サンマや トビウオ","tsumaguro":"サメ","gangaze":"ウニ","murasakikurumanamako":"ナマコ","shirowanizame":"サメ","udefuritsunozaya":"ウミウシ","cinderellaumiushi":"ウミウシ","elysia":"貝","batfish":"アンコウ","merluza":"タラ","zebrafish":"コイや フナ","doctorfish":"コイや フナ","hounenebi":"エビ","yukimushi":"セミや カメムシ","namitentou":"テントウムシ","kokuzoumushi":"ゾウムシ","kubiakatsuyakamikiri":"カミキリムシ","katsuobushimushi":"かたい はねを もつ 虫(こうちゅう)","madani":"ダニ","aobaarigata":"かたい はねを もつ 虫(こうちゅう)","namekuji":"カタツムリ","mukade":"ヤスデ","gokiburi":"シロアリ","hae":"カ","akaieka":"カ","hitosujishimaka":"カ","boufura":"カ","buyo":"ハエや カ","hariganemushi":"虫","seakagokegumo":"クモ","violinmushi":"オサムシ","hiari":"アリ","viscacha2":"チンチラ","erimakikitsunezaru":"キツネザル","prairiedog":"リス","beaver":"ネズミ","americankuroguma":"クマ","dobunezumi":"ネズミ","hatsukanezumi":"ネズミ","shirosagi":"サギ","karugamo":"カモや ハクチョウ","oshidori":"カモや ハクチョウ","wakakehonsei":"インコや オウム","kochidori":"カモメや シギ","hajirokochidori":"カモメや シギ","yoshigoi":"サギ","kataakefuuchou":"フウチョウ"};
+
+// ---------- 今日の ミッション(日本時間で 毎日 3つ。画面を もたない。きろくは S.ms で ID の クラウドにも 入る)
+// S.ms = { d: 日, l: [{ t: しゅるい, ...}], p: [すすみ], v: [今日 つかまえた ゲーム], ok: 3つ ぜんぶ おわった }
+// S.stats.mday = 3つ ぜんぶ おわった 日の 数
+const jstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+function seedRnd(str) { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let x = h; x = Math.imul(x ^ x >>> 15, x | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+const MS_COUNT = { kemono: 'ぴき', tori: 'わ', hachu: 'ぴき', sakana: 'ぴき', mushi: 'ぴき' };
+const MS_GNAME = { kemono: 'けもの', tori: '鳥', hachu: 'は虫類か 両生類', sakana: '魚か 海の 生き物', mushi: '虫' };
+// 地いきごとに いる 生き物の しゅるい(グループ別)
+const regionGroup = (r, g) => { const set = new Set(); for (const x of CN) if (x.region === r) for (const s of LIVES[x.c]) if (SP[s].g === g) set.add(s); return set.size; };
+const isBig = s => SP[s].kind === 'fish' && sizeOf(SP[s].size) >= 0.5;
+// 1日ぶんを つくる(同じ 日は どの スマホでも 同じ)
+function makeMissions(d) {
+  const rnd = seedRnd('ms' + d);
+  const out = [];
+  // ① 地いき × グループ(その 地いきに 5しゅるい 以上 いる 組み合わせだけ)
+  const pairs = []; for (const r of REGION_ORDER) for (const g of Object.keys(MS_GNAME)) if (regionGroup(r, g) >= 5) pairs.push([r, g]);
+  const [r, g] = pick(pairs, rnd); out.push({ t: 'rg', r, g, n: 1 });
+  // ②③ のこりの しゅるいから 2つ
+  const unvisited = CN.some(x => !S.visit[x.c] && LIVES[x.c].length);
+  const rest = shuffle([
+    unvisited ? { t: 'newc', n: 1 } : { t: 'noflag', n: 1 },
+    { t: 'kind', k: pick(KIND_ORDER, rnd), n: 3 },
+    { t: 'big', n: 1 },
+    { t: 'new', n: 2 },
+    { t: 'vars', n: 3 },
+  ], rnd);
+  out.push(rest[0], rest[1]);
+  return out;
+}
+function missionText(m) {
+  switch (m.t) {
+    case 'rg': return `${REGION[m.r]}で ${MS_GNAME[m.g]}を ${m.n}${MS_COUNT[m.g]} つかまえる`;
+    case 'newc': return 'まだ 行ったことの ない 国で 生き物を つかまえる';
+    case 'noflag': return '国旗を まだ もっていない 国で 生き物を つかまえる';
+    case 'kind': return `${KIND[m.k].icon}${KIND[m.k].name}で ${m.n}回 せいこうする`;
+    case 'big': return '🎣つりで 50cm 以上の 生き物を つる';
+    case 'new': return `はじめての 生き物を ${m.n}しゅるい あつめる`;
+    case 'vars': return `ちがう ゲームを ${m.n}しゅるい あそんで せいこうする`;
+  }
+  return '';
+}
+// 今日の ぶんを 用意(日が かわったら 作りなおす)
+function missions() {
+  const d = jstDay();
+  if (!S.ms || S.ms.d !== d) { S.ms = { d, l: makeMissions(d), p: [0, 0, 0], v: [], ok: 0 }; save(); }
+  return S.ms;
+}
+const msDone = (ms, i) => ms.p[i] >= ms.l[i].n;
+const msCount = () => { const ms = missions(); return ms.l.filter((_, i) => msDone(ms, i)).length; };
+// ミッションに あう 生き物(chooseTarget が 3回に 2回 この中から えらぶ)
+function missionPool(c, kind, list) {
+  const ms = missions(); let pool = null;
+  ms.l.forEach((m, i) => {
+    if (msDone(ms, i)) return;
+    if (m.t === 'rg' && CI[c].region === m.r) { const p = list.filter(s => SP[s].g === m.g); if (p.length) pool = p; }
+    if (m.t === 'big' && kind === 'fish') { const p = list.filter(isBig); if (p.length && !pool) pool = p; }
+  });
+  return pool;
+}
+// つかまえた 時に 呼ぶ。もどり値: { now: 今 おわった ミッションの 文, all: 3つ ぜんぶ 今 おわった }
+// pre: awardCatch の 前に しらべた { firstVisit: この 国に はじめて 来たのが 今日, hadFlag: 国旗を もっていた }
+function missionCatch(c, s, v, isNew, pre) {
+  const ms = missions(); const now = [];
+  const vNew = v && !ms.v.includes(v); if (vNew) ms.v.push(v);
+  ms.l.forEach((m, i) => {
+    if (msDone(ms, i)) return;
+    let ok = false;
+    if (m.t === 'rg') ok = CI[c].region === m.r && SP[s].g === m.g;
+    else if (m.t === 'newc') ok = !!pre.firstVisit;
+    else if (m.t === 'noflag') ok = !pre.hadFlag;
+    else if (m.t === 'kind') ok = SP[s].kind === m.k;
+    else if (m.t === 'big') ok = isBig(s);
+    else if (m.t === 'new') ok = isNew;
+    else if (m.t === 'vars') ok = vNew;
+    if (ok) { ms.p[i]++; if (msDone(ms, i)) now.push(missionText(m)); }
+  });
+  let all = false;
+  if (!ms.ok && ms.l.every((_, i) => msDone(ms, i))) { ms.ok = 1; bump('mday'); all = true; }
+  save();
+  return { now, all };
+}
+// 称号(ミッションを コンプした 回数で かわる)
+const MS_TITLES = [[30, '🏆 ベテラン たんけんたい'], [14, '🥇 たんけんたい 隊長'], [7, '🥈 たんけんたい'], [3, '🥉 たんけんたい 見ならい'], [1, '🎒 しんまい たんけんたい']];
+const msTitle = () => { const n = S.stats.mday || 0; const t = MS_TITLES.find(([k]) => n >= k); return t ? t[1] : ''; };
+
 // ---------- 世界地図(ピンチで 拡大・縮小。遠い時は 大きい国の 国旗、近づくと 小さい国の 国旗も 出る)
 // 地図の 形は data/world.js(Natural Earth 50m を 平面に した物)
 const MAPV = { sel: null };
@@ -464,12 +568,14 @@ function mapScreen(selC) {
         ${CN.map(x => W.c[x.c].d ? `<path data-c="${x.c}" class="cty ${S.flags[x.c] ? 'is-flag' : S.visit[x.c] ? 'is-visit' : ''}" d="${W.c[x.c].d}"/>` : '').join('')}
       </g></svg>
       <div class="pins" id="pins"></div>
+      <button class="msmap" id="msm" data-noconfirm>📋 ${msCount()}/3</button>
       <div class="zbtn"><button id="zin" aria-label="大きく" data-noconfirm>＋</button><button id="zout" aria-label="小さく" data-noconfirm>－</button></div>
       <div class="sheet" id="sheet"></div>
     </div>
   </div>`, 'is-map');
   $('#back').onclick = () => titleScreen();
   $('#zk').onclick = () => zukanTop();
+  $('#msm').onclick = () => missionBox(() => { const b = $('#msm'); if (b) b.textContent = `📋 ${msCount()}/3`; });
   const mv = $('#mv'), svg = $('#msvg'), g = $('#mg'), pinsEl = $('#pins');
   let vw = 0, vh = 0, Z = 1, tx = 0, ty = 0, zMin = 1;
   const pinEls = {};
@@ -521,7 +627,7 @@ function mapScreen(selC) {
   // ---- 指の うごき(1本=いどう、2本=拡大・縮小、ちょんと おす=国を えらぶ)
   const pts = new Map(); let start = null, pinch = null, moved = false;
   mv.addEventListener('pointerdown', e => {
-    if (e.target.closest('.sheet, .zbtn')) return;
+    if (e.target.closest('.sheet, .zbtn, .msmap')) return;
     mv.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, tx, ty, t: performance.now() }; moved = false; }
@@ -915,8 +1021,10 @@ function gameHunt({ st, im, sp, f, win, lose, c }) {
 // ===== けっか
 function catchResult(c, s, kind, v) {
   const sp = SP[s];
+  const pre = { firstVisit: S.visit[c] === today(), hadFlag: !!S.flags[c] };
   const r = awardCatch(c, s);
   markCatchVariant(s, v);
+  const mr = missionCatch(c, s, v, r.isNew, pre);
   show(`<div class="result">
     <p class="say">${r.isNew ? '🆕 はじめて!' : `${r.n}回め`}</p>
     <div class="rimg ${r.isNew ? 'is-new' : ''}"><img src="${sp.img}" alt=""></div>
@@ -926,10 +1034,13 @@ function catchResult(c, s, kind, v) {
     <div class="row3"><button class="btn" id="again" data-noconfirm>${KIND[kind].icon}<br>もう1回</button><button class="btn" id="tozk" data-noconfirm>📖<br>ずかん</button><button class="btn main" id="tomap" data-noconfirm>🗺️<br>地図へ</button></div>
   </div>`, 'is-page');
   SE.play(r.isNew ? 'perfect' : 'ok');
+  // ミッション たっせいは 画面の 上に じゅんばんに 出す(けっかの 画面を 長く しない)
+  (mr.all ? [] : mr.now).forEach((m, i) => setTimeout(() => toast(`📋 ミッション たっせい! ${m}`, 2600), 400 + i * 2900));
   $('#again').onclick = () => startGame(c, kind);
   $('#tomap').onclick = () => mapScreen(c);
   $('#tozk').onclick = () => countryBook(c, () => mapScreen(c));
-  if (r.newFlags.length) setTimeout(() => flagGet(r.newFlags, checkAch), 700); else checkAch();
+  const after = () => { if (mr.all) missionGet(checkAch); else checkAch(); };
+  if (r.newFlags.length) setTimeout(() => flagGet(r.newFlags, after), 700); else if (mr.all) setTimeout(after, 700); else after();
 }
 function missResult(c, kind, why) {
   show(`<div class="result">
@@ -939,6 +1050,27 @@ function missResult(c, kind, why) {
   </div>`, 'is-page');
   $('#again').onclick = () => startGame(c, kind);
   $('#tomap').onclick = () => mapScreen(c);
+}
+// 今日の ミッション 3つ ぜんぶ おわった 窓
+function missionGet(after) {
+  const d = document.createElement('div'); d.className = 'modal';
+  const n = S.stats.mday || 0, ti = msTitle();
+  d.innerHTML = `<div class="mbox"><p class="say">🎖️ 今日の ミッション コンプリート!</p><div class="hicon">📋✨</div>
+    <p>ミッション コンプ: <b>${n}回め</b></p>${ti ? `<p>しょうごう: <b>${ti}</b></p>` : ''}<p class="kn">あしたも 新しい ミッションが 出るよ</p>
+    <button class="btn main" id="mok" data-noconfirm>やったね!</button></div>`;
+  document.body.appendChild(d); SE.play('perfect');
+  d.querySelector('#mok').onclick = () => { d.remove(); if (after) after(); };
+}
+// ミッションの 一覧の 窓(タイトルと 地図から)
+function missionBox(after) {
+  const ms = missions(); const n = msCount(), ti = msTitle();
+  const d = document.createElement('div'); d.className = 'modal';
+  d.innerHTML = `<div class="mbox mbx"><p class="say">📋 今日の ミッション ${n}/3</p>
+    <ul class="mlist">${ms.l.map((m, i) => { const ok = msDone(ms, i); return `<li class="${ok ? 'is-ok' : ''}"><span class="mck">${ok ? '✅' : '⬜'}</span><span>${esc(missionText(m))}${m.n > 1 ? `<small>(${Math.min(ms.p[i], m.n)}/${m.n})</small>` : ''}</span></li>`; }).join('')}</ul>
+    <p class="kn">${ms.ok ? 'きょうは ぜんぶ おわった! また あした' : '3つ ぜんぶ おえると ごほうびの じっせきと しょうごう'}${ti ? `<br>いまの しょうごう: ${ti}` : ''}</p>
+    <button class="btn main" id="mok" data-noconfirm>とじる</button></div>`;
+  document.body.appendChild(d); SE.play('select');
+  d.querySelector('#mok').onclick = () => { d.remove(); if (after) after(); };
 }
 // 国旗ゲットの 窓(つづけて 何まいでも)
 function flagGet(list, after) {
@@ -1703,6 +1835,13 @@ function countryBook(c, back) {
   $$('.chip').forEach(b => { b.onclick = () => { ZK.kind = b.dataset.k; SE.play('select'); countryBook(c, back); }; });
   $$('.card').forEach(b => { b.onclick = () => { SE.play('select'); spDetail(+b.dataset.s, list, () => countryBook(c, back)); }; });
 }
+// まだの 生き物の ヒント:「大きな ネコの なかま。🦁つかまえる で 出るよ」
+const SIZE_STEP = { kemono: [0.3, 1, 2], tori: [0.2, 0.5, 1], hachu: [0.2, 1, 3], sakana: [0.15, 0.5, 2], mushi: [0.02, 0.05, 0.1] };
+function spHint(s) {
+  const sp = SP[s], m = sizeOf(sp.size), st = SIZE_STEP[sp.g] || [0.3, 1, 2];
+  const big = m < st[0] ? '小さな ' : m < st[1] ? '' : m < st[2] ? '大きな ' : 'とても 大きな ';
+  return `${big}${NAKAMA[sp.id] || GROUP[sp.g]}の なかま。${KIND[sp.kind].icon}${KIND[sp.kind].name}で 出るよ`;
+}
 // 生き物 1しゅるいの くわしく
 function spDetail(s, list, back) {
   const sp = SP[s], got = has(s), g = S.got[sp.id];
@@ -1717,7 +1856,7 @@ function spDetail(s, list, back) {
       ${got ? `<div class="memo"><p>${esc(sp.fact)}</p>
         <p class="dinfo">📏 大きさ: ${esc(sp.size)}<br>🏞️ すんでいる所: ${esc(sp.place)}<br><span data-nofuri>🔬 ${esc(sp.sci)}</span> ${unit}${sp.note ? `<br>📝 ${esc(sp.note)}` : ''}</p>
         <p class="dinfo">🎉 はじめて: ${esc(g.d)}(${esc(CI[g.c] ? CI[g.c].ja : '')})・${g.n}回<br>🎮 つかまえた ゲーム: ${g.vs ? Object.keys(g.vs).filter(v => VAR[v]).map(v => `${VAR[v].icon}${VAR[v].name}(${g.vs[v]}回)`).join('・') : 'まえの きろく'}</p></div>`
-      : `<div class="memo"><p>まだ 見つけていない。下の 国で さがしてみよう!</p></div>`}
+      : `<div class="memo hint"><p><b>🔍 ヒント</b><br>${esc(spHint(s))}</p><p class="dinfo">📏 大きさ: ${esc(sp.size)}</p><p>まだ 見つけていない。下の 国で さがしてみよう!</p></div>`}
       <p class="wh">🌍 すんでいる国 ${where.length}か国</p>
       <div class="wflags">${where.map(x => `<button class="wf ${S.flags[x.c] ? 'is-flag' : ''}" data-c="${x.c}" data-noconfirm title="${esc(x.ja)}">${flagImg(x.c, 'fimg')}<span>${esc(x.ja)}</span></button>`).join('')}</div>
       <div class="nav"><button id="prev" data-noconfirm ${i <= 0 ? 'disabled' : ''}>← まえ</button><button id="next" data-noconfirm ${i >= list.length - 1 ? 'disabled' : ''}>つぎ →</button></div>
@@ -1752,14 +1891,16 @@ function titleScreen() {
     <div class="logo">🌏</div>
     <h1>せかい いきもの たんけん</h1>
     <p class="lead">世界の 国を えらんで、その国に 本当に いる 生き物を あつめよう!</p>
-    <p class="prog">🐾 ${nGot}/${SP.length}しゅるい　🏳️ 国旗 ${nFlag}/${CN.length}</p>
+    <p class="prog">🐾 ${nGot}/${SP.length}しゅるい　🏳️ 国旗 ${nFlag}/${CN.length}${typeof msTitle === 'function' && msTitle() ? `<br><small>${msTitle()}</small>` : ''}</p>
     <button class="btn main big" id="go" data-noconfirm>🗺️ 世界地図へ</button>
+    ${typeof missions === 'function' ? `<button class="btn msbtn" id="ms" data-noconfirm>📋 今日の ミッション ${msCount()}/3</button>` : ''}
     <div class="row2"><button class="btn" id="zk" data-noconfirm>📖 ずかん</button><button class="btn" id="ach" data-noconfirm>🏅 じっせき</button></div>
     <div class="row2"><button class="btn" id="how" data-noconfirm>❓ あそびかた</button><button class="btn" id="keep" data-noconfirm>${S.id ? '☁️ ID ほぞん中' : '☁️ きろくの ほぞん'}</button></div>
     <p class="tlinks"><a href="vr.html?go=1" id="vrlink" hidden>🥽 VRで あそぶ</a><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
   </div>`, 'is-page');
   $('#go').onclick = () => { SE.play('start'); mapScreen(); };
   $('#zk').onclick = () => zukanTop(() => titleScreen());
+  if ($('#ms')) $('#ms').onclick = () => missionBox(() => titleScreen());
   $('#ach').onclick = () => achScreen();
   $('#how').onclick = () => howScreen();
   $('#keep').onclick = () => keepScreen();
@@ -1775,6 +1916,8 @@ function howScreen() {
       <p>👆 国旗か 国を おすと、その国が 光る。「つかまえる・つり・むしとり」から えらぼう。</p>
       <p>🎮 「つかまえる・つり・むしとり」の 中の ゲームは、生き物や 国の 気候(寒い・あつい・砂ばく)で かわる。ぜんぶで ${VAR_ORDER.length}しゅるい!</p>
       ${KIND_ORDER.map(k => `<p>${KIND[k].icon} <b>${KIND[k].name}</b>${k === 'hunt' ? '(ますいじゅうで ねむらせて つかまえる。けがは させないよ)' : ''}<br>${VAR_ORDER.filter(v => VAR[v].k === k).map(v => `${VAR[v].icon} ${VAR[v].name}: ${VAR[v].how}`).join('<br>')}</p>`).join('')}
+      <p>📋 今日の ミッションが 毎日 3つ 出る。3つ ぜんぶ おえると じっせきと しょうごうが もらえるよ。</p>
+      <p>🔍 まだ 見つけていない 生き物は ずかんで 黒い かげに なっている。おすと ヒントが 見られるよ。まだの 生き物ほど 出やすい!</p>
       <p>🏳️ その国の 生き物を ぜんぶ あつめると、国旗が もらえる。国旗の ずかんで 国旗の ゆらいが 読めるよ。</p>
       <p>🌍 生き物は、その国で 本当に 見つかった 記録が ある物だけ 出てくる。だから 国によって 数が ちがう。それが その国の こせい!</p>
     </div>`, 'is-page');
@@ -1835,6 +1978,10 @@ const ACH = [
   ['africa', '🦒', 'サバンナの 王', 'ライオン・キリン・アフリカゾウを あつめる', () => ['ライオン', 'キリン', 'アフリカゾウ'].every(n => SP.some(s => s.ja === n && S.got[s.id]))],
   ...VAR_ORDER.map(v => ['v_' + v, VAR[v].icon, VAR[v].name, `「${VAR[v].name}」で 生き物を つかまえる`, () => (S.stats['v_' + v] || 0) > 0]),
   ['vall', '🎪', 'あそびの たつじん', `${VAR_ORDER.length}しゅるいの ゲーム ぜんぶで つかまえる`, () => VAR_ORDER.every(v => (S.stats['v_' + v] || 0) > 0)],
+  ['m1', '📋', 'はじめての ミッション', '今日の ミッションを 3つ ぜんぶ おえる', () => (S.stats.mday || 0) >= 1],
+  ['m3', '🥉', 'たんけんたい 見ならい', '今日の ミッションを 3回 コンプする', () => (S.stats.mday || 0) >= 3],
+  ['m7', '🥈', 'たんけんたい', '今日の ミッションを 7回 コンプする', () => (S.stats.mday || 0) >= 7],
+  ['m30', '🏆', 'ベテラン たんけんたい', '今日の ミッションを 30回 コンプする', () => (S.stats.mday || 0) >= 30],
   ['id', '☁️', 'きろくを まもる', 'ID を きめて ネットに ほぞんする', () => !!S.id],
 ];
 function checkAch() {

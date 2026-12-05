@@ -37,6 +37,27 @@ const which = process.argv[2] === 'webkit' ? pw.webkit : pw.chromium;
     await p.screenshot({ path: `shots/fit-${name}-detail.png` });
     await p.evaluate(() => howScreen()); await p.waitForTimeout(300); await p.screenshot({ path: `shots/fit-${name}-how.png` });
     await p.evaluate(() => { startGame('jp', 'fish', 'f_kawa'); }); await p.waitForTimeout(700); await p.screenshot({ path: `shots/fit-${name}-game.png` });
+    // ミッション・ヒント(いちばん 長い 文の 日を つかう)
+    const over = () => p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    const boxOut = () => p.evaluate(() => { const m = document.querySelector('.modal .mbox'); if (!m) return 'なし'; const r = m.getBoundingClientRect(); return r.top < -1 || r.bottom > innerHeight + 1 || r.right > innerWidth + 1 ? 'はみ出し' : ''; });
+    await p.evaluate(() => { S.stats.mday = 14; S.ms = { d: jstDay(), l: [{ t: 'rg', r: 'samerica', g: 'sakana', n: 1 }, { t: 'noflag', n: 1 }, { t: 'vars', n: 3 }], p: [1, 0, 2], v: [], ok: 0 }; titleScreen(); });
+    await p.waitForTimeout(300); let o = await over(); if (o > 1) bad.push(name + ' タイトル: はみ出し ' + o);
+    await p.screenshot({ path: `shots/fit-${name}-title.png` });
+    await p.click('#ms'); await p.waitForTimeout(300); o = await boxOut(); if (o) bad.push(name + ' ミッションの 窓: ' + o);
+    await p.screenshot({ path: `shots/fit-${name}-mission.png` }); await p.click('#mok');
+    await p.evaluate(() => mapScreen('jp')); await p.waitForTimeout(500);
+    const mp = await p.evaluate(() => { const a = document.querySelector('#msm').getBoundingClientRect(), z = document.querySelector('.zbtn').getBoundingClientRect(), mv = document.querySelector('#mv').getBoundingClientRect(); return { hit: a.right > z.left, out: a.top < mv.top || a.bottom > mv.bottom }; });
+    if (mp.hit || mp.out) bad.push(name + ' 地図の 📋: ' + JSON.stringify(mp));
+    await p.screenshot({ path: `shots/fit-${name}-map.png` });
+    await p.evaluate(() => { const s = LIVES.ke.find(i => !S.got[SP[i].id] && SP[i].ja.length > 8) ?? LIVES.ke.find(i => !S.got[SP[i].id]); spDetail(s, LIVES.ke, () => {}); });
+    await p.waitForTimeout(300); if (!(await p.evaluate(() => !!document.querySelector('.memo.hint')))) bad.push(name + ' ヒントが 出ない');
+    await p.screenshot({ path: `shots/fit-${name}-hint.png` });
+    // けっかに ミッション たっせいが 2行 出る時
+    await p.evaluate(() => { S.ms = { d: jstDay(), l: [{ t: 'kind', k: 'hunt', n: 1 }, { t: 'rg', r: 'asia', g: 'kemono', n: 1 }, { t: 'vars', n: 3 }], p: [0, 0, 0], v: [], ok: 0 }; const s = LIVES.jp.find(i => SP[i].g === 'kemono' && SP[i].kind === 'hunt'); catchResult('jp', s, 'hunt', 'h_mori'); document.querySelectorAll('.modal').forEach(x => x.remove()); });
+    await p.waitForTimeout(300); o = await over(); if (o > 1) bad.push(name + ' けっか(ミッション2つ): はみ出し ' + o);
+    await p.screenshot({ path: `shots/fit-${name}-mresult.png` });
+    await p.evaluate(() => { S.ms.p = [1, 1, 3]; S.ms.ok = 0; missionGet(); }); await p.waitForTimeout(300); o = await boxOut(); if (o) bad.push(name + ' コンプの 窓: ' + o);
+    await p.screenshot({ path: `shots/fit-${name}-mget.png` });
     await p.evaluate(() => { localStorage.clear(); });
     await ctx.close();
   }

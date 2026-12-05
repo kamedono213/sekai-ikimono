@@ -336,11 +336,27 @@ const hasFlag = c => !!S.flags[c];
 const gotCount = () => SP.filter(s => S.got[s.id]).length;
 // 生き物が 1つも いない 国(データに 記録が ない)は、おとずれたら 国旗
 const emptyCountry = c => LIVES[c].length === 0;
-// ゲームで 出てくる 生き物を えらぶ: まだ もっていない 生き物が 出やすい(4回に3回)
+// ゲームで 出てくる 生き物を えらぶ: まだ もっていない 生き物ほど 出やすい
+// その国の 入手率が 上がるほど まだの 生き物の おもみを 強くし、もっている 生き物が 2回 つづいたら 次は かならず まだの 生き物
+const DRY_MAX = 2;
+// まだの 生き物 1しゅるいの おもみ(もっている 生き物は 1)。のこりが 少ないほど、もっている 数に あわせて 大きく(最後の 1しゅるいでも 半分は 出る)
+const newWeight = (rate, gotN) => 3 + rate * rate * gotN;
+function pNewOf(c, kind) {
+  const list = livesBy(c, kind), n = list.filter(i => !has(i)).length; if (!n) return 0;
+  const st = cStat(c), rate = Math.max(st.have / st.total, 1 - n / list.length), w = newWeight(rate, list.length - n);
+  return n * w / (n * w + list.length - n);
+}
 function chooseTarget(c, kind, rnd = Math.random) {
-  const list = livesBy(c, kind); if (!list.length) return null;
-  const notYet = list.filter(i => !has(i));
-  return notYet.length && rnd() < 0.75 ? pick(notYet, rnd) : pick(list, rnd);
+  let list = livesBy(c, kind); if (!list.length) return null;
+  // 今日の ミッションに あう 生き物が いれば、3回に 2回は その中から(mission.js)
+  if (typeof missionPool === 'function') { const m = missionPool(c, kind, list); if (m && m.length && rnd() < 0.65) list = m; }
+  const notYet = list.filter(i => !has(i)), got = list.filter(has);
+  if (!notYet.length) return pick(list, rnd);
+  if (!got.length) return pick(notYet, rnd);
+  S.dry = S.dry || {}; const key = c + ':' + kind, dry = S.dry[key] || 0;
+  const isNew = dry >= DRY_MAX || rnd() < pNewOf(c, kind);
+  S.dry[key] = isNew ? 0 : dry + 1;
+  return pick(isNew ? notYet : got, rnd);
 }
 // つかまえた → 記録。もどり値: { isNew, flag(この国の国旗を はじめて もらった), n }
 function awardCatch(c, s) {
@@ -456,14 +472,16 @@ function titleScreen() {
     <div class="logo">🌏</div>
     <h1>せかい いきもの たんけん</h1>
     <p class="lead">世界の 国を えらんで、その国に 本当に いる 生き物を あつめよう!</p>
-    <p class="prog">🐾 ${nGot}/${SP.length}しゅるい　🏳️ 国旗 ${nFlag}/${CN.length}</p>
+    <p class="prog">🐾 ${nGot}/${SP.length}しゅるい　🏳️ 国旗 ${nFlag}/${CN.length}${typeof msTitle === 'function' && msTitle() ? `<br><small>${msTitle()}</small>` : ''}</p>
     <button class="btn main big" id="go" data-noconfirm>🗺️ 世界地図へ</button>
+    ${typeof missions === 'function' ? `<button class="btn msbtn" id="ms" data-noconfirm>📋 今日の ミッション ${msCount()}/3</button>` : ''}
     <div class="row2"><button class="btn" id="zk" data-noconfirm>📖 ずかん</button><button class="btn" id="ach" data-noconfirm>🏅 じっせき</button></div>
     <div class="row2"><button class="btn" id="how" data-noconfirm>❓ あそびかた</button><button class="btn" id="keep" data-noconfirm>${S.id ? '☁️ ID ほぞん中' : '☁️ きろくの ほぞん'}</button></div>
     <p class="tlinks"><a href="vr.html?go=1" id="vrlink" hidden>🥽 VRで あそぶ</a><a href="#" id="upd">🔄 最新に こうしん</a><a href="#" id="about">データに ついて</a></p>
   </div>`, 'is-page');
   $('#go').onclick = () => { SE.play('start'); mapScreen(); };
   $('#zk').onclick = () => zukanTop(() => titleScreen());
+  if ($('#ms')) $('#ms').onclick = () => missionBox(() => titleScreen());
   $('#ach').onclick = () => achScreen();
   $('#how').onclick = () => howScreen();
   $('#keep').onclick = () => keepScreen();
@@ -479,6 +497,8 @@ function howScreen() {
       <p>👆 国旗か 国を おすと、その国が 光る。「つかまえる・つり・むしとり」から えらぼう。</p>
       <p>🎮 「つかまえる・つり・むしとり」の 中の ゲームは、生き物や 国の 気候(寒い・あつい・砂ばく)で かわる。ぜんぶで ${VAR_ORDER.length}しゅるい!</p>
       ${KIND_ORDER.map(k => `<p>${KIND[k].icon} <b>${KIND[k].name}</b>${k === 'hunt' ? '(ますいじゅうで ねむらせて つかまえる。けがは させないよ)' : ''}<br>${VAR_ORDER.filter(v => VAR[v].k === k).map(v => `${VAR[v].icon} ${VAR[v].name}: ${VAR[v].how}`).join('<br>')}</p>`).join('')}
+      <p>📋 今日の ミッションが 毎日 3つ 出る。3つ ぜんぶ おえると じっせきと しょうごうが もらえるよ。</p>
+      <p>🔍 まだ 見つけていない 生き物は ずかんで 黒い かげに なっている。おすと ヒントが 見られるよ。まだの 生き物ほど 出やすい!</p>
       <p>🏳️ その国の 生き物を ぜんぶ あつめると、国旗が もらえる。国旗の ずかんで 国旗の ゆらいが 読めるよ。</p>
       <p>🌍 生き物は、その国で 本当に 見つかった 記録が ある物だけ 出てくる。だから 国によって 数が ちがう。それが その国の こせい!</p>
     </div>`, 'is-page');
@@ -539,6 +559,10 @@ const ACH = [
   ['africa', '🦒', 'サバンナの 王', 'ライオン・キリン・アフリカゾウを あつめる', () => ['ライオン', 'キリン', 'アフリカゾウ'].every(n => SP.some(s => s.ja === n && S.got[s.id]))],
   ...VAR_ORDER.map(v => ['v_' + v, VAR[v].icon, VAR[v].name, `「${VAR[v].name}」で 生き物を つかまえる`, () => (S.stats['v_' + v] || 0) > 0]),
   ['vall', '🎪', 'あそびの たつじん', `${VAR_ORDER.length}しゅるいの ゲーム ぜんぶで つかまえる`, () => VAR_ORDER.every(v => (S.stats['v_' + v] || 0) > 0)],
+  ['m1', '📋', 'はじめての ミッション', '今日の ミッションを 3つ ぜんぶ おえる', () => (S.stats.mday || 0) >= 1],
+  ['m3', '🥉', 'たんけんたい 見ならい', '今日の ミッションを 3回 コンプする', () => (S.stats.mday || 0) >= 3],
+  ['m7', '🥈', 'たんけんたい', '今日の ミッションを 7回 コンプする', () => (S.stats.mday || 0) >= 7],
+  ['m30', '🏆', 'ベテラン たんけんたい', '今日の ミッションを 30回 コンプする', () => (S.stats.mday || 0) >= 30],
   ['id', '☁️', 'きろくを まもる', 'ID を きめて ネットに ほぞんする', () => !!S.id],
 ];
 function checkAch() {

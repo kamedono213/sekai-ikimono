@@ -26,11 +26,27 @@ const hasFlag = c => !!S.flags[c];
 const gotCount = () => SP.filter(s => S.got[s.id]).length;
 // 生き物が 1つも いない 国(データに 記録が ない)は、おとずれたら 国旗
 const emptyCountry = c => LIVES[c].length === 0;
-// ゲームで 出てくる 生き物を えらぶ: まだ もっていない 生き物が 出やすい(4回に3回)
+// ゲームで 出てくる 生き物を えらぶ: まだ もっていない 生き物ほど 出やすい
+// その国の 入手率が 上がるほど まだの 生き物の おもみを 強くし、もっている 生き物が 2回 つづいたら 次は かならず まだの 生き物
+const DRY_MAX = 2;
+// まだの 生き物 1しゅるいの おもみ(もっている 生き物は 1)。のこりが 少ないほど、もっている 数に あわせて 大きく(最後の 1しゅるいでも 半分は 出る)
+const newWeight = (rate, gotN) => 3 + rate * rate * gotN;
+function pNewOf(c, kind) {
+  const list = livesBy(c, kind), n = list.filter(i => !has(i)).length; if (!n) return 0;
+  const st = cStat(c), rate = Math.max(st.have / st.total, 1 - n / list.length), w = newWeight(rate, list.length - n);
+  return n * w / (n * w + list.length - n);
+}
 function chooseTarget(c, kind, rnd = Math.random) {
-  const list = livesBy(c, kind); if (!list.length) return null;
-  const notYet = list.filter(i => !has(i));
-  return notYet.length && rnd() < 0.75 ? pick(notYet, rnd) : pick(list, rnd);
+  let list = livesBy(c, kind); if (!list.length) return null;
+  // 今日の ミッションに あう 生き物が いれば、3回に 2回は その中から(mission.js)
+  if (typeof missionPool === 'function') { const m = missionPool(c, kind, list); if (m && m.length && rnd() < 0.65) list = m; }
+  const notYet = list.filter(i => !has(i)), got = list.filter(has);
+  if (!notYet.length) return pick(list, rnd);
+  if (!got.length) return pick(notYet, rnd);
+  S.dry = S.dry || {}; const key = c + ':' + kind, dry = S.dry[key] || 0;
+  const isNew = dry >= DRY_MAX || rnd() < pNewOf(c, kind);
+  S.dry[key] = isNew ? 0 : dry + 1;
+  return pick(isNew ? notYet : got, rnd);
 }
 // つかまえた → 記録。もどり値: { isNew, flag(この国の国旗を はじめて もらった), n }
 function awardCatch(c, s) {

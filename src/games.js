@@ -297,8 +297,10 @@ function gameHunt({ st, im, sp, f, win, lose, c }) {
 // ===== けっか
 function catchResult(c, s, kind, v) {
   const sp = SP[s];
+  const pre = { firstVisit: S.visit[c] === today(), hadFlag: !!S.flags[c] };
   const r = awardCatch(c, s);
   markCatchVariant(s, v);
+  const mr = missionCatch(c, s, v, r.isNew, pre);
   show(`<div class="result">
     <p class="say">${r.isNew ? '🆕 はじめて!' : `${r.n}回め`}</p>
     <div class="rimg ${r.isNew ? 'is-new' : ''}"><img src="${sp.img}" alt=""></div>
@@ -308,10 +310,13 @@ function catchResult(c, s, kind, v) {
     <div class="row3"><button class="btn" id="again" data-noconfirm>${KIND[kind].icon}<br>もう1回</button><button class="btn" id="tozk" data-noconfirm>📖<br>ずかん</button><button class="btn main" id="tomap" data-noconfirm>🗺️<br>地図へ</button></div>
   </div>`, 'is-page');
   SE.play(r.isNew ? 'perfect' : 'ok');
+  // ミッション たっせいは 画面の 上に じゅんばんに 出す(けっかの 画面を 長く しない)
+  (mr.all ? [] : mr.now).forEach((m, i) => setTimeout(() => toast(`📋 ミッション たっせい! ${m}`, 2600), 400 + i * 2900));
   $('#again').onclick = () => startGame(c, kind);
   $('#tomap').onclick = () => mapScreen(c);
   $('#tozk').onclick = () => countryBook(c, () => mapScreen(c));
-  if (r.newFlags.length) setTimeout(() => flagGet(r.newFlags, checkAch), 700); else checkAch();
+  const after = () => { if (mr.all) missionGet(checkAch); else checkAch(); };
+  if (r.newFlags.length) setTimeout(() => flagGet(r.newFlags, after), 700); else if (mr.all) setTimeout(after, 700); else after();
 }
 function missResult(c, kind, why) {
   show(`<div class="result">
@@ -321,6 +326,27 @@ function missResult(c, kind, why) {
   </div>`, 'is-page');
   $('#again').onclick = () => startGame(c, kind);
   $('#tomap').onclick = () => mapScreen(c);
+}
+// 今日の ミッション 3つ ぜんぶ おわった 窓
+function missionGet(after) {
+  const d = document.createElement('div'); d.className = 'modal';
+  const n = S.stats.mday || 0, ti = msTitle();
+  d.innerHTML = `<div class="mbox"><p class="say">🎖️ 今日の ミッション コンプリート!</p><div class="hicon">📋✨</div>
+    <p>ミッション コンプ: <b>${n}回め</b></p>${ti ? `<p>しょうごう: <b>${ti}</b></p>` : ''}<p class="kn">あしたも 新しい ミッションが 出るよ</p>
+    <button class="btn main" id="mok" data-noconfirm>やったね!</button></div>`;
+  document.body.appendChild(d); SE.play('perfect');
+  d.querySelector('#mok').onclick = () => { d.remove(); if (after) after(); };
+}
+// ミッションの 一覧の 窓(タイトルと 地図から)
+function missionBox(after) {
+  const ms = missions(); const n = msCount(), ti = msTitle();
+  const d = document.createElement('div'); d.className = 'modal';
+  d.innerHTML = `<div class="mbox mbx"><p class="say">📋 今日の ミッション ${n}/3</p>
+    <ul class="mlist">${ms.l.map((m, i) => { const ok = msDone(ms, i); return `<li class="${ok ? 'is-ok' : ''}"><span class="mck">${ok ? '✅' : '⬜'}</span><span>${esc(missionText(m))}${m.n > 1 ? `<small>(${Math.min(ms.p[i], m.n)}/${m.n})</small>` : ''}</span></li>`; }).join('')}</ul>
+    <p class="kn">${ms.ok ? 'きょうは ぜんぶ おわった! また あした' : '3つ ぜんぶ おえると ごほうびの じっせきと しょうごう'}${ti ? `<br>いまの しょうごう: ${ti}` : ''}</p>
+    <button class="btn main" id="mok" data-noconfirm>とじる</button></div>`;
+  document.body.appendChild(d); SE.play('select');
+  d.querySelector('#mok').onclick = () => { d.remove(); if (after) after(); };
 }
 // 国旗ゲットの 窓(つづけて 何まいでも)
 function flagGet(list, after) {

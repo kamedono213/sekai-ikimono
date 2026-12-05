@@ -6,7 +6,7 @@ const REF = 'D:/onze.ltd/reference';
 const rd = f => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const S = f => rd(path.join(__dirname, '../src', f));
 const common = rd(REF + '/leave-confirm-snippet.js') + '\n' + rd(REF + '/furigana-runtime.js') + '\n' + rd(REF + '/se-snippet.js') + '\n';
-const out = "'use strict';\n" + common + ['core.js', 'logic.js', 'vars.js', 'map.js', 'games.js', 'games2.js', 'zukan.js', 'screens.js', 'cloud.js', 'boot.js'].map(S).join('\n');
+const out = "'use strict';\n" + common + ['core.js', 'logic.js', 'vars.js', 'nakama.js', 'mission.js', 'map.js', 'games.js', 'games2.js', 'zukan.js', 'screens.js', 'cloud.js', 'boot.js'].map(S).join('\n');
 fs.writeFileSync(path.join(__dirname, '../app/app.js'), out);
 const vr = "'use strict';\n" + common + ['core.js', 'logic.js', 'vars.js', 'screens.js', 'cloud.js'].map(S).join('\n');
 fs.writeFileSync(path.join(__dirname, '../app/vrbase.js'), vr);

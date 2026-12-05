@@ -24,3 +24,9 @@
 - `app/vr/*.js`(three.js r187 を `app/lib/` に同梱、ES モジュール)。土台は `app/vrbase.js`(core・logic・screens・cloud を assemble.js が束ねる。セーブは スマホ版と 同じ)
 - 地球儀(globe.js、地図は `tools/build-globe.js` → `app/data/globe.js`)/ アクティブゲーム(games.js、360°写真は `app/pano/`、出典は CREDITS.txt)/ 部屋に よびだす(summon.js、immersive-ar + hit-test、なければ 高さ0の ゆか)
 - パソコンで確認: `vr.html?iwer=1`(IWER = Meta Quest 3 のエミュレーター)。自動テスト `node tools/vrtest.js [hunt,fish,bug,ar]`(BASE=公開URL で 公開版も)
+
+## まだの生き物の出やすさ・ヒント・今日のミッション(2026-12-05)
+- **出やすさ**(`src/logic.js` chooseTarget): まだ持っていない生き物ほど出やすい。持っている数に合わせて重みを強め、最後の1しゅるいでも約半分は出る。持っている生き物が2回続いたら次は必ずまだの生き物(`S.dry`)。
+- **ずかんのかげとヒント**: まだの生き物は黒いかげ(名前「？？？」)で出し、おすと「大きな ネコの なかま。🦁つかまえるで 出るよ」と大きさを出す。なかまの名前は GBIF の目・科から作る(`tools/fetch-taxo.js` → `research/taxo.json` → `tools/build-nakama.js` → `src/nakama.js`。答えそのものになる時は1つ上のなかまに)。
+- **今日のミッション**(`src/mission.js`): 日本時間で毎日3つ。1つめは「地いき×グループ」、のこり2つは「行ったことのない国」「入口で3回」「つりで50cm以上」「はじめての生き物2しゅるい」「ちがうゲーム3しゅるい」から。同じ日はどのスマホでも同じ。進み具合は `S.ms`(IDのクラウド保存に入る)。ミッションに合う生き物は3回に2回その中から出す。3つぜんぶで `S.stats.mday`+1、しょうごうとじっせき(1・3・7・30回)。VR版はまだ使っていない。
+- 確かめ: `node tools/missiontest.js [webkit]`(出やすさの数・かげとヒント・子どもボットでミッション達成・日がわり)。`tools/fitcheck.js` と `tools/taptest.js` にもミッションとヒントの画面を足した。

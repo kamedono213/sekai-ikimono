@@ -15,12 +15,14 @@ function mapScreen(selC) {
         ${CN.map(x => W.c[x.c].d ? `<path data-c="${x.c}" class="cty ${S.flags[x.c] ? 'is-flag' : S.visit[x.c] ? 'is-visit' : ''}" d="${W.c[x.c].d}"/>` : '').join('')}
       </g></svg>
       <div class="pins" id="pins"></div>
+      <button class="msmap" id="msm" data-noconfirm>📋 ${msCount()}/3</button>
       <div class="zbtn"><button id="zin" aria-label="大きく" data-noconfirm>＋</button><button id="zout" aria-label="小さく" data-noconfirm>－</button></div>
       <div class="sheet" id="sheet"></div>
     </div>
   </div>`, 'is-map');
   $('#back').onclick = () => titleScreen();
   $('#zk').onclick = () => zukanTop();
+  $('#msm').onclick = () => missionBox(() => { const b = $('#msm'); if (b) b.textContent = `📋 ${msCount()}/3`; });
   const mv = $('#mv'), svg = $('#msvg'), g = $('#mg'), pinsEl = $('#pins');
   let vw = 0, vh = 0, Z = 1, tx = 0, ty = 0, zMin = 1;
   const pinEls = {};
@@ -72,7 +74,7 @@ function mapScreen(selC) {
   // ---- 指の うごき(1本=いどう、2本=拡大・縮小、ちょんと おす=国を えらぶ)
   const pts = new Map(); let start = null, pinch = null, moved = false;
   mv.addEventListener('pointerdown', e => {
-    if (e.target.closest('.sheet, .zbtn')) return;
+    if (e.target.closest('.sheet, .zbtn, .msmap')) return;
     mv.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, tx, ty, t: performance.now() }; moved = false; }

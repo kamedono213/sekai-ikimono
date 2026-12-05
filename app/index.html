@@ -24,7 +24,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .prog { font-weight: 800; margin: 0; }
 .tlinks { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 13px; font-weight: 800; }
 .tlinks a { color: var(--mute); }
-@media (max-height: 600px) { .mbox .fname { font-size: 18px; line-height: 1.9; } .mbox .forigin { max-height: 24dvh; } .modal .mbox { gap: 6px; } .result { gap: 6px; } .result h2 { font-size: 22px; } .rfact { font-size: 14px; padding: 6px 10px; } .title { gap: 7px; padding-top: 0; } .logo { font-size: 44px; } .title h1 { font-size: 24px; } .title .lead { font-size: 13px; } .btn.big { padding: 10px; } }
+@media (max-height: 600px) { .mbox .fname { font-size: 18px; line-height: 1.9; } .mbox .forigin { max-height: 24dvh; } .modal .mbox { gap: 6px; } .result { gap: 6px; } .result h2 { font-size: 22px; } .rfact { font-size: 14px; padding: 6px 10px; } .title { gap: 7px; padding-top: 0; } .logo { font-size: 44px; } .title h1 { font-size: 24px; } .title .lead { display: none; } .btn.big { padding: 10px; } }
 /* 見出し */
 .phead { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 40px; }
 .phead b { font-size: 17px; flex: 1; }
@@ -141,7 +141,16 @@ canvas.gcv { display: block; border-radius: 12px; touch-action: none; }
 .card { min-width: 0; background: rgba(255,255,255,.92); border: 0; border-radius: 12px; padding: 6px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,.12); }
 .card .ph { width: 100%; aspect-ratio: 1; display: grid; place-items: center; background: #f2f7fb; border-radius: 8px; }
 .card .ph img { width: 86%; height: 86%; object-fit: contain; }
-.card.is-lock .ph img, .dph.is-lock img { filter: brightness(0) opacity(.22); }
+.card.is-lock .ph img, .dph.is-lock img { filter: brightness(0) opacity(.6); }
+.memo.hint b { color: var(--accent); }
+.mdone { margin: 4px 0 0; font-weight: 800; color: #b26a00; font-size: 14px; }
+.msbtn { padding: 8px 10px; }
+.msmap { position: absolute; left: 8px; top: 8px; height: 44px; padding: 0 10px; border-radius: 12px; border: 2px solid var(--line); background: rgba(255,255,255,.92); font-size: 16px; font-weight: 800; z-index: 2; }
+.mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+.mlist li { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: #fff; font-weight: 800; font-size: 15px; }
+.mlist li.is-ok { background: #eaf7e6; border-color: #9cd38c; }
+.mlist small { display: block; font-size: 12px; color: var(--mute); }
+.mck { font-size: 18px; }
 .card .no { font-size: 11px; color: #778; font-weight: 800; margin-top: 4px; }
 .card .nm { font-size: 13px; font-weight: 800; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fgrid { padding: 10px 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -190,7 +199,7 @@ canvas.gcv { display: block; border-radius: 12px; touch-action: none; }
   .title .logo { font-size: 36px; }
   .title #go { grid-column: 2; grid-row: 2 / 4; }
   #app { max-width: 740px; }
-  .title .row2 { grid-column: 2; }
+  .title .row2, .title .msbtn { grid-column: 2; }
   .title .tlinks { grid-column: 1; grid-row: 5; }
   .title .prog { margin: 0; }
   .title .lead { display: none; }
