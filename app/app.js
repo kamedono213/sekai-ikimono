@@ -1,4 +1,5 @@
 'use strict';
+const BUILD = '2026-12-05 22:10';
 // 勉強アプリ共通: 「もどる」確認スニペット。app.js の 'use strict' 直後に貼り、ROUTED をアプリに合わせる
 // 「もどる」「やめる」を押したら、本当にもどるか確かめる(スマホの「戻る」操作も)。
 // 画面のボタンは id="back" / id="quit"。もともと確認があるボタンは data-noconfirm をつけて除く
@@ -1933,6 +1934,7 @@ function aboutScreen() {
       <p>🏳️ 国旗と ゆらい: Wikipedia(英語版「Flag of 〜」)と Wikimedia Commons</p>
       <p>🗺️ 地図: Natural Earth</p>
       <p>🥽 VRの 360°写真: Wikimedia Commons(Coyau / Domob / Daniel Schwen / Daniel Kraft、CC BY-SA)</p>
+      <p class="kn" data-nofuri>版: ${typeof BUILD !== 'undefined' ? BUILD : '-'}</p>
       <p class="kn">国は 日本が みとめている 195か国と 日本・北朝鮮の 197か国(外務省の 一覧)。</p>
     </div>`, 'is-page');
   $('#back').onclick = () => titleScreen();
