@@ -16,7 +16,7 @@ const REACT = 450;
   const tapAt = async (s, x, y) => { await p.touchscreen.tap(s.r.x + x / s.W * s.r.w, s.r.y + y / s.H * s.r.h); };
   const sleep = ms => p.waitForTimeout(ms);
   async function play(c, kind, style, shotName) {
-    await p.evaluate(([c, k]) => { window.GDBG = null; startGame(c, k); }, [c, kind]);
+    await p.evaluate(([c, k]) => { window.GDBG = null; startGame(c, k, { hunt: 'h_sougen', fish: 'f_uki', bug: 'b_ami' }[k]); }, [c, kind]);
     await sleep(800);
     const t0 = Date.now(); let shotDone = false;
     while (Date.now() - t0 < (style === 'mash' && kind === 'fish' ? 15000 : 45000)) {

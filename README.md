@@ -6,13 +6,18 @@
 - 生き物の国データ: GBIF(1970年以降・野外記録3件以上)。手直しは `research/taxon-fix.js`
 - 絵: いらすとや / 国旗と由来: Wikipedia・Wikimedia Commons / 地図: Natural Earth
 
+## ミニゲーム(15しゅるい)
+- 入口は「つかまえる・つり・むしとり」の3つ。中のゲームは 生き物(鳥か・海か川か・大きさ・虫の名前)と 国の気候(`src/vars.js` の CLIM: 寒い/砂ばく/熱帯/おだやか)で `varWeights` → `pickVariant` が えらぶ。前と同じゲームは 出にくい(おもみ×0.2)
+- 一覧と遊び方は `VAR`(vars.js)。最初の3つは `src/games.js`、のこり12は `src/games2.js`(`GAME_OF`)。VR版も vars.js を 読むので、あとで VR のゲームを 同じ id で 足せる
+- つかまえたゲームは セーブの `got[id].vs`(図鑑に 出る)、回数は `stats.v_<id>`(じっせき)
+
 ## つくり
 - `src/*.js` → `node tools/assemble.js` → `app/app.js`
 - データ: `tools/fetch-wikidata.js` → `build-taxa.js` → `check-keys.js` → `fetch-gbif.js` → `build-data.js`(`app/data/data.js`)
 - 地図: `tools/build-map.js`(`app/data/world.js`)
 - ふりがな: `node D:/onze.ltd/tools/furigana/make-furi.js .`(読みの直しは `furi-fix.json`)
 - 公開: `node tools/build-pages.js` → `docs/` を push
-- 確認: `node serve.js` のあと `tools/shots.js [webkit]`(画面サイズ) / `tools/taptest.js`(指タップ) / `tools/playtest.js`(ミニゲーム) / `tools/cloudtest.js`(IDほぞん)
+- 確認: `node serve.js` のあと `tools/shots.js [webkit]`(画面サイズ) / `tools/taptest.js`(指タップ) / `tools/playtest.js`(最初の3ゲーム) / `tools/playtest2.js`(のこり12ゲーム、GDBG.cue を 見て おす 子どもボット) / `tools/fitcheck.js`(15ゲームが 3サイズ+横に 収まるか) / `tools/cloudtest.js`(IDほぞん)
 
 ## VR版(vr.html)
 - 最初の画面はどの端末でもスマホ版。Quest のブラウザで https://kamedono213.github.io/sekai-ikimono/ を開くと、タイトルに「🥽 VRで あそぶ」が出る(vr.html?go=1)。vr.html を直接開くとスマホ版へ戻る

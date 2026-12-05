@@ -1,19 +1,21 @@
 // ---------- ミニゲーム 3つ(つかまえる・つり・むしとり)。どれも「合図を 見て おす」ので、運だけでは きまらない
-function startGame(c, kind) {
+// 中で 遊ぶ ゲームは 生き物と 国で かわる(vars.js の pickVariant。前と 同じ ゲームは 出にくい)
+function startGame(c, kind, force) {
   const s = chooseTarget(c, kind); if (s == null) return;
-  markPlay(c, kind);
+  const v = force || pickVariant(c, s);
+  markPlay(c, kind); markVariant(kind, v); save();
   const sp = SP[s];
-  const f = gameFrame(`${KIND[kind].icon} ${esc(CI[c].ja)}${KIND[kind].place}`);
+  const f = gameFrame(`<small class="gc">${esc(CI[c].ja)}</small>${VAR[v].icon} ${VAR[v].name}`);
   const done = { over: false };
-  const win = () => { if (done.over) return; done.over = true; SE.play('clear'); setTimeout(() => catchResult(c, s, kind), 900); };
+  const win = () => { if (done.over) return; done.over = true; SE.play('clear'); setTimeout(() => catchResult(c, s, kind, v), 900); };
   const lose = why => { if (done.over) return; done.over = true; SE.play('over'); markMiss(kind); setTimeout(() => missResult(c, kind, why), 900); };
   $('#quit').onclick = () => mapScreen(c);
   loadImg(sp.img).then(im => {
     if (done.over || !f.box.isConnected) return;
     const [W, H] = pickSize(f.box);
     const st = makeStage(f.box, W, H);
-    const g = { st, im, sp, f, win, lose, done };
-    const stop = kind === 'fish' ? gameFish(g) : kind === 'bug' ? gameBug(g) : gameHunt(g);
+    const g = { st, im, sp, f, win, lose, done, c };
+    const stop = GAME_OF[v] ? GAME_OF[v](g) : kind === 'fish' ? gameFish(g) : kind === 'bug' ? gameBug(g) : gameHunt(g);
     cleanup = () => { stop(); st.stop(); };
   });
 }
@@ -131,13 +133,13 @@ function gameBug({ st, im, sp, f, win, lose }) {
   const flowers = (land ? [[0.12, 0.38], [0.35, 0.3], [0.6, 0.42], [0.86, 0.32], [0.5, 0.62]] : [[0.2, 0.25], [0.75, 0.22], [0.5, 0.42], [0.18, 0.45], [0.82, 0.44]]).map(([x, y]) => ({ x: x * W, y: y * H, e: pick(['🌼', '🌸', '🌻', '🌺']) }));
   const right = Math.floor(Math.random() * bushes.length);
   const size = Math.min(W, H) * 0.24;
-  let phase = 'find', t = 0, msg = '', msgT = 0, limit = 30, shake = 0, wrong = 0;
+  let phase = 'find', t = 0, msg = '', msgT = 0, limit = 30, shake = 0, wrong = 0, swings = 0;
   const bug = { x: bushes[right].x, y: bushes[right].y, tx: 0, ty: 0, rest: 0, fly: 0, flip: false, target: null };
   const net = { t: 9, x: 0, y: 0 };
   const fx = [];
   const say = (m, s = 1.3) => { msg = m; msgT = s; };
   f.hint.textContent = 'がさがさ ゆれている 草を おしてみよう';
-  const hud = () => { f.hud.textContent = phase === 'chase' ? `のこり ${Math.ceil(limit)}びょう` : 'さがそう'; };
+  const hud = () => { f.hud.textContent = phase === 'chase' ? `⏱${Math.ceil(limit)}びょう` : 'さがそう'; };
   hud();
   const goFlower = () => { const fl = pick(flowers.filter(x => x !== bug.target)); bug.target = fl; bug.tx = fl.x; bug.ty = fl.y - size * 0.25; bug.fly = 0; };
   st.cv.addEventListener('pointerdown', e => {
@@ -151,8 +153,8 @@ function gameBug({ st, im, sp, f, win, lose }) {
       if (net.t < 0.6) return; // あみは 1回ずつ
       net.t = 0; net.x = p.x; net.y = p.y; SE.play('select');
       const d = Math.hypot(bug.x - p.x, bug.y - p.y);
-      if (d < (bug.rest > 0 ? size * 0.75 : size * 0.5)) { phase = 'win'; say(`${sp.ja}を つかまえた!`, 9); win(); }
-      else if (bug.rest <= 0) say('とまった時が チャンスだよ', 1);
+      if (d < (bug.rest > 0 ? size * 0.75 : size * 0.3)) { phase = 'win'; say(`${sp.ja}を つかまえた!`, 9); win(); }
+      else { swings++; if (swings >= 5) { phase = 'lose'; say('あみの 風で とんで いっちゃった…', 9); lose('花に とまって ✨ の時だけ あみを ふろう'); } else if (bug.rest > 0) { say('おしい! とんで にげた', 1); bug.rest = 0; goFlower(); } else say('とまった時が チャンスだよ', 1); }
     }
   });
   return loop((dt, now) => {
@@ -197,8 +199,8 @@ function gameBug({ st, im, sp, f, win, lose }) {
 
 // ===== つかまえる: ますいじゅう。止まった時に ねらって うつ(2回 当てると ねむる)→ ねむった 生き物を タップで つかまえる
 // (たおすのでは なく、ねむらせて つかまえる。VR版では じゅうを かまえる 動きに する)
-function gameHunt({ st, im, sp, f, win, lose }) {
-  const { ctx, W, H } = st;
+function gameHunt({ st, im, sp, f, win, lose, c }) {
+  const { ctx, W, H } = st, th = landTheme(c);
   const bird = sp.g === 'tori', slow = sp.g === 'hachu';
   const ground = H * 0.62;
   const size = Math.min(W, H) * (bird ? 0.24 : 0.3);
@@ -211,7 +213,7 @@ function gameHunt({ st, im, sp, f, win, lose }) {
   const me = { x: W / 2, y: H - 30 };
   const say = (m, s = 1.3) => { msg = m; msgT = s; };
   f.hint.textContent = '止まって 👀 の時に ねらって タップ! ねむりの はりを 2回 当てて ねむらせよう';
-  const hud = () => { f.hud.textContent = phase === 'play' ? hearts(hits, 2) + '　のこり ' + Math.ceil(Math.max(0, limit)) + 'びょう' : '💤 ねむった'; };
+  const hud = () => { f.hud.textContent = phase === 'play' ? hearts(hits, 2) + ' ⏱' + Math.ceil(Math.max(0, limit)) + 'びょう' : '💤 ねむった'; };
   hud();
   const nextMove = () => {
     if (bird) { const p = Math.random() < 0.75 ? pick(perches) : { x: W * (0.15 + Math.random() * 0.7), y: H * (0.12 + Math.random() * 0.25) }; an.tx = p.x; an.ty = p.y - size * 0.3; an.perch = perches.includes(p); }
@@ -263,13 +265,13 @@ function gameHunt({ st, im, sp, f, win, lose }) {
     }
     for (let i = darts.length - 1; i >= 0; i--) if (darts[i].t > 0.6) darts.splice(i, 1);
     // ---- 絵
-    const gr = ctx.createLinearGradient(0, 0, 0, ground); gr.addColorStop(0, '#8fd3ff'); gr.addColorStop(1, '#fff3c9'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, ground);
+    const gr = ctx.createLinearGradient(0, 0, 0, ground); gr.addColorStop(0, th.sky[0]); gr.addColorStop(1, th.sky[1]); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, ground);
     ctx.fillStyle = '#f6d36b'; ctx.beginPath(); ctx.arc(W * 0.85, H * 0.1, 20, 0, 7); ctx.fill();
-    ctx.fillStyle = '#a7c96a'; ctx.beginPath(); ctx.moveTo(0, ground); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, ground - 20 - Math.sin(x / 70) * 14); ctx.lineTo(W, ground); ctx.fill();
-    const gg = ctx.createLinearGradient(0, ground, 0, H); gg.addColorStop(0, '#b6d77a'); gg.addColorStop(1, '#7fb050'); ctx.fillStyle = gg; ctx.fillRect(0, ground, W, H - ground);
+    ctx.fillStyle = th.g1; ctx.beginPath(); ctx.moveTo(0, ground); for (let x = 0; x <= W; x += 40) ctx.lineTo(x, ground - 20 - Math.sin(x / 70) * 14); ctx.lineTo(W, ground); ctx.fill();
+    const gg = ctx.createLinearGradient(0, ground, 0, H); gg.addColorStop(0, th.g1); gg.addColorStop(1, th.g2); ctx.fillStyle = gg; ctx.fillRect(0, ground, W, H - ground);
     if (bird) for (const p of perches) { ctx.strokeStyle = '#7a5230'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(p.x < W / 2 ? 0 : W, p.y + 10); ctx.lineTo(p.x + (p.x < W / 2 ? 40 : -40), p.y + 4); if (p.x > W * 0.3 && p.x < W * 0.7) { ctx.moveTo(p.x - 50, p.y + 6); ctx.lineTo(p.x + 50, p.y + 6); } ctx.stroke(); emoji(ctx, '🍃', p.x + (p.x < W / 2 ? 46 : -46), p.y - 4, 22); }
-    else { emoji(ctx, '🌳', W * 0.08, ground - 30, 70); emoji(ctx, '🪨', W * 0.9, ground + 6, 40); }
-    for (let i = 0; i < 8; i++) emoji(ctx, '🌱', (i * 97 + 30) % W, ground + 30 + (i * 53) % (H - ground - 60), 18);
+    else { emoji(ctx, th.deco[0], W * 0.08, ground - 30, 70); emoji(ctx, th.deco[1], W * 0.9, ground + 6, 40); }
+    for (let i = 0; i < 8; i++) emoji(ctx, th.sprout, (i * 97 + 30) % W, ground + 30 + (i * 53) % (H - ground - 60), 18);
     const still = an.rest > 0 || phase !== 'play';
     const bob = still ? Math.sin(t * 2) * 2 : Math.abs(Math.sin(t * (bird ? 16 : 10))) * -6;
     ctx.fillStyle = 'rgba(0,0,0,.15)'; if (!bird || phase !== 'play') { ctx.beginPath(); ctx.ellipse(an.x, an.y + size * 0.42, size * 0.4, 8, 0, 0, 7); ctx.fill(); }
@@ -293,14 +295,15 @@ function gameHunt({ st, im, sp, f, win, lose }) {
   });
 }
 // ===== けっか
-function catchResult(c, s, kind) {
+function catchResult(c, s, kind, v) {
   const sp = SP[s];
   const r = awardCatch(c, s);
+  markCatchVariant(s, v);
   show(`<div class="result">
     <p class="say">${r.isNew ? '🆕 はじめて!' : `${r.n}回め`}</p>
     <div class="rimg ${r.isNew ? 'is-new' : ''}"><img src="${sp.img}" alt=""></div>
     <div class="rtext"><h2>${esc(sp.ja)}</h2>
-    <p class="kn">${esc(CI[c].ja)}で ${KIND[kind].verb}! (${GROUP[sp.g]})</p>
+    <p class="kn">${VAR[v] ? VAR[v].icon + VAR[v].name + 'で ' : esc(CI[c].ja) + 'で '}${KIND[kind].verb}!</p>
     <p class="rfact">${esc(sp.fact)}</p></div>
     <div class="row3"><button class="btn" id="again" data-noconfirm>${KIND[kind].icon}<br>もう1回</button><button class="btn" id="tozk" data-noconfirm>📖<br>ずかん</button><button class="btn main" id="tomap" data-noconfirm>🗺️<br>地図へ</button></div>
   </div>`, 'is-page');

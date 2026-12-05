@@ -71,7 +71,7 @@ function spDetail(s, list, back) {
       <h2>${got ? esc(sp.ja) : '？？？'}</h2>
       ${got ? `<div class="memo"><p>${esc(sp.fact)}</p>
         <p class="dinfo">📏 大きさ: ${esc(sp.size)}<br>🏞️ すんでいる所: ${esc(sp.place)}<br><span data-nofuri>🔬 ${esc(sp.sci)}</span> ${unit}${sp.note ? `<br>📝 ${esc(sp.note)}` : ''}</p>
-        <p class="dinfo">🎉 はじめて: ${esc(g.d)}(${esc(CI[g.c] ? CI[g.c].ja : '')})・${g.n}回</p></div>`
+        <p class="dinfo">🎉 はじめて: ${esc(g.d)}(${esc(CI[g.c] ? CI[g.c].ja : '')})・${g.n}回<br>🎮 つかまえた ゲーム: ${g.vs ? Object.keys(g.vs).filter(v => VAR[v]).map(v => `${VAR[v].icon}${VAR[v].name}(${g.vs[v]}回)`).join('・') : 'まえの きろく'}</p></div>`
       : `<div class="memo"><p>まだ 見つけていない。下の 国で さがしてみよう!</p></div>`}
       <p class="wh">🌍 すんでいる国 ${where.length}か国</p>
       <div class="wflags">${where.map(x => `<button class="wf ${S.flags[x.c] ? 'is-flag' : ''}" data-c="${x.c}" data-noconfirm title="${esc(x.ja)}">${flagImg(x.c, 'fimg')}<span>${esc(x.ja)}</span></button>`).join('')}</div>
