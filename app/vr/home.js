@@ -7,8 +7,41 @@ import * as THREE from '../lib/three.module.js';
 import { Panel, text, creature, emojiSprite, spriteOf, img, drawFit, sizeM, rrect, FONT } from './ui.js';
 
 const T = THREE;
-const TANKS = { S: { w: 0.6, h: 0.36, d: 0.3, n: '60cm' }, M: { w: 1.2, h: 0.5, d: 0.45, n: '1m20cm' }, L: { w: 2.4, h: 0.9, d: 0.9, n: '2m40cm' } };
-const STAND_H = 0.55; // 水槽の 台の 高さ
+// 入れ物: 水槽(魚・海や川の 生き物)/ 飼育ケース(虫・小さな トカゲや カエル)/ 柵の 広場(どうぶつ)。stand = 台の 高さ
+const BOX = {
+  tank: { S: { w: 0.6, h: 0.36, d: 0.3, n: '60cm' }, M: { w: 1.2, h: 0.5, d: 0.45, n: '1m20cm' }, L: { w: 2.4, h: 0.9, d: 0.9, n: '2m40cm' }, stand: 0.55, dec: ['gravel', 'plant', 'coral', 'wood'] },
+  case: { S: { w: 0.3, h: 0.22, d: 0.2, n: '30cm' }, M: { w: 0.6, h: 0.45, d: 0.35, n: '60cm' }, stand: 0.6, dec: ['soil', 'grass', 'branch', 'water'] },
+  yard: { S: { w: 2, h: 0.55, d: 2, n: '2m' }, M: { w: 4, h: 0.7, d: 4, n: '4m' }, L: { w: 6, h: 0.8, d: 6, n: '6m' }, stand: 0, dec: ['soil', 'grass', 'branch', 'water'] },
+};
+const SHAPES = [['tank', 'S'], ['tank', 'M'], ['tank', 'L'], ['case', 'S'], ['case', 'M'], ['yard', 'S'], ['yard', 'M'], ['yard', 'L']];
+const isBox = it => !!(it && BOX[it.k]);
+const boxOf = it => BOX[it.k][it.s] || BOX[it.k].M || BOX[it.k].S;
+const defDec = k => k === 'tank' ? ['gravel', 'plant'] : ['soil', 'grass'];
+const fitMax = (k, z) => k === 'yard' ? Math.min(z.w * 0.6, 4) : k === 'tank' ? Math.min(z.w * 0.5, z.h) : Math.min(z.w * 0.6, z.h * 0.8); // これより 大きいと 入らない(「ちいさく」なら 入る)
+const accepts = (k, sp) => k === 'tank' ? isWater(sp) : !isWater(sp);
+// ---- 手の ふだに かく 絵(文字の かわり)
+function drawShape(c, k, x, y, s) {
+  c.save(); c.translate(x, y); c.lineWidth = Math.max(3, s * 0.04); c.lineJoin = 'round';
+  if (k === 'tank') { c.fillStyle = '#7a5232'; c.fillRect(s * 0.1, s * 0.68, s * 0.8, s * 0.22); c.fillStyle = '#bfe6ff'; c.fillRect(s * 0.1, s * 0.22, s * 0.8, s * 0.46); c.fillStyle = '#5ab4ec'; c.fillRect(s * 0.1, s * 0.32, s * 0.8, s * 0.36); c.strokeStyle = '#2a4a66'; c.strokeRect(s * 0.1, s * 0.22, s * 0.8, s * 0.46); c.fillStyle = '#ff9a3c'; c.beginPath(); c.ellipse(s * 0.45, s * 0.5, s * 0.1, s * 0.05, 0, 0, 7); c.fill(); c.beginPath(); c.moveTo(s * 0.55, s * 0.5); c.lineTo(s * 0.63, s * 0.44); c.lineTo(s * 0.63, s * 0.56); c.fill(); }
+  else if (k === 'case') { c.fillStyle = '#d9c7a3'; c.fillRect(s * 0.15, s * 0.3, s * 0.7, s * 0.5); c.fillStyle = '#8a6a45'; c.fillRect(s * 0.15, s * 0.66, s * 0.7, s * 0.14); c.strokeStyle = '#3d4a55'; c.strokeRect(s * 0.15, s * 0.3, s * 0.7, s * 0.5); c.fillStyle = '#3d4a55'; c.fillRect(s * 0.12, s * 0.24, s * 0.76, s * 0.08); c.strokeStyle = '#9aa7b2'; c.lineWidth = 2; for (let i = 1; i < 6; i++) { c.beginPath(); c.moveTo(s * (0.12 + i * 0.127), s * 0.24); c.lineTo(s * (0.12 + i * 0.127), s * 0.32); c.stroke(); } c.fillStyle = '#2a8a3a'; c.beginPath(); c.ellipse(s * 0.5, s * 0.6, s * 0.09, s * 0.05, 0, 0, 7); c.fill(); }
+  else { c.fillStyle = '#9fd77a'; c.beginPath(); c.ellipse(s * 0.5, s * 0.72, s * 0.45, s * 0.16, 0, 0, 7); c.fill(); c.strokeStyle = '#8a5a2b'; c.lineWidth = Math.max(4, s * 0.05); for (let i = 0; i < 5; i++) { const px = s * (0.1 + i * 0.2); c.beginPath(); c.moveTo(px, s * 0.78); c.lineTo(px, s * 0.38); c.stroke(); } c.beginPath(); c.moveTo(s * 0.06, s * 0.48); c.lineTo(s * 0.94, s * 0.48); c.moveTo(s * 0.06, s * 0.64); c.lineTo(s * 0.94, s * 0.64); c.stroke(); }
+  c.restore();
+}
+function drawDec(c, d, x, y, s) {
+  c.save(); c.translate(x, y); c.lineCap = 'round'; c.lineWidth = Math.max(4, s * 0.07);
+  const blade = (col, n) => { c.strokeStyle = col; for (let i = 0; i < n; i++) { const bx = s * (0.25 + i * 0.5 / (n - 1)); c.beginPath(); c.moveTo(bx, s * 0.85); c.quadraticCurveTo(bx + s * 0.12 * (i % 2 ? 1 : -1), s * 0.5, bx + s * 0.05, s * (0.2 + (i % 2) * 0.12)); c.stroke(); } };
+  if (d === 'gravel') { const cs = ['#9a9a9a', '#c9bfa8', '#7d7d7d', '#b5a98f']; for (let i = 0; i < 9; i++) { c.fillStyle = cs[i % 4]; c.beginPath(); c.arc(s * (0.2 + (i % 3) * 0.3), s * (0.45 + Math.floor(i / 3) * 0.18), s * 0.1, 0, 7); c.fill(); } }
+  else if (d === 'plant') blade('#2f9a48', 4);
+  else if (d === 'grass') blade('#6cc04a', 5);
+  else if (d === 'coral') { c.strokeStyle = '#ff6f91'; c.beginPath(); c.moveTo(s * 0.5, s * 0.9); c.lineTo(s * 0.5, s * 0.5); c.lineTo(s * 0.3, s * 0.25); c.moveTo(s * 0.5, s * 0.55); c.lineTo(s * 0.72, s * 0.3); c.moveTo(s * 0.4, s * 0.38); c.lineTo(s * 0.28, s * 0.45); c.stroke(); c.fillStyle = '#ffb3c6'; for (const [a, b] of [[0.3, 0.25], [0.72, 0.3], [0.28, 0.45]]) { c.beginPath(); c.arc(s * a, s * b, s * 0.07, 0, 7); c.fill(); } }
+  else if (d === 'wood') { c.strokeStyle = '#7a4f2a'; c.lineWidth = s * 0.16; c.beginPath(); c.moveTo(s * 0.15, s * 0.75); c.lineTo(s * 0.85, s * 0.45); c.stroke(); c.lineWidth = s * 0.07; c.beginPath(); c.moveTo(s * 0.55, s * 0.58); c.lineTo(s * 0.62, s * 0.25); c.stroke(); }
+  else if (d === 'soil') { c.fillStyle = '#8a6a45'; c.beginPath(); c.moveTo(s * 0.08, s * 0.85); c.quadraticCurveTo(s * 0.5, s * 0.25, s * 0.92, s * 0.85); c.fill(); c.fillStyle = '#6b4f30'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(s * (0.32 + i * 0.12), s * (0.68 - (i % 2) * 0.1), s * 0.03, 0, 7); c.fill(); } }
+  else if (d === 'branch') { c.strokeStyle = '#7a4f2a'; c.beginPath(); c.moveTo(s * 0.12, s * 0.85); c.lineTo(s * 0.85, s * 0.2); c.moveTo(s * 0.45, s * 0.55); c.lineTo(s * 0.7, s * 0.62); c.moveTo(s * 0.62, s * 0.4); c.lineTo(s * 0.5, s * 0.18); c.stroke(); c.fillStyle = '#4caf50'; c.beginPath(); c.ellipse(s * 0.72, s * 0.62, s * 0.08, s * 0.05, 0.4, 0, 7); c.fill(); }
+  else if (d === 'water') { c.fillStyle = '#5ab4ec'; c.beginPath(); c.ellipse(s * 0.5, s * 0.65, s * 0.4, s * 0.18, 0, 0, 7); c.fill(); c.strokeStyle = '#d8f1ff'; c.lineWidth = s * 0.04; c.beginPath(); c.ellipse(s * 0.45, s * 0.62, s * 0.18, s * 0.06, 0, 3.4, 6); c.stroke(); }
+  else if (d === 'sea') { c.strokeStyle = '#1f78c8'; for (let r = 0; r < 3; r++) { c.beginPath(); for (let i = 0; i <= 8; i++) { const px = s * (0.1 + i * 0.1), py = s * (0.35 + r * 0.2) + Math.sin(i * 1.6) * s * 0.05; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); } }
+  else if (d === 'fresh') { c.fillStyle = '#3fb7a0'; c.beginPath(); c.moveTo(s * 0.5, s * 0.12); c.bezierCurveTo(s * 0.85, s * 0.55, s * 0.78, s * 0.88, s * 0.5, s * 0.88); c.bezierCurveTo(s * 0.22, s * 0.88, s * 0.15, s * 0.55, s * 0.5, s * 0.12); c.fill(); c.fillStyle = '#6fd36a'; c.beginPath(); c.ellipse(s * 0.66, s * 0.3, s * 0.13, s * 0.06, -0.6, 0, 7); c.fill(); }
+  c.restore();
+}
 const BIG = 1.6; // 「ちいさく」に した 時の いちばん 大きい 辺(m)
 const MAX_ITEMS = 40, MAX_FISH = 12; // Quest で 重く ならない 数(生き物は 板1まい・水槽は 10こほどの 形)
 const isWater = sp => sp.g === 'sakana';
@@ -90,6 +123,18 @@ export function homeScene(app, arg = {}) {
   const sandM = new T.MeshStandardMaterial({ color: 0xe8d6a8, roughness: 1 });
   const stoneM = new T.MeshStandardMaterial({ color: 0xf2ede4, roughness: 0.6 });
   const frameM = new T.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.5, roughness: 0.4 });
+  const freshM = new T.MeshBasicMaterial({ color: 0x4fb89a, transparent: true, opacity: 0.14, depthWrite: false });
+  const shelfM = new T.MeshStandardMaterial({ color: 0xd8c3a0, roughness: 0.8 });
+  const lidM = new T.MeshStandardMaterial({ color: 0x3d4a55, roughness: 0.6, transparent: true, opacity: 0.85 });
+  const fenceM = new T.MeshStandardMaterial({ color: 0x9a6a3a, roughness: 0.9 });
+  const pickM = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+  const soilM = new T.MeshStandardMaterial({ color: 0x8a6a45, roughness: 1 });
+  const grassM = new T.MeshStandardMaterial({ color: 0x6cc04a, roughness: 1, side: T.DoubleSide });
+  const plantM = new T.MeshStandardMaterial({ color: 0x3f9a4a });
+  const coralM = new T.MeshStandardMaterial({ color: 0xff6f91, roughness: 0.7 }), coral2M = new T.MeshStandardMaterial({ color: 0xffa24a, roughness: 0.7 });
+  const logM = new T.MeshStandardMaterial({ color: 0x7a4f2a, roughness: 0.9 });
+  const leafM = new T.MeshStandardMaterial({ color: 0x4caf50, roughness: 0.9 });
+  const pondM = new T.MeshBasicMaterial({ color: 0x5ab4ec, transparent: true, opacity: 0.8 });
   // 名前の ふだ: 小さく、光を 当てた 時だけ 出す
   const nameTag = (title, sub, col = '#ffe680') => { const s = spriteOf((c, W, Hh) => {
     c.fillStyle = 'rgba(31,51,71,.85)'; rrect(c, 4, 4, W - 8, Hh - 8, 40); c.fill();
@@ -99,31 +144,83 @@ export function homeScene(app, arg = {}) {
   function build(it) {
     const g = new T.Group(); g.position.fromArray(it.p); g.rotation.y = it.r || 0; base.add(g);
     const o = { it, g, picks: [], upd: null, lab: null };
-    if (it.k === 'tank') {
-      const z = TANKS[it.s] || TANKS.M;
-      const cab = new T.Mesh(new T.BoxGeometry(z.w + 0.04, STAND_H, z.d + 0.04), woodM); cab.position.y = STAND_H / 2; g.add(cab);
-      const glass = new T.Mesh(new T.BoxGeometry(z.w, z.h, z.d), glassM); glass.position.y = STAND_H + z.h / 2; g.add(glass);
-      const water = new T.Mesh(new T.BoxGeometry(z.w - 0.01, z.h * 0.88, z.d - 0.01), waterM); water.position.y = STAND_H + z.h * 0.44; g.add(water);
-      const edge = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(z.w, z.h, z.d)), new T.LineBasicMaterial({ color: 0x222222 })); edge.position.copy(glass.position); g.add(edge);
-      const sand = new T.Mesh(new T.BoxGeometry(z.w - 0.01, 0.03, z.d - 0.01), sandM); sand.position.y = STAND_H + 0.015; g.add(sand);
-      for (let i = 0; i < 3; i++) { const w = new T.Mesh(new T.ConeGeometry(0.015 + z.w * 0.01, z.h * (0.3 + 0.25 * i), 5), new T.MeshStandardMaterial({ color: 0x3f9a4a })); w.position.set(-z.w * 0.4 + i * 0.04, STAND_H + 0.03 + z.h * (0.15 + 0.125 * i), -z.d * 0.3); g.add(w); }
-      o.picks.push(glass, cab);
-      // 中の 生き物: 水槽に 入る 大きさに ちぢめる
-      const fish = (it.f || []).map(id => API.sp(id)).filter(Boolean);
-      const swim = fish.map((sp, i) => {
-        const real = sizeM(sp.size); const fit = Math.min(real, z.w * 0.45, z.h * 0.55);
+    if (isBox(it)) {
+      const K = it.k, z = boxOf(it), SH = BOX[K].stand, dec = it.dec || defDec(K), has = d => dec.includes(d), sea = it.w !== 'fresh';
+      const rnd = (i, k) => { const v = Math.sin((i + 1) * 12.9898 + k * 78.233 + (it.p[0] || 0) * 3.1) * 43758.5453; return v - Math.floor(v); }; // おく たびに かわらない ばらつき
+      if (SH) { const cab = new T.Mesh(new T.BoxGeometry(z.w + 0.04, SH, z.d + 0.04), K === 'tank' ? woodM : shelfM); cab.position.y = SH / 2; g.add(cab); o.picks.push(cab); }
+      let fy = SH; // 中の ゆかの 高さ
+      if (K === 'tank') {
+        const glass = new T.Mesh(new T.BoxGeometry(z.w, z.h, z.d), glassM); glass.position.y = SH + z.h / 2; g.add(glass); o.picks.push(glass);
+        const water = new T.Mesh(new T.BoxGeometry(z.w - 0.01, z.h * 0.88, z.d - 0.01), sea ? waterM : freshM); water.position.y = SH + z.h * 0.44; g.add(water);
+        const edge = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(z.w, z.h, z.d)), new T.LineBasicMaterial({ color: 0x222222 })); edge.position.copy(glass.position); g.add(edge);
+      } else if (K === 'case') {
+        const glass = new T.Mesh(new T.BoxGeometry(z.w, z.h, z.d), glassM); glass.position.y = SH + z.h / 2; g.add(glass); o.picks.push(glass);
+        const edge = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(z.w, z.h, z.d)), new T.LineBasicMaterial({ color: 0x3d4a55 })); edge.position.copy(glass.position); g.add(edge);
+        const lid = new T.Mesh(new T.BoxGeometry(z.w + 0.01, 0.015, z.d + 0.01), lidM); lid.position.y = SH + z.h; g.add(lid);
+      } else { // 柵の 広場: くい と よこぼう
+        const ground = new T.Mesh(new T.PlaneGeometry(z.w, z.d), pickM); ground.rotation.x = -Math.PI / 2; ground.position.y = 0.01; g.add(ground); o.picks.push(ground);
+        const n = Math.max(2, Math.round(z.w / 1)), post = new T.CylinderGeometry(0.035, 0.04, z.h, 8);
+        for (let side = 0; side < 4; side++) for (let i = 0; i < n; i++) {
+          const t = -0.5 + i / n, [px, pz] = [[t * z.w, -z.d / 2], [z.w / 2, t * z.d], [-t * z.w, z.d / 2], [-z.w / 2, -t * z.d]][side];
+          const m = new T.Mesh(post, fenceM); m.position.set(px, z.h / 2, pz); g.add(m);
+        }
+        for (const hy of [z.h * 0.45, z.h * 0.9]) for (const [w, d, px, pz] of [[z.w, 0.05, 0, -z.d / 2], [z.w, 0.05, 0, z.d / 2], [0.05, z.d, -z.w / 2, 0], [0.05, z.d, z.w / 2, 0]]) { const r = new T.Mesh(new T.BoxGeometry(w, 0.05, d), fenceM); r.position.set(px, hy, pz); g.add(r); }
+        fy = 0;
+      }
+      // ---- 中の 景色
+      const bw = K === 'yard' ? z.w : z.w - 0.01, bd = K === 'yard' ? z.d : z.d - 0.01, small1 = Math.min(z.w, z.h * 2);
+      const flat = (mat, th) => { const m = K === 'yard' ? new T.Mesh(new T.PlaneGeometry(bw, bd), mat) : new T.Mesh(new T.BoxGeometry(bw, th, bd), mat); if (K === 'yard') { m.rotation.x = -Math.PI / 2; m.position.y = fy + 0.004 + th * 0.1; } else m.position.y = fy + th / 2; g.add(m); return th; };
+      let top = fy;
+      if (has('gravel')) top = fy + flat(sandM, 0.03);
+      if (has('soil')) top = fy + flat(soilM, K === 'yard' ? 0.02 : Math.min(0.05, z.h * 0.18));
+      if (has('grass') && K === 'yard' && !has('soil')) flat(grassM, 0.01);
+      if (K === 'yard') top = 0.01;
+      const plantH = K === 'yard' ? 0.25 : z.h * 0.5;
+      if (has('plant') || has('grass')) { const nn = K === 'yard' ? 14 : 5; for (let i = 0; i < nn; i++) { const hh = plantH * (has('plant') ? 0.6 + rnd(i, 1) * 0.6 : 0.3 + rnd(i, 1) * 0.3); const w = new T.Mesh(new T.ConeGeometry(0.01 + small1 * 0.012, hh, 5), has('plant') ? plantM : grassM); w.position.set((rnd(i, 2) - 0.5) * bw * 0.9, top + hh / 2, (has('plant') ? -0.3 + rnd(i, 3) * 0.2 : rnd(i, 3) - 0.5) * bd * 0.85); g.add(w); } }
+      if (has('coral')) for (let i = 0; i < 3; i++) { const cg = new T.Group(); const hh = z.h * (0.2 + rnd(i, 4) * 0.15); for (let j = 0; j < 4; j++) { const br = new T.Mesh(new T.CylinderGeometry(0.006 + z.w * 0.004, 0.01 + z.w * 0.006, hh, 6), j % 2 ? coralM : coral2M); br.position.y = hh / 2; br.rotation.z = (j - 1.5) * 0.4; br.rotation.x = (rnd(i, j) - 0.5) * 0.6; cg.add(br); } cg.position.set((0.15 + i * 0.25) * z.w - z.w * 0.1, top, (rnd(i, 5) - 0.5) * z.d * 0.4); g.add(cg); }
+      if (has('wood')) { const lg = new T.Mesh(new T.CylinderGeometry(z.h * 0.04, z.h * 0.05, z.w * 0.55, 8), logM); lg.rotation.z = Math.PI / 2 - 0.35; lg.rotation.y = 0.4; lg.position.set(-z.w * 0.1, top + z.h * 0.12, z.d * 0.05); g.add(lg); }
+      let perch = null; // とまる 場所
+      if (has('branch')) {
+        if (K === 'case') { const L = Math.hypot(z.w * 0.7, z.h * 0.6); const br = new T.Mesh(new T.CylinderGeometry(0.006 + z.w * 0.01, 0.01 + z.w * 0.014, L, 7), logM); br.position.set(0, top + z.h * 0.3, -z.d * 0.1); br.rotation.z = -Math.atan2(z.w * 0.7, z.h * 0.6); g.add(br); perch = new T.Vector3(z.w * 0.18, top + z.h * 0.45, -z.d * 0.1); }
+        else { const th = Math.min(1.6, z.w * 0.35), tr = new T.Mesh(new T.CylinderGeometry(0.05, 0.08, th, 8), logM); tr.position.set(-z.w * 0.3, th / 2, -z.d * 0.3); g.add(tr); const arm = new T.Mesh(new T.CylinderGeometry(0.025, 0.035, th * 0.6, 7), logM); arm.position.set(-z.w * 0.3 + th * 0.18, th * 0.8, -z.d * 0.3); arm.rotation.z = -1.1; g.add(arm); const lf = new T.Mesh(new T.SphereGeometry(th * 0.28, 10, 8), leafM); lf.position.set(-z.w * 0.3, th * 1.05, -z.d * 0.3); g.add(lf); perch = new T.Vector3(-z.w * 0.3 + th * 0.36, th * 0.88, -z.d * 0.3); }
+      }
+      let pond = null;
+      if (has('water')) { const r = K === 'yard' ? z.w * 0.13 : z.w * 0.15; const pd = new T.Mesh(new T.CircleGeometry(r, 24), pondM); pd.rotation.x = -Math.PI / 2; pond = [z.w * 0.25, z.d * 0.18, r]; pd.position.set(pond[0], top + 0.006, pond[1]); g.add(pd); }
+      // ---- 中の 生き物(入る 大きさに。「ちいさく」で 入れた 物は 入れ物に あわせて ちぢむ)
+      const lim = fitMax(K, z);
+      const list = (it.f || []).map(id => API.sp(id)).filter(Boolean);
+      const mobs = list.map((sp, i) => {
+        const real = sizeM(sp.size), fit = Math.max(0.01, Math.min(real, lim));
         const cr = creature(sp.img, fit); g.add(cr);
-        return { cr, ph: i * 1.7, sp: 0.25 + (i % 3) * 0.08, fit, real };
+        cr.userData.mesh.userData.ii = i; o.picks.push(cr.userData.mesh);
+        const lab = nameTag(sp.ja, `${fit < real ? '📏 ' : ''}${lenTxt(real)}${sp.sub ? '　' + sp.sub : ''}`, sp.col || '#ffe680'); lab.scale.multiplyScalar(Math.max(0.5, Math.min(1, z.w / 1.2))); g.add(lab);
+        const hx = Math.max(0, z.w / 2 - fit / 2 - 0.03), hz = Math.max(0, z.d / 2 - Math.min(fit, z.d) * 0.3 - 0.03);
+        const at = () => [(rnd(i, 7 + Math.random()) - 0.5) * 2 * hx, (rnd(i, 9 + Math.random()) - 0.5) * 2 * hz];
+        const [x0, z0] = at();
+        const per = perch && (K === 'case' ? i % 2 === 1 : (sp.g === 'tori' && fit < 0.6)) && fit < (K === 'case' ? z.h * 0.5 : 0.6);
+        return { sp, cr, lab, fit, real, ph: i * 1.7, spd: K === 'tank' ? 0.25 + (i % 3) * 0.08 : Math.max(0.03, Math.min(0.6, fit * 0.5)), x: x0, z: z0, tx: x0, tz: z0, wait: rnd(i, 11) * 2, at, per, hop: sp.g === 'tori' };
       });
-      o.fishInfo = swim.map((s, i) => ({ id: fish[i].id, fit: s.fit, real: s.real }));
+      o.fishInfo = mobs.map(m => ({ id: m.sp.id, fit: m.fit, real: m.real }));
+      o.inner = mobs;
       o.upd = (dt, t, head) => {
-        for (const s of swim) {
-          const a = t * s.sp + s.ph, rx = z.w / 2 - s.fit / 2 - 0.02, rz = z.d / 2 - 0.05;
-          s.cr.position.set(Math.cos(a) * Math.max(0, rx), STAND_H + 0.05 + (z.h * 0.7 - s.fit) * (0.5 + 0.4 * Math.sin(a * 0.7 + s.ph)) * 0.9, Math.sin(a * 1.3) * Math.max(0, rz) * 0.6);
-          const wp = new T.Vector3(); s.cr.getWorldPosition(wp); s.cr.rotation.y = Math.atan2(head.x - wp.x, head.z - wp.z) - worldYaw(g);
+        for (const m of mobs) {
+          if (K === 'tank') {
+            const a = t * m.spd + m.ph, rx = z.w / 2 - m.fit / 2 - 0.02, rz = z.d / 2 - 0.05;
+            m.cr.position.set(Math.cos(a) * Math.max(0, rx), top + 0.02 + Math.max(0, z.h * 0.7 - m.fit) * (0.5 + 0.4 * Math.sin(a * 0.7 + m.ph)) * 0.9, Math.sin(a * 1.3) * Math.max(0, rz) * 0.6);
+          } else if (m.per) { // えだに とまる(ときどき ぴょこっ)
+            m.cr.position.set(perch.x + (m.ph % 1 - 0.5) * 0.04, perch.y + Math.max(0, Math.sin(t * 1.3 + m.ph)) * 0.01, perch.z + 0.02);
+          } else { // あるく: めあてへ ゆっくり → すこし 止まる
+            if (m.wait > 0) m.wait -= dt;
+            else { const dx = m.tx - m.x, dz = m.tz - m.z, dd = Math.hypot(dx, dz), st = m.spd * dt; if (dd <= st) { m.x = m.tx; m.z = m.tz; m.wait = 1 + Math.random() * 3; [m.tx, m.tz] = m.at(); } else { m.x += dx / dd * st; m.z += dz / dd * st; } }
+            const hopY = m.hop && m.wait <= 0 ? Math.abs(Math.sin(t * 8 + m.ph)) * Math.min(0.06, m.fit * 0.2) : 0;
+            m.cr.position.set(m.x, top + hopY, m.z);
+          }
+          const wp = new T.Vector3(); m.cr.getWorldPosition(wp); m.cr.rotation.y = Math.atan2(head.x - wp.x, head.z - wp.z) - worldYaw(g);
+          m.lab.position.set(m.cr.position.x, m.cr.position.y + (m.cr.userData.hh || m.fit) + 0.06, m.cr.position.z);
         }
       };
-      o.lab = nameTag(`🐟 水槽 ${z.n}`, `${fish.length}/${MAX_FISH}ひき`, '#a8e4ff'); o.lab.position.y = STAND_H + z.h + 0.1; g.add(o.lab);
+      const icon = K === 'tank' ? '🐟' : K === 'case' ? '🦗' : '🐾';
+      o.lab = nameTag(`${icon} ${z.n}`, `${list.length}/${MAX_FISH}`, '#a8e4ff'); o.lab.position.y = (K === 'yard' ? z.h : SH + z.h) + 0.1; g.add(o.lab);
     } else if (it.k === 'sp') {
       const sp = API.sp(it.id); if (!sp) { base.remove(g); return null; }
       const real = sizeM(sp.size), shown = it.small ? Math.min(real, BIG) : real;
@@ -171,7 +268,8 @@ export function homeScene(app, arg = {}) {
   // ===== 手の ふだ(左手): モード・えらぶ・ちいさく・あわせる・おわる
   const spList = () => API.sps();
   const artList = () => API.arts();
-  let mode = 'sp', spI = 0, artI = 0, tankS = 'M', small = false, msg = '';
+  let mode = 'sp', spI = 0, artI = 0, small = false, msg = '', flashSmall = 0;
+  let boxK = 'tank', boxS = 'M', boxW = 'sea'; const boxDec = { tank: defDec('tank'), case: defDec('case'), yard: defDec('yard') };
   if (arg.start) { const i = spList().findIndex(s => s.id === arg.start); if (i >= 0) spI = i; }
   let held = null; // うごかし中 { o, off }
   let align = null; // あわせる 中 { o }
@@ -180,7 +278,7 @@ export function homeScene(app, arg = {}) {
   let thumb = null, thumbKey = '';
   const wrist = app.addPanel(new Panel('home', 0.36, 0.3, 3000));
   wrist.mesh.position.set(0, 0.1, 0.02); wrist.mesh.rotation.x = -0.9;
-  const MODES = [['sp', '🐾 生き物'], ['tank', '🐟 水槽'], ...(API.arts().length || API.hasArt ? [['art', '🖼️ 美術品']] : []), ['move', '✋ うごかす'], ['del', '🧹 かたづけ']];
+  const MODES = [['sp', '🐾 生き物'], ['box', '🏠 いれもの'], ...(API.arts().length || API.hasArt ? [['art', '🖼️ 美術品']] : []), ['move', '✋ うごかす'], ['del', '🧹 かたづけ']];
   function drawWrist() {
     const k = mode === 'sp' ? (cur() ? cur().img : '') : mode === 'art' && curArt() ? curArt().img : '';
     if (k !== thumbKey) { thumbKey = k; thumb = null; if (k) img(k).then(im => { if (thumbKey === k) { thumb = im; drawWrist(); } }); }
@@ -202,7 +300,9 @@ export function homeScene(app, arg = {}) {
           const all = API.sp(sp.id).n, dots = Math.min(all, 10);
           for (let i = 0; i < dots; i++) { c.beginPath(); c.arc(366 + i * 46, y0 + 190, 17, 0, Math.PI * 2); if (i < Math.min(n, 10)) { c.fillStyle = '#2f80d0'; c.fill(); } else { c.lineWidth = 5; c.strokeStyle = '#9fb3c6'; c.stroke(); } }
           text(c, `${n}/${all}`, 366 + dots * 46, y0 + 160, { size: 30, color: n > 0 ? '#2f80d0' : '#c0392b', ruby: false });
-          if (isWater(sp)) text(c, '🐟→', 120, y0 + 230, { size: 26, color: '#5a7590' });
+          // 入れる 入れ物の 絵(入る 大きさの 物だけ)
+          const fits = ['tank', 'case', 'yard'].filter(k => accepts(k, sp) && Object.keys(BOX[k]).filter(z => /^[SML]$/.test(z)).some(z => real <= fitMax(k, BOX[k][z])));
+          fits.forEach((k, i) => drawShape(c, k, 360 + i * 110, y0 + 230, 96));
         }
       } else if (mode === 'art') {
         const a = curArt();
@@ -215,13 +315,21 @@ export function homeScene(app, arg = {}) {
           text(c, `${a.sub || ''}　${lenTxt(artM(a)[0])}×${lenTxt(artM(a)[1])}`, 350, y0 + 70, { size: 26, color: '#7a5a3a', maxW: W - 480 });
           text(c, placed ? '✅ かざってある' : '', 350, y0 + 150, { size: 28, color: '#2a9d4b' });
         }
-      } else if (mode === 'tank') {
-        ['S', 'M', 'L'].forEach((s, i) => p.button('t-' + s, 20 + i * (W - 40) / 3, y0, (W - 40) / 3 - 14, 150, `${TANKS[s].n}`, { size: 34, kind: tankS === s ? 'main' : '' }));
+      } else if (mode === 'box') {
+        // ① 形と 大きさ(絵)→ ② 中の 景色(絵)→ ③ 🐾 で 生き物を 入れる
+        const bw = (W - 20) / SHAPES.length;
+        SHAPES.forEach(([k, sz], i) => { const on = boxK === k && boxS === sz, x = 10 + i * bw; p.button(`b-${k}-${sz}`, x, y0, bw - 8, 150, '', { kind: on ? 'main' : '' }); const sc = { S: 0.62, M: 0.8, L: 0.98 }[sz] * Math.min(bw - 16, 120); drawShape(c, k, x + (bw - 8 - sc) / 2, y0 + 8 + (110 - sc), sc); text(c, BOX[k][sz].n, x + (bw - 8) / 2, y0 + 112, { size: 22, align: 'center', color: on ? '#fff' : '#3d6a90', ruby: false }); });
+        const opts = [...(boxK === 'tank' ? ['sea', 'fresh'] : []), ...BOX[boxK].dec], ow = Math.min(150, (W - 20) / opts.length);
+        opts.forEach((d, i) => { const on = d === 'sea' || d === 'fresh' ? boxW === d : boxDec[boxK].includes(d), x = 10 + i * ow + (i >= 2 && boxK === 'tank' ? 20 : 0); p.button('d-' + d, x, y0 + 170, ow - 10, 140, '', { kind: on ? 'main' : '' }); c.save(); c.globalAlpha = on ? 1 : 0.45; drawDec(c, d, x + (ow - 10 - 110) / 2, y0 + 185, 110); c.restore(); });
+        // できあがりの 見本
+        const px = 40, py = y0 + 340, ps = 230; drawShape(c, boxK, px, py, ps);
+        boxDec[boxK].forEach((d, i) => drawDec(c, d, px + ps + 20 + i * 110, py + 70, 100));
+        text(c, '→ 🐾', W - 190, py + 90, { size: 54, color: '#2f80d0', ruby: false });
       } else if (mode === 'move') text(c, held ? '✋ → 📍' : '✋', 20, y0, { size: 60 });
       else if (mode === 'del') text(c, '🧹', 20, y0, { size: 60 });
       if (align) text(c, '📍 1つを 本当の 場所へ → ✅', 20, y0 + 10, { size: 34, color: '#c0392b', maxW: W - 40 });
       const by = Hh - 140;
-      if (mode === 'sp' || mode === 'art') p.button('small', 10, by, 300, 120, small ? '📏 ちいさく' : '📏 実物大', { size: 30, kind: small ? '' : 'main' });
+      if (mode === 'sp' || mode === 'art') p.button('small', 10, by, 300, 120, small ? '📏 ちいさく' : '📏 実物大', { size: 30, kind: small ? '' : flashSmall > 0 && Math.floor(flashSmall * 4) % 2 ? '' : 'main' });
       p.button('align', 320, by, 300, 120, align ? '✅ できた' : '📍 あわせる', { size: 30, kind: align ? 'main' : '' });
       p.button('exit', W - 310, by, 300, 120, '🚪 おわる', { size: 30 });
       if (msg) text(c, msg, 20, by - 60, { size: 26, color: '#c0392b', maxW: W - 40 });
@@ -231,7 +339,8 @@ export function homeScene(app, arg = {}) {
   drawWrist();
   wrist.onPress = id => {
     if (id.startsWith('m-')) { mode = id.slice(2); held = null; drawWrist(); return; }
-    if (id.startsWith('t-')) { tankS = id.slice(2); drawWrist(); return; }
+    if (id.startsWith('b-')) { const [, k, sz] = id.split('-'); boxK = k; boxS = sz; drawWrist(); return; }
+    if (id.startsWith('d-')) { const d = id.slice(2); if (d === 'sea' || d === 'fresh') boxW = d; else { const l = boxDec[boxK], i = l.indexOf(d); if (i >= 0) l.splice(i, 1); else l.push(d); } drawWrist(); return; }
     const n = mode === 'sp' ? spList().length : artList().length;
     if (id === 'prev' && n) { if (mode === 'sp') spI = (spI - 1 + n) % n; else artI = (artI - 1 + n) % n; drawWrist(); }
     if (id === 'next' && n) { if (mode === 'sp') spI = (spI + 1) % n; else artI = (artI + 1) % n; drawWrist(); }
@@ -252,19 +361,25 @@ export function homeScene(app, arg = {}) {
   function rebuildOne(obj) { const k = objs.indexOf(obj); base.remove(obj.g); objs.splice(k, 1); const nb = build(obj.it); if (nb) { objs.pop(); objs.splice(k, 0, nb); } return nb; }
   const offOf = (o, pt) => { if (!pt) return new T.Vector3(); const w = new T.Vector3(); o.g.getWorldPosition(w); const d = w.sub(pt); d.y = 0; return d; }; // つかんだ 所との ずれ(つかんだ しゅんかんに とばない ように)
   function act(h, hit) {
-    const { pt, nrm, obj } = hit;
+    const { pt, nrm, obj, ii } = hit;
     if (align) {
       if (!align.o) { if (obj) { align.o = obj; align.off = offOf(obj, pt); app.sfx('select'); } return; }
       return; // うごかしは update で
     }
     if (mode === 'move') { if (held) { held = null; persist(); app.sfx('ok'); } else if (obj) { held = { o: obj, off: offOf(obj, pt) }; app.sfx('select'); } drawWrist(); return; }
+    if (mode === 'del' && obj && ii != null && obj.inner) { obj.it.f.splice(ii, 1); quiet = rebuildOne(obj); quietF = 3; persist(); app.sfx('land'); drawWrist(); return; } // 入れ物から 1ぴき 出す
     if (mode === 'del') { if (obj) { H.items.splice(H.items.indexOf(obj.it), 1); base.remove(obj.g); objs.splice(objs.indexOf(obj), 1); persist(); app.sfx('land'); drawWrist(); } return; }
-    if (mode === 'tank') { if (!pt) return; const it = { k: 'tank', s: tankS, f: [], ...toLocal(pt, faceYaw(pt)) }; add(it, h); return; }
+    if (mode === 'box') {
+      if (obj && obj.it.k === boxK) { obj.it.dec = boxDec[boxK].slice(); if (boxK === 'tank') obj.it.w = boxW; quiet = rebuildOne(obj); quietF = 3; persist(); app.sfx('star'); return; } // 同じ 入れ物に 当てると 景色を かえる
+      if (!pt || (nrm && Math.abs(nrm.y) < 0.6)) { nope(h); return; }
+      const it = { k: boxK, s: boxS, dec: boxDec[boxK].slice(), f: [], ...toLocal(pt, faceYaw(pt)) }; if (boxK === 'tank') it.w = boxW; add(it, h); return;
+    }
     if (mode === 'sp') {
       const sp = cur(); if (!sp) return;
       if (left(sp.id) <= 0) { nope(h); return; } // もっている 数を ぜんぶ 置いた
-      if (obj && obj.it.k === 'tank') {
-        if (!isWater(sp)) { nope(h); return; }
+      if (obj && isBox(obj.it)) {
+        if (!accepts(obj.it.k, sp)) { nope(h); return; }
+        if (sizeM(sp.size) > fitMax(obj.it.k, boxOf(obj.it)) && !small) { nope(h); flashSmall = 1.6; return; } // 大きすぎる →「📏 ちいさく」が ひかる
         const f = obj.it.f = obj.it.f || [];
         if (f.length >= MAX_FISH) { nope(h); return; }
         f.push(sp.id); quiet = rebuildOne(obj); quietF = 3; persist(); if (API.placed) API.placed(); app.sfx('star'); drawWrist(); return;
@@ -285,7 +400,8 @@ export function homeScene(app, arg = {}) {
   // いま 置けるか(ねらいの 色を かえる)
   function canPlace(a) {
     if (align || mode === 'move' || mode === 'del') return true;
-    if (mode === 'sp') { const sp = cur(); if (!sp || left(sp.id) <= 0) return false; if (a.obj && a.obj.it.k === 'tank') return isWater(sp) && (a.obj.it.f || []).length < MAX_FISH; return H.items.length < MAX_ITEMS && !!a.pt && !(a.nrm && Math.abs(a.nrm.y) < 0.6); }
+    if (mode === 'sp') { const sp = cur(); if (!sp || left(sp.id) <= 0) return false; if (a.obj && isBox(a.obj.it)) return accepts(a.obj.it.k, sp) && (small || sizeM(sp.size) <= fitMax(a.obj.it.k, boxOf(a.obj.it))) && (a.obj.it.f || []).length < MAX_FISH; return H.items.length < MAX_ITEMS && !!a.pt && !(a.nrm && Math.abs(a.nrm.y) < 0.6); }
+    if (mode === 'box') return (a.obj && a.obj.it.k === boxK) || (H.items.length < MAX_ITEMS && !!a.pt && !(a.nrm && Math.abs(a.nrm.y) < 0.6));
     if (mode === 'art') { const x = curArt(); return !!x && H.items.length < MAX_ITEMS && !Object.values(HS.rooms).some(r => r.items.some(it => it.k === 'art' && it.id === x.id)); }
     return H.items.length < MAX_ITEMS;
   }
@@ -306,20 +422,26 @@ export function homeScene(app, arg = {}) {
       if (h.onPanel) continue;
       const rc = app.rayOf(h);
       const meshes = objs.flatMap(o => o.picks).filter(m => !held || m.userData.home !== held.o);
-      const oh = rc.intersectObjects(meshes, false)[0];
+      const hits = rc.intersectObjects(meshes, false); let oh = hits[0];
+      if (oh) { const inn = hits.find(x => x.object.userData.home === oh.object.userData.home && x.object.userData.ii != null); if (inn) oh = inn; } // 水槽の ガラスの 向こうの 魚を ねらえる
       let pt = null, nrm = null;
       const src = hitSrc.get(h.src);
       if (src && frame) { const r = frame.getHitTestResults(src)[0]; if (r) { const pose = r.getPose(ref); if (pose) { const tp = pose.transform.position, o = pose.transform.orientation; pt = new T.Vector3(tp.x, tp.y, tp.z); nrm = new T.Vector3(0, 1, 0).applyQuaternion(new T.Quaternion(o.x, o.y, o.z, o.w)); } } }
       if (!pt) { const ray = rc.ray; if (ray.direction.y < -0.05) { const k = -ray.origin.y / ray.direction.y; if (k < 15) { pt = ray.origin.clone().addScaledVector(ray.direction, k); nrm = new T.Vector3(0, 1, 0); } } }
       const objHit = oh && (!pt || oh.distance <= rc.ray.origin.distanceTo(pt) + 0.05) ? oh.object.userData.home : null;
-      const a = { h, pt, nrm, obj: objHit, d: objHit ? oh.distance : pt ? rc.ray.origin.distanceTo(pt) : 3 };
+      const a = { h, pt, nrm, obj: objHit, ii: objHit ? oh.object.userData.ii : undefined, d: objHit ? oh.distance : pt ? rc.ray.origin.distanceTo(pt) : 3 };
       if (!aim || h === app.main) aim = a;
       h.line.scale.z = a.d; h.dot.visible = !!(objHit || pt); if (objHit) h.dot.position.copy(oh.point); else if (pt) h.dot.position.copy(pt);
       if (h.down) { app.main = h; act(h, a); }
     }
     // 名前の ふだ: 光を 当てている 物だけ
     if (quietF > 0) quietF--; else if (quiet && !(aim && aim.obj === quiet)) quiet = null; // 置いた 次の コマから 見る(その コマの ねらいは まだ 置く前)
-    for (const o of objs) if (o.lab) o.lab.visible = !!(aim && aim.obj === o && !held && o !== quiet);
+    for (const o of objs) {
+      const on = !!(aim && aim.obj === o && !held && o !== quiet);
+      if (o.lab) o.lab.visible = on && aim.ii == null;
+      if (o.inner) o.inner.forEach((m, k) => { m.lab.visible = on && aim.ii === k; });
+    }
+    if (flashSmall > 0) { flashSmall -= dt; drawWrist(); }
     const ok = aim ? canPlace(aim) : true;
     retM.color.set(ok ? 0x5fd0ff : 0xff5a5a);
     reticle.visible = !!(aim && aim.pt && !aim.obj);
@@ -352,11 +474,14 @@ export function homeScene(app, arg = {}) {
     press(id) { wrist.onPress(id); },
     pickSp(id) { const i = spList().findIndex(x => x.id === id); if (i >= 0) spI = i; drawWrist(); return i; },
     left: id => left(id),
-    labels: () => objs.filter(o => o.lab && o.lab.visible).length,
+    wristPng: () => wrist.cv.toDataURL('image/png'),
+    labels: () => objs.filter(o => o.lab && o.lab.visible).length + objs.reduce((n, o) => n + (o.inner ? o.inner.filter(m => m.lab.visible).length : 0), 0),
+    innerWorld(k, i) { const o = objs[k]; if (!o || !o.inner || !o.inner[i]) return null; const v = new T.Vector3(); o.inner[i].cr.userData.mesh.getWorldPosition(v); return v.toArray(); },
+    innerPos(k) { const o = objs[k]; return o && o.inner ? o.inner.map(m => m.cr.position.toArray().map(v => +v.toFixed(3))) : null; },
   };
   return {
     update,
-    dbg: () => ({ small, msg, alignO: !!(align && align.o), items: H.items.length, kinds: H.items.map(i => i.k + (i.f ? ':' + i.f.length : '')), mode, anchor: anchorState, held: !!held, align: !!align, no: noMark.visible, labels: objs.filter(o => o.lab && o.lab.visible).length, fish: objs.filter(o => o.fishInfo).map(o => o.fishInfo.map(f => +f.fit.toFixed(2))), sizes: objs.filter(o => o.it.k === 'sp').map(o => +(o.picks[1].scale.y).toFixed(2)) }),
+    dbg: () => ({ small, msg, alignO: !!(align && align.o), items: H.items.length, kinds: H.items.map(i => i.k + (i.f ? ':' + i.f.length : '')), mode, anchor: anchorState, held: !!held, align: !!align, no: noMark.visible, labels: objs.filter(o => o.lab && o.lab.visible).length + objs.reduce((n, o) => n + (o.inner ? o.inner.filter(m => m.lab.visible).length : 0), 0), flash: flashSmall > 0, fish: objs.filter(o => o.fishInfo).map(o => o.fishInfo.map(f => +f.fit.toFixed(2))), sizes: objs.filter(o => o.it.k === 'sp').map(o => +(o.picks[1].scale.y).toFixed(2)) }),
     dispose() { for (const s of hitSrc.values()) if (s) s.cancel(); if (wrist.mesh.parent) wrist.mesh.parent.remove(wrist.mesh); window.VTEST = null; },
   };
 }

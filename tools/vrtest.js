@@ -165,19 +165,29 @@ const want = k => !ONLY || ONLY.includes(k);
     await p.evaluate(() => T.aim('right', [1.5, 0, -1])); await sleep(300); d = await vd(); res.labelOff = d.labels === 0; log('ふだ 当てる/はなす', res.labelOn, res.labelOff);
     // 水槽に 魚
     const fid = await p.evaluate(() => { const s = SP.find(s => S.got[s.id] && s.g === 'sakana'); return s && s.id; });
-    await pressBtn('home', 'm-tank'); await p.evaluate(() => T.aim('right', [1, 0, -1.8])); await sleep(300); await press();
-    if (fid) { await pressBtn('home', 'm-sp'); await p.evaluate(id => VTEST.pickSp(id), fid); const w = await p.evaluate(() => VTEST.objWorld(1)); await p.evaluate(w => T.aim('right', w), w); await sleep(300); await press(); }
+    await pressBtn('home', 'm-box'); await p.evaluate(() => T.aim('right', [1, 0, -1.8])); await sleep(300); await press();
+    if (fid) { log('魚', fid, await p.evaluate(id => HOMEAPI.sp(id).size, fid)); await pressBtn('home', 'm-sp'); await p.evaluate(id => VTEST.pickSp(id), fid); await pressBtn('home', 'small'); const w = await p.evaluate(() => VTEST.objWorld(1)); await p.evaluate(w => T.aim('right', w), w); await sleep(300); await press(); await pressBtn('home', 'small'); }
     d = await vd(); log('水槽', d.kinds, d.fish); res.tank = d.kinds[1] === (fid ? 'tank:1' : 'tank:0');
+    // 柵の 広場に ゾウ(大きすぎ →「ちいさく」で 入る)
+    await pressBtn('home', 'm-box'); await pressBtn('home', 'b-yard-M'); await p.evaluate(() => T.aim('right', [-1.8, 0, -3])); await sleep(300); await press();
+    await pressBtn('home', 'm-sp'); await p.evaluate(id => VTEST.pickSp(id), eid); await pressBtn('home', 'small');
+    { const w = await p.evaluate(() => VTEST.objWorld(2)); await p.evaluate(w => T.aim('right', w, [w[0] + 0.3, 2.5, w[2] + 1]), w); await sleep(300); await press(); }
+    await pressBtn('home', 'small'); d = await vd(); log('広場', d.kinds); res.yardOwned = d.kinds[2] === 'yard:0';
     await sleep(600); await shot('ar-tank');
     // かたづけると もどる
     await pressBtn('home', 'm-del'); { const w = await p.evaluate(() => VTEST.objWorld(0)); await p.evaluate(w => T.aim('right', w, [w[0], 2.6, w[2] + 0.4]), w); await sleep(300); await press(); }
     res.back = await p.evaluate(id => VTEST.left(id), eid) === 1; log('かたづけ→のこり', await p.evaluate(id => VTEST.left(id), eid));
+    // もどった ゾウを 広場へ(ちいさく)
+    await pressBtn('home', 'm-sp'); await p.evaluate(id => VTEST.pickSp(id), eid); await pressBtn('home', 'small');
+    { const w = await p.evaluate(() => VTEST.objWorld(1)); await p.evaluate(w => T.aim('right', w, [w[0] + 0.3, 2.5, w[2] + 1]), w); await sleep(300); await press(); }
+    await pressBtn('home', 'small'); d = await vd(); log('広場に ゾウ', d.kinds); res.yard = d.kinds[1] === 'yard:1';
+    await sleep(800); await shot('ar-yard');
     await pressBtn('home', 'exit'); await pressBtn('confirm', 'yes'); await sleep(800);
     // もう一度 入ると のこっている
-    await p.click('#ar'); d = await waitFor(d => d.scene === 'home', 8000); res.persist = !!d && d.items === 1; log('もう一度', d && d.kinds);
+    await p.click('#ar'); d = await waitFor(d => d.scene === 'home', 8000); res.persist = !!d && d.items === 2 && d.kinds[0] === (fid ? 'tank:1' : 'tank:0'); log('もう一度', d && d.kinds);
     await p.evaluate(() => { const c = xrDevice.controllers.left; c.position.set(-0.15, 1.15, -0.35); c.quaternion.set(0, 0, 0, 1); }); await sleep(300);
     await pressBtn('home', 'exit'); await pressBtn('confirm', 'yes'); await sleep(800);
-    log('じっせき', await p.evaluate(() => ['home1', 'aqua'].map(k => k + ':' + !!S.ach[k]).join(' ')));
+    log('じっせき', await p.evaluate(() => ['home1', 'aqua', 'yard1'].map(k => k + ':' + !!S.ach[k]).join(' ')));
     await p.evaluate(() => { S.home = { rooms: { ar: { items: [] } } }; save(); });
   }
   log('けっか', JSON.stringify(res));
