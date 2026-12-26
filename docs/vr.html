@@ -30,6 +30,14 @@ h1 { margin: 6px 0 0; font-size: 30px; text-align: center; }
 .sp.on { border-color: #ffb020; background: #fff8d8; }
 .row { display: flex; gap: 10px; }
 .tools { justify-self: end; }
+.upd { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.upd a { color: #9fd0ff; font-weight: 800; font-size: 18px; }
+.upd small { color: #9fb6d0; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.mbox { background: #fff; color: #1f3347; border-radius: 18px; padding: 16px; width: min(360px, 100%); display: grid; gap: 10px; text-align: center; }
+.mbox p { margin: 0; } .mbox .kn { color: #5a7590; font-size: 14px; }
+.mbox .row2 { display: flex; gap: 8px; } .mbox .btn { font-size: 18px; padding: 12px; background: #fff; color: #1f3347; border-color: #bcd6ee; } .mbox .btn.main { background: linear-gradient(180deg, #4fa3f0, #2f80d0); color: #fff; border-color: #8cc4f5; }
+.toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: #1f3347; color: #fff; padding: 8px 14px; border-radius: 999px; font-weight: 800; z-index: 60; transition: opacity .4s; max-width: 92vw; text-align: center; } .toast.out { opacity: 0; }
 .rpick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .rbig { font: inherit; font-weight: 800; font-size: 20px; border-radius: 20px; border: 4px solid #8cc4f5; background: linear-gradient(180deg, #ffffff, #e4f1ff); color: #1f3347; padding: 12px 6px; display: grid; justify-items: center; gap: 4px; cursor: pointer; }
 .rbig .ic { font-size: 54px; line-height: 1.1; }
@@ -62,13 +70,14 @@ h1 { margin: 6px 0 0; font-size: 30px; text-align: center; }
     <div class="rthumbs" id="rooms" hidden></div>
   </div>
   <div class="row"><button class="btn sub" id="back">← スマホ版の 画面へ</button></div>
+  <p class="upd"><a href="#" id="upd">🔄 最新に こうしん</a><small data-nofuri id="ver"></small></p>
   <p class="note">🖼️ 360°写真: Wikimedia Commons(Coyau / Domob / Daniel Schwen / Daniel Kraft、CC BY-SA。くわしくは <a href="pano/CREDITS.txt" style="color:#9fd0ff">CREDITS</a>)</p>
   <p class="note">☁️ ID の ほぞん・つづきからは、スマホ版の 画面の「きろくの ほぞん」で できるよ(同じ ブラウザなら 記録は つながっています)。</p>
 </div>
-<script src="furi.js"></script>
-<script src="data/data.js"></script>
-<script src="data/globe.js"></script>
-<script src="vrbase.js"></script>
+<script src="furi.js?v=766237e494"></script>
+<script src="data/data.js?v=766237e494"></script>
+<script src="data/globe.js?v=766237e494"></script>
+<script src="vrbase.js?v=766237e494"></script>
 <script>
 // おうちに かざる(app/vr/home.js)との つなぎ。置けるのは もっている 数(S.got[id].n)まで
 const SPX = Object.fromEntries(SP.map(s => [s.id, s]));
@@ -104,6 +113,11 @@ async function checkXR() {
   drawLauncher();
 }
 document.getElementById('back').onclick = () => { location.href = './'; };
+document.getElementById('upd').onclick = e => { e.preventDefault(); appUpdate(); };
+document.getElementById('ver').textContent = '版: ' + (typeof BUILD !== 'undefined' ? BUILD : '-');
+window.appUpdate = appUpdate;
+window.titleScreen = () => drawLauncher(); // 記録を もどした 後は この 入口を かきなおす
+updateAfter();
 document.getElementById('vr').onclick = () => { SE.play('start'); window.VR.start('immersive-vr'); };
 document.getElementById('ar').onclick = () => {
   SE.play('start'); window.VR.start('immersive-ar', { start: pickIdx != null ? SP[pickIdx].id : null });
@@ -123,8 +137,8 @@ document.getElementById('myroom').onclick = () => { const box = document.getElem
 addEventListener('vr-end', () => { checkAch(); drawLauncher(); });
 // パソコンで ためす 時(?iwer=1): Meta Quest 3 の まね(IWER)を 入れてから はじめる
 const IWER = new URLSearchParams(location.search).has('iwer');
-(IWER ? import('./lib/iwer.module.js').then(m => { const d = new m.XRDevice(m.metaQuest3); d.installRuntime({ forceInstall: true }); d.stereoEnabled = false; window.xrDevice = d; window.IWERM = m; }) : Promise.resolve())
-  .then(() => import('./vr/main.js')).then(checkXR).catch(e => { document.getElementById('nox').hidden = false; document.getElementById('nox').textContent = 'よみこみに しっぱい: ' + e.message; });
+(IWER ? import('./lib/iwer.module.js?v=766237e494').then(m => { const d = new m.XRDevice(m.metaQuest3); d.installRuntime({ forceInstall: true }); d.stereoEnabled = false; window.xrDevice = d; window.IWERM = m; }) : Promise.resolve())
+  .then(() => import('./vr/main.js?v=766237e494')).then(checkXR).catch(e => { document.getElementById('nox').hidden = false; document.getElementById('nox').textContent = 'よみこみに しっぱい: ' + e.message; });
 drawLauncher();
 </script>
 <script>

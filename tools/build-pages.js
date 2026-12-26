@@ -76,7 +76,10 @@ const hash = crypto.createHash('sha1');
 files.sort().forEach(f => hash.update(f).update(fs.readFileSync(path.join(OUT, f))));
 const version = hash.digest('hex').slice(0, 10);
 // スクリプトに 版の 印を つける: GitHub Pages は js を 10分 ブラウザに 覚えさせるので、「🔄 こうしん」で 読みなおしても 古い app.js が 出ることが あった(12/05)
-{ const ip = path.join(OUT, 'index.html'); fs.writeFileSync(ip, fs.readFileSync(ip, 'utf8').replace(/<script src="((?!https?:)[^"?]+.js)"/g, `<script src="$1?v=${version}"`)); }
+// VR の ファイルも: 入口の import('./vr/main.js') と、vr/*.js どうしの import に 同じ 印(🔄 こうしん で かならず 新しい js に なる)
+const stamp = t => t.replace(/<script src="((?!https?:)[^"?]+.js)"/g, `<script src="$1?v=${version}"`).replace(/import\('(\.\/(?:vr|lib)\/[^'?]+\.js)'\)/g, `import('$1?v=${version}')`);
+for (const h of ['index.html', 'vr.html']) { const ip = path.join(OUT, h); if (fs.existsSync(ip)) fs.writeFileSync(ip, stamp(fs.readFileSync(ip, 'utf8'))); }
+for (const f of fs.readdirSync(path.join(OUT, 'vr'))) { if (!f.endsWith('.js')) continue; const fp = path.join(OUT, 'vr', f); fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').replace(/from '(\.\.?\/[^'?]+\.js)'/g, `from '$1?v=${version}'`)); }
 // 生き物の 絵・VR版の ファイル(three.js・360°写真など)は 最初に まとめて 保存せず、つかった 時に 保存する(スマホの 通信量を おさえる)
 const precache = ['./', ...files.filter(f => f !== 'index.html' && !f.startsWith('img/') && !/^(pano|lib|vr)\//.test(f) && !['vr.html', 'vrbase.js', 'data/globe.js'].includes(f))];
 const libs = [];

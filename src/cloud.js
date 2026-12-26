@@ -92,8 +92,8 @@ function keepScreen(note) {
 // 1) この スマホに 保存して 読みなおし、同じか 確かめる 2) 控えを 作る 3) ネットを 確かめる 4) ID が あれば クラウドに 保存して 読みなおす
 // ぜんぶ うまくいった 時だけ、ゲームの キャッシュと サービスワーカーを 消して 読みなおす。記録(localStorage)は 消さない
 const UPD_BAK = 'sekai-update-backup', UPD_FLAG = 'sekai-relogin';
-async function appUpdate() {
-  if (!await ask('<b>ゲームを 最新に こうしんする?</b><p class="kn">記録は そのまま のこるよ</p>', '🔄 こうしんする')) return;
+async function appUpdate(skipAsk) { // skipAsk: VRの 中で もう きいた 時
+  if (!skipAsk && !await ask('<b>ゲームを 最新に こうしんする?</b><p class="kn">記録は そのまま のこるよ</p>', '🔄 こうしんする')) return;
   const d = document.createElement('div'); d.className = 'modal'; d.innerHTML = '<div class="mbox"><b>🔄 こうしん中…</b><p class="kn" id="upMsg"></p></div>'; document.body.appendChild(d);
   const msg = t => { const e = d.querySelector('#upMsg'); if (e) e.textContent = t; };
   const fail = t => { d.remove(); SE.play('ng'); ask(`<b>こうしん できなかった</b><p>${t}</p><p class="kn">記録は そのままだよ。あとで もう一度 ためしてね</p>`, 'OK', ''); };
@@ -119,7 +119,7 @@ async function appUpdate() {
   try { localStorage.setItem(UPD_FLAG, JSON.stringify({ id: S.id || '', t: S.t || 0 })); } catch (e) { /* なくても 記録は のこる */ }
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) { /* 消せなくても 読みなおす */ }
   try { if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (e) { /* 同じ */ }
-  location.replace(location.pathname + '?u=' + Date.now());
+  location.replace(location.pathname + '?u=' + Date.now() + (/vr\.html$/.test(location.pathname) ? '&go=1' : '')); // VRの 入口は go=1 が ないと スマホ版へ もどる
 }
 // 読みなおした 後: 前の 記録の まま 続いているか 確かめる。なければ 控え → ID の 順に もどす
 function updateAfter() {

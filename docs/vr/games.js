@@ -2,8 +2,8 @@
 // つかまえる = ますいじゅう(コントローラーを じゅうの ように かまえて うつ → ねむったら トリガーで つかまえる)
 // つり = ロッドを ふって なげる → うきが しずんだら 上に ぐいっと ひく → ふって まきあげる
 // むしとり = あみを ふる(ゆれる 草を あみで たたく → 花に とまった 虫を あみで すくう)
-import * as THREE from '../lib/three.module.js';
-import { Panel, text, creature, emojiSprite, spriteOf, img, drawFit, rrect, FONT } from './ui.js';
+import * as THREE from '../lib/three.module.js?v=766237e494';
+import { Panel, text, creature, emojiSprite, spriteOf, img, drawFit, rrect, FONT } from './ui.js?v=766237e494';
 
 const PANO = { hunt: 'pano/hunt.jpg', sea: 'pano/sea.jpg', lake: 'pano/lake.jpg', bug: 'pano/bug.jpg' };
 const texCache = {};

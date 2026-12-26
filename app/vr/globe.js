@@ -103,12 +103,13 @@ export function globeScene(app, arg) {
   apply();
 
   // ===== パネル: うえの 見出し、右の 国の じょうほう、なまえの ふだ
-  const hud = app.addPanel(new Panel('hud', 1.0, 0.2, 900));
+  const hud = app.addPanel(new Panel('hud', 1.5, 0.2, 900));
   hud.mesh.position.set(0, R + 0.28, 0); anchor.add(hud.mesh);
   const drawHud = () => hud.draw((c, W, H, p) => {
     p.bg('rgba(255,255,255,.93)');
     text(c, `🌏 せかい いきもの たんけん`, 34, 8, { size: 40 });
     text(c, `🐾 ${gotCount()}/${SP.length}しゅるい　🏳️ 国旗 ${Object.keys(S.flags).length}/${CN.length}`, 34, 92, { size: 32, color: '#3d6a90' });
+    p.button('upd', W - 745, 30, 235, H - 60, '🔄 こうしん', { size: 28, sub: (typeof BUILD !== 'undefined' ? BUILD.slice(5) : '') });
     p.button('help', W - 500, 30, 250, H - 60, '❓ あそびかた', { size: 30 });
     p.button('exit', W - 235, 30, 210, H - 60, '🚪 おわる', { size: 32 });
   });
@@ -116,6 +117,7 @@ export function globeScene(app, arg) {
   hud.onPress = id => {
     if (id === 'exit') app.confirm('VRを おわりますか？', 'おわる', () => app.endSession());
     if (id === 'help') { help.mesh.visible = !help.mesh.visible; }
+    if (id === 'upd') app.confirm('ゲームを 最新に こうしんする？', '🔄 こうしん', () => { app.endSession(); setTimeout(() => window.appUpdate && window.appUpdate(true), 400); }); // 記録は のこる(スマホ版と 同じ しくみ)
   };
   const help = app.addPanel(new Panel('help', 0.7, 0.62, 900));
   help.mesh.position.set(-0.78, 0.02, 0.12); help.mesh.rotation.y = 0.45; anchor.add(help.mesh);
