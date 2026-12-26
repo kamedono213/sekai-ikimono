@@ -99,7 +99,7 @@ export const app = { THREE, renderer, scene, camera, root, hands, get main() { r
 function go(name, arg) {
   if (cur && cur.dispose) cur.dispose();
   for (const p of [...panels]) if (!p.keep) removePanel(p);
-  root.clear(); scene.background = null; scene.fog = null;
+  root.clear(); root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); scene.background = null; scene.fog = null;
   for (const h of hands) { h.line.visible = true; h.body.visible = true; }
   cur = (name === 'globe' ? globeScene : name === 'game' ? gameScene : homeScene)(app, arg);
   cur.name = name;
@@ -152,7 +152,7 @@ renderer.setAnimationLoop((t, frame) => {
   if (!app.session) { renderer.render(scene, camera); return; }
   if (!started) { // 1コマめで 頭の 位置が わかってから 場面を つくる
     started = true;
-    if (startArg.mode === 'immersive-ar') go('home', startArg.arg); else go('globe', startArg.arg);
+    if (startArg.mode === 'immersive-ar' || (startArg.arg && startArg.arg.to === 'room')) go('home', startArg.arg); else go('globe', startArg.arg);
   }
   readInput(dt, now);
   const onPanel = panelInput();

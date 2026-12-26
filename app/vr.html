@@ -30,6 +30,14 @@ h1 { margin: 6px 0 0; font-size: 30px; text-align: center; }
 .sp.on { border-color: #ffb020; background: #fff8d8; }
 .row { display: flex; gap: 10px; }
 .tools { justify-self: end; }
+.rpick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rbig { font: inherit; font-weight: 800; font-size: 20px; border-radius: 20px; border: 4px solid #8cc4f5; background: linear-gradient(180deg, #ffffff, #e4f1ff); color: #1f3347; padding: 12px 6px; display: grid; justify-items: center; gap: 4px; cursor: pointer; }
+.rbig .ic { font-size: 54px; line-height: 1.1; }
+.rbig:disabled { opacity: .4; }
+.rbig.on { border-color: #ffb020; background: #fff8d8; }
+.rthumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rthumb { padding: 0; border: 4px solid #bcd6ee; border-radius: 14px; overflow: hidden; background: #fff; cursor: pointer; aspect-ratio: 4 / 3; }
+.rthumb canvas { width: 100%; height: 100%; display: block; }
 </style>
 </head>
 <body>
@@ -45,10 +53,13 @@ h1 { margin: 6px 0 0; font-size: 30px; text-align: center; }
     <button class="btn" id="vr" disabled>🌏 VRで はじめる</button>
   </div>
   <div class="card">
-    <h2>🪄 部屋に よびだす</h2>
-    <p class="note">あつめた 生き物を、本当の 大きさで 部屋に 出せるよ。よびだしたい 生き物を えらんでね。</p>
+    <h2>🏠 部屋に かざる</h2>
     <div class="grid" id="list"></div>
-    <button class="btn" id="ar" disabled>🪄 よびだす</button>
+    <div class="rpick">
+      <button class="rbig" id="ar" disabled><span class="ic">🛋️👓</span>いまの へや</button>
+      <button class="rbig" id="myroom" disabled><span class="ic">🏰🪟</span>じぶんの へや</button>
+    </div>
+    <div class="rthumbs" id="rooms" hidden></div>
   </div>
   <div class="row"><button class="btn sub" id="back">← スマホ版の 画面へ</button></div>
   <p class="note">🖼️ 360°写真: Wikimedia Commons(Coyau / Domob / Daniel Schwen / Daniel Kraft、CC BY-SA。くわしくは <a href="pano/CREDITS.txt" style="color:#9fd0ff">CREDITS</a>)</p>
@@ -81,11 +92,12 @@ function drawLauncher() {
   L.innerHTML = got.length ? got.map(s => `<button class="sp ${pickIdx === s.i ? 'on' : ''}" data-i="${s.i}"><img src="${s.img}" alt="">${esc(s.ja)}</button>`).join('') : '<p class="note">まだ 生き物が いないよ。地球儀で つかまえてから よびだそう。</p>';
   L.querySelectorAll('.sp').forEach(b => b.onclick = () => { pickIdx = +b.dataset.i; drawLauncher(); });
   document.getElementById('ar').disabled = !(window.__ar && got.length);
-  document.getElementById('ar').textContent = pickIdx != null ? `🪄 ${SP[pickIdx].ja}を よびだす` : '🪄 よびだす';
+  document.getElementById('myroom').disabled = !(window.__vr && got.length);
+  drawRooms();
 }
 async function checkXR() {
   const xr = navigator.xr;
-  const vr = xr && await xr.isSessionSupported('immersive-vr').catch(() => false);
+  const vr = window.__vr = xr && await xr.isSessionSupported('immersive-vr').catch(() => false);
   window.__ar = xr && await xr.isSessionSupported('immersive-ar').catch(() => false);
   document.getElementById('vr').disabled = !vr;
   document.getElementById('nox').hidden = !!(vr || window.__ar);
@@ -96,6 +108,18 @@ document.getElementById('vr').onclick = () => { SE.play('start'); window.VR.star
 document.getElementById('ar').onclick = () => {
   SE.play('start'); window.VR.start('immersive-ar', { start: pickIdx != null ? SP[pickIdx].id : null });
 };
+// じぶんの へや: 3つの 部屋を 絵で えらぶ
+function drawRooms() {
+  const box = document.getElementById('rooms'); if (box.hidden || !window.HOMEROOM) return;
+  const HR = window.HOMEROOM, rooms = (S.home && S.home.rooms) || {};
+  box.innerHTML = HR.ROOM_IDS.map(r => `<button class="rthumb" data-r="${r}" data-noconfirm><canvas width="320" height="240"></canvas></button>`).join('');
+  box.querySelectorAll('.rthumb').forEach(b => {
+    const r = b.dataset.r, R = rooms[r] || {}, cfg = HR.roomCfg({ cfg: R.cfg }, r);
+    HR.drawRoomThumb(b.querySelector('canvas').getContext('2d'), cfg, (R.items || []).length, 0, 0, 320, 240);
+    b.onclick = () => { SE.play('start'); window.VR.start('immersive-vr', { to: 'room', room: r, start: pickIdx != null ? SP[pickIdx].id : null }); };
+  });
+}
+document.getElementById('myroom').onclick = () => { const box = document.getElementById('rooms'); box.hidden = !box.hidden; document.getElementById('myroom').classList.toggle('on', !box.hidden); SE.play('select'); drawRooms(); };
 addEventListener('vr-end', () => { checkAch(); drawLauncher(); });
 // パソコンで ためす 時(?iwer=1): Meta Quest 3 の まね(IWER)を 入れてから はじめる
 const IWER = new URLSearchParams(location.search).has('iwer');
