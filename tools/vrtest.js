@@ -149,17 +149,36 @@ const want = k => !ONLY || ONLY.includes(k);
     });
     const arOn = await p.evaluate(() => !document.getElementById('ar').disabled); log('よびだすボタン', arOn);
     await p.click('.sp >> text=アフリカゾウ'); await p.click('#ar');
-    d = await waitFor(d => d.scene === 'summon', 8000); log('よびだし 開始', d && d.cur);
+    d = await waitFor(d => d.scene === 'home', 8000); log('へやに かざる 開始', !!d);
+    await p.evaluate(() => { const c = xrDevice.controllers.left; c.position.set(-0.15, 1.15, -0.35); c.quaternion.set(0, 0, 0, 1); }); await sleep(300);
+    const eid = await p.evaluate(() => SP.find(s => s.ja === 'アフリカゾウ').id);
+    log('ゾウを えらぶ', await p.evaluate(id => VTEST.pickSp(id), eid), 'のこり', await p.evaluate(id => VTEST.left(id), eid));
     await p.evaluate(() => T.aim('right', [0, 0, -2.2])); await sleep(400);
-    d = await vd(); log('ゆかの わっか', d.reticle);
-    await press(); d = await waitFor(d => d.placed >= 1, 3000); log('おいた', d && d.placed, '大きさ(m)', d && d.sizes);
-    await sleep(900); await shot('ar-elephant');
-    await pressBtn('summon', 'next'); d = await vd(); log('つぎの 生き物', d.cur);
-    await p.evaluate(() => T.aim('right', [-1, 0, -1.6])); await sleep(200); await press(); d = await waitFor(d => d.placed >= 2, 3000); log('2ひきめ', d && d.placed, d && d.sizes);
-    res.ar = !!d && d.sizes[0] >= 3;
-    await sleep(600); await shot('ar-two');
-    await pressBtn('summon', 'clear'); d = await vd(); log('けした', d.placed);
-    await pressBtn('summon', 'exit'); await pressBtn('confirm', 'yes'); await sleep(800);
+    await press(); d = await waitFor(d => d.items >= 1, 3000); log('おいた', d && d.items, '大きさ(m)', d && d.sizes, 'ふだ', d && d.labels);
+    res.ar = !!d && d.sizes[0] >= 3; res.labelHidden = !!d && d.labels === 0;
+    // 1ぴきしか もっていない → 2回目は 置けない(🚫)
+    await p.evaluate(() => T.aim('right', [-1.5, 0, -1.6])); await sleep(300); d = await vd(); res.noMark = d.no;
+    await press(); d = await vd(); res.owned = d.items === 1 && await p.evaluate(id => VTEST.left(id), eid) === 0; log('2回目', d.items, '🚫', res.noMark);
+    // 光を 当てた 時だけ 名前
+    { const w = await p.evaluate(() => VTEST.objWorld(0)); await p.evaluate(w => T.aim('right', [w[0], 1.2, w[2]]), w); await sleep(300); }
+    d = await vd(); res.labelOn = d.labels === 1; await sleep(500); await shot('ar-elephant');
+    await p.evaluate(() => T.aim('right', [1.5, 0, -1])); await sleep(300); d = await vd(); res.labelOff = d.labels === 0; log('ふだ 当てる/はなす', res.labelOn, res.labelOff);
+    // 水槽に 魚
+    const fid = await p.evaluate(() => { const s = SP.find(s => S.got[s.id] && s.g === 'sakana'); return s && s.id; });
+    await pressBtn('home', 'm-tank'); await p.evaluate(() => T.aim('right', [1, 0, -1.8])); await sleep(300); await press();
+    if (fid) { await pressBtn('home', 'm-sp'); await p.evaluate(id => VTEST.pickSp(id), fid); const w = await p.evaluate(() => VTEST.objWorld(1)); await p.evaluate(w => T.aim('right', w), w); await sleep(300); await press(); }
+    d = await vd(); log('水槽', d.kinds, d.fish); res.tank = d.kinds[1] === (fid ? 'tank:1' : 'tank:0');
+    await sleep(600); await shot('ar-tank');
+    // かたづけると もどる
+    await pressBtn('home', 'm-del'); { const w = await p.evaluate(() => VTEST.objWorld(0)); await p.evaluate(w => T.aim('right', w, [w[0], 2.6, w[2] + 0.4]), w); await sleep(300); await press(); }
+    res.back = await p.evaluate(id => VTEST.left(id), eid) === 1; log('かたづけ→のこり', await p.evaluate(id => VTEST.left(id), eid));
+    await pressBtn('home', 'exit'); await pressBtn('confirm', 'yes'); await sleep(800);
+    // もう一度 入ると のこっている
+    await p.click('#ar'); d = await waitFor(d => d.scene === 'home', 8000); res.persist = !!d && d.items === 1; log('もう一度', d && d.kinds);
+    await p.evaluate(() => { const c = xrDevice.controllers.left; c.position.set(-0.15, 1.15, -0.35); c.quaternion.set(0, 0, 0, 1); }); await sleep(300);
+    await pressBtn('home', 'exit'); await pressBtn('confirm', 'yes'); await sleep(800);
+    log('じっせき', await p.evaluate(() => ['home1', 'aqua'].map(k => k + ':' + !!S.ach[k]).join(' ')));
+    await p.evaluate(() => { S.home = { rooms: { ar: { items: [] } } }; save(); });
   }
   log('けっか', JSON.stringify(res));
   log('エラー', errs.length, errs.slice(0, 8).join('\n'));

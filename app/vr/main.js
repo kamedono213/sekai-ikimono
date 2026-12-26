@@ -1,10 +1,10 @@
 // ---------- VR版の 入り口: 画面(レンダラー)・VR/AR の はじまりと おわり・コントローラーの 入力・場面の きりかえ
-// 場面: globe(地球儀)/ game(アクティブゲーム)/ summon(部屋に よびだす、AR)
+// 場面: globe(地球儀)/ game(アクティブゲーム)/ home(部屋に かざる、AR。app/vr/home.js は ひなはるコレクトVR と 同じ ファイル)
 import * as THREE from '../lib/three.module.js';
 import { Panel, text } from './ui.js';
 import { globeScene } from './globe.js';
 import { gameScene } from './games.js';
-import { summonScene } from './summon.js';
+import { homeScene } from './home.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
@@ -101,7 +101,7 @@ function go(name, arg) {
   for (const p of [...panels]) if (!p.keep) removePanel(p);
   root.clear(); scene.background = null; scene.fog = null;
   for (const h of hands) { h.line.visible = true; h.body.visible = true; }
-  cur = (name === 'globe' ? globeScene : name === 'game' ? gameScene : summonScene)(app, arg);
+  cur = (name === 'globe' ? globeScene : name === 'game' ? gameScene : homeScene)(app, arg);
   cur.name = name;
 }
 export function headPos() { const v = new THREE.Vector3(); renderer.xr.getCamera().getWorldPosition(v); return v; }
@@ -130,7 +130,7 @@ let lastT = 0;
 async function start(mode, arg) {
   const xr = navigator.xr; if (!xr) return;
   const opt = mode === 'immersive-ar'
-    ? { requiredFeatures: ['local-floor'], optionalFeatures: ['hit-test', 'dom-overlay'].filter(f => f !== 'dom-overlay') }
+    ? { requiredFeatures: ['local-floor'], optionalFeatures: ['hit-test', 'anchors'] }
     : { requiredFeatures: ['local-floor'], optionalFeatures: ['hand-tracking'] };
   let session;
   try { session = await xr.requestSession(mode, opt); } catch (e) { alert('はじめられなかった: ' + e.message); return; }
@@ -152,7 +152,7 @@ renderer.setAnimationLoop((t, frame) => {
   if (!app.session) { renderer.render(scene, camera); return; }
   if (!started) { // 1コマめで 頭の 位置が わかってから 場面を つくる
     started = true;
-    if (startArg.mode === 'immersive-ar') go('summon', startArg.arg); else go('globe', startArg.arg);
+    if (startArg.mode === 'immersive-ar') go('home', startArg.arg); else go('globe', startArg.arg);
   }
   readInput(dt, now);
   const onPanel = panelInput();

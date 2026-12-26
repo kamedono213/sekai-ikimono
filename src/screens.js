@@ -99,8 +99,13 @@ const ACH = [
   ['m3', '🥉', 'たんけんたい 見ならい', '今日の ミッションを 3回 コンプする', () => (S.stats.mday || 0) >= 3],
   ['m7', '🥈', 'たんけんたい', '今日の ミッションを 7回 コンプする', () => (S.stats.mday || 0) >= 7],
   ['m30', '🏆', 'ベテラン たんけんたい', '今日の ミッションを 30回 コンプする', () => (S.stats.mday || 0) >= 30],
+  ['home1', '🏠', 'おうち どうぶつえん', 'へやに 生き物を かざる', () => homeAll().some(i => i.k === 'sp' || (i.f || []).length)],
+  ['aqua', '🐠', 'おうち アクアリウム', '水槽に 魚を 5ひき 入れる', () => homeAll().some(i => i.k === 'tank' && (i.f || []).length >= 5)],
+  ['home10', '🏡', 'へやいっぱいの なかま', 'へやに 生き物を 10ぴき かざる', () => homeAll().reduce((n, i) => n + (i.k === 'sp' ? 1 : 0) + (i.f || []).length, 0) >= 10],
   ['id', '☁️', 'きろくを まもる', 'ID を きめて ネットに ほぞんする', () => !!S.id],
 ];
+// へやに かざった 物(ぜんぶの へや。VR の home.js が つくる S.home.rooms)
+const homeAll = () => S.home && S.home.rooms ? Object.values(S.home.rooms).flatMap(r => r.items || []) : [];
 function checkAch() {
   for (const [id, icon, name, , ok] of ACH) if (!S.ach[id] && ok()) { S.ach[id] = today(); save(); toast(`🏅 じっせき「${name}」 ${icon}`); SE.play('star'); }
 }

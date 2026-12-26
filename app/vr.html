@@ -59,6 +59,19 @@ h1 { margin: 6px 0 0; font-size: 30px; text-align: center; }
 <script src="data/globe.js"></script>
 <script src="vrbase.js"></script>
 <script>
+// おうちに かざる(app/vr/home.js)との つなぎ。置けるのは もっている 数(S.got[id].n)まで
+const SPX = Object.fromEntries(SP.map(s => [s.id, s]));
+window.HOMEAPI = {
+  key: 'sekai', hasArt: false,
+  home: () => S.home || (S.home = {}),
+  sp(id) { const s = SPX[id], g = S.got[id]; return s && g ? { id, ja: s.ja, img: s.img, size: s.size, g: s.g, n: g.n || 1 } : null; },
+  sps() { return SP.filter(s => S.got[s.id]).map(s => HOMEAPI.sp(s.id)); },
+  art: () => null, arts: () => [],
+  save() { save(); },
+  placed() { bump('home'); checkAch(); },
+};
+</script>
+<script>
 // 入り口の 画面: VR/AR が つかえるか しらべて ボタンを 出す
 let pickIdx = null;
 function drawLauncher() {
@@ -81,9 +94,7 @@ async function checkXR() {
 document.getElementById('back').onclick = () => { location.href = './'; };
 document.getElementById('vr').onclick = () => { SE.play('start'); window.VR.start('immersive-vr'); };
 document.getElementById('ar').onclick = () => {
-  const got = SP.filter(s => S.got[s.id]).map(s => s.i);
-  const start = pickIdx != null ? Math.max(0, got.indexOf(pickIdx)) : 0;
-  SE.play('start'); window.VR.start('immersive-ar', { list: got, start });
+  SE.play('start'); window.VR.start('immersive-ar', { start: pickIdx != null ? SP[pickIdx].id : null });
 };
 addEventListener('vr-end', () => { checkAch(); drawLauncher(); });
 // パソコンで ためす 時(?iwer=1): Meta Quest 3 の まね(IWER)を 入れてから はじめる
