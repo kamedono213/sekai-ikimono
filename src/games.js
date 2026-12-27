@@ -4,6 +4,7 @@ function startGame(c, kind, force) {
   const s = chooseTarget(c, kind); if (s == null) return;
   const v = force || pickVariant(c, s);
   markPlay(c, kind); markVariant(kind, v); save();
+  window.BGM_GAME = { fish: 'fish', bug: 'bug' }[kind] || 'catch'; // あそびに あわせた 曲
   const sp = SP[s];
   const f = gameFrame(`<small class="gc">${esc(CI[c].ja)}</small>${VAR[v].icon} ${VAR[v].name}`);
   const done = { over: false };

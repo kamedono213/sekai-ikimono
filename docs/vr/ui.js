@@ -1,5 +1,5 @@
 // ---------- VR の 文字と パネル: キャンバスに ふりがな つきで 文字を かき、板(パネル)に はる。ボタンは コントローラーの 光線で おす
-import * as THREE from '../lib/three.module.js?v=766237e494';
+import * as THREE from '../lib/three.module.js?v=59ab22a409';
 
 // ふりがな(furi.js の 辞書 window.FURI を つかう。画面版と 同じ 読み)
 const D = window.FURI || {};

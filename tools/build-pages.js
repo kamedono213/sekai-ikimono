@@ -81,7 +81,7 @@ const stamp = t => t.replace(/<script src="((?!https?:)[^"?]+.js)"/g, `<script s
 for (const h of ['index.html', 'vr.html']) { const ip = path.join(OUT, h); if (fs.existsSync(ip)) fs.writeFileSync(ip, stamp(fs.readFileSync(ip, 'utf8'))); }
 for (const f of fs.readdirSync(path.join(OUT, 'vr'))) { if (!f.endsWith('.js')) continue; const fp = path.join(OUT, 'vr', f); fs.writeFileSync(fp, fs.readFileSync(fp, 'utf8').replace(/from '(\.\.?\/[^'?]+\.js)'/g, `from '$1?v=${version}'`)); }
 // 生き物の 絵・VR版の ファイル(three.js・360°写真など)は 最初に まとめて 保存せず、つかった 時に 保存する(スマホの 通信量を おさえる)
-const precache = ['./', ...files.filter(f => f !== 'index.html' && !f.startsWith('img/') && !/^(pano|lib|vr)\//.test(f) && !['vr.html', 'vrbase.js', 'data/globe.js'].includes(f))];
+const precache = ['./', ...files.filter(f => !f.startsWith('bgm/') && f !== 'index.html' && !f.startsWith('img/') && !/^(pano|lib|vr)\//.test(f) && !['vr.html', 'vrbase.js', 'data/globe.js'].includes(f))];
 const libs = [];
 fs.writeFileSync(path.join(OUT, 'sw.js'), `// 自動生成(tools/build-pages.js)。手で編集しない。
 const CACHE = 'sekai-${version}';
@@ -96,6 +96,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  if (url.pathname.includes('/bgm/')) return; // 曲は そのまま(途中からの 読みこみを こわさない)
   // Google Fonts は使うたびに保存(オフラインでは代わりの書体で表示)
   const isFont = url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com';
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => {

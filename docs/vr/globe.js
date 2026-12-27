@@ -1,7 +1,7 @@
 // ---------- VR: 地球儀を 回して 国を えらぶ
 // グリップ(にぎる ボタン)か トリガーを おしたまま コントローラーを うごかすと 回る。トリガーを ちょんと おすと 国を えらぶ
-import * as THREE from '../lib/three.module.js?v=766237e494';
-import { Panel, text, img, drawFit, rrect } from './ui.js?v=766237e494';
+import * as THREE from '../lib/three.module.js?v=59ab22a409';
+import { Panel, text, img, drawFit, rrect } from './ui.js?v=59ab22a409';
 
 const G = window.GLOBE;
 const COL = { asia: '#f6c87a', europe: '#9fd39a', africa: '#f2a97e', namerica: '#c9a0e8', samerica: '#f39bb6', oceania: '#e6dc6e' };

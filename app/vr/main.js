@@ -103,6 +103,7 @@ function go(name, arg) {
   for (const h of hands) { h.line.visible = true; h.body.visible = true; }
   cur = (name === 'globe' ? globeScene : name === 'game' ? gameScene : homeScene)(app, arg);
   cur.name = name;
+  window.VR_SCENE = name === 'game' ? ({ fish: 'fish', bug: 'bug' }[arg && arg.kind] || 'catch') : name === 'globe' ? 'map' : 'zukan'; MUSIC.sync(); // BGM
 }
 export function headPos() { const v = new THREE.Vector3(); renderer.xr.getCamera().getWorldPosition(v); return v; }
 export function headFwd() { const q = new THREE.Quaternion(); renderer.xr.getCamera().getWorldQuaternion(q); const v = new THREE.Vector3(0, 0, -1).applyQuaternion(q); v.y = 0; if (v.lengthSq() < 1e-4) v.set(0, 0, -1); return v.normalize(); }
@@ -141,6 +142,7 @@ async function start(mode, arg) {
   session.addEventListener('end', () => {
     if (cur && cur.dispose) cur.dispose(); cur = null; root.clear();
     app.session = null; app.mode = null; document.body.classList.remove('in-xr');
+    window.VR_SCENE = null; MUSIC.sync();
     window.dispatchEvent(new Event('vr-end'));
   });
   started = false; startArg = { mode, arg };
