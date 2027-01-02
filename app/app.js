@@ -1,5 +1,5 @@
 'use strict';
-const BUILD = '2026-12-27 20:53';
+const BUILD = '2027-01-02 19:05';
 // 勉強アプリ共通: 「もどる」確認スニペット。app.js の 'use strict' 直後に貼り、ROUTED をアプリに合わせる
 // 「もどる」「やめる」を押したら、本当にもどるか確かめる(スマホの「戻る」操作も)。
 // 画面のボタンは id="back" / id="quit"。もともと確認があるボタンは data-noconfirm をつけて除く
@@ -1885,13 +1885,13 @@ function flagDetail(c, back) {
 }
 
 // ---------- 画面: タイトル・あそびかた・じっせき・データについて
-const TITLE = 'せかい いきもの たんけん';
+const TITLE = 'いきもの地球儀';
 function titleScreen() {
   const nFlag = Object.keys(S.flags).length, nGot = gotCount();
   show(`<div class="title">
     <div class="tools" data-furi-slot></div>
     <div class="logo">🌏</div>
-    <h1>せかい いきもの たんけん</h1>
+    <h1>いきもの地球儀</h1>
     <p class="lead">世界の 国を えらんで、その国に 本当に いる 生き物を あつめよう!</p>
     <p class="prog">🐾 ${nGot}/${SP.length}しゅるい　🏳️ 国旗 ${nFlag}/${CN.length}${typeof msTitle === 'function' && msTitle() ? `<br><small>${msTitle()}</small>` : ''}</p>
     <button class="btn main big" id="go" data-noconfirm>🗺️ 世界地図へ</button>

@@ -107,7 +107,7 @@ export function globeScene(app, arg) {
   hud.mesh.position.set(0, R + 0.28, 0); anchor.add(hud.mesh);
   const drawHud = () => hud.draw((c, W, H, p) => {
     p.bg('rgba(255,255,255,.93)');
-    text(c, `🌏 せかい いきもの たんけん`, 34, 8, { size: 40 });
+    text(c, `🌏 いきもの地球儀`, 34, 8, { size: 40 });
     text(c, `🐾 ${gotCount()}/${SP.length}しゅるい　🏳️ 国旗 ${Object.keys(S.flags).length}/${CN.length}`, 34, 92, { size: 32, color: '#3d6a90' });
     p.button('upd', W - 745, 30, 235, H - 60, '🔄 こうしん', { size: 28, sub: (typeof BUILD !== 'undefined' ? BUILD.slice(5) : '') });
     p.button('help', W - 500, 30, 250, H - 60, '❓ あそびかた', { size: 30 });

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c1a33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
-<title>せかい いきもの たんけん VR</title>
+<title>いきもの地球儀 VR</title>
 <script>/* 最初の 画面は いつも スマホ版。VR は スマホ版の「🥽 VRで あそぶ」(vr.html?go=1)から 入る。直接 ひらいたら スマホ版へ もどす */ (function(){ var q=new URLSearchParams(location.search); if(!q.has("go")&&!q.has("iwer")) location.replace("./"); })();</script>
 <style>
 :root { --accent: #2f80d0; }
@@ -52,7 +52,7 @@ h1 { margin: 6px 0 0; font-size: 30px; text-align: center; }
 <div id="xr"></div>
 <div id="app">
   <div class="tools" data-furi-slot></div>
-  <h1>🥽 せかい いきもの たんけん VR</h1>
+  <h1>🥽 いきもの地球儀 VR</h1>
   <p class="lead">地球儀を 回して 国を えらび、体を うごかして 生き物を あつめよう。あつめた 生き物は 部屋に よびだせるよ。</p>
   <div id="nox" class="warn" hidden>この 画面は VRゴーグル(Meta Quest)の ブラウザで ひらいてね。</div>
   <div class="card">
@@ -74,10 +74,10 @@ h1 { margin: 6px 0 0; font-size: 30px; text-align: center; }
   <p class="note">🖼️ 360°写真: Wikimedia Commons(Coyau / Domob / Daniel Schwen / Daniel Kraft、CC BY-SA。くわしくは <a href="pano/CREDITS.txt" style="color:#9fd0ff">CREDITS</a>)</p>
   <p class="note">☁️ ID の ほぞん・つづきからは、スマホ版の 画面の「きろくの ほぞん」で できるよ(同じ ブラウザなら 記録は つながっています)。</p>
 </div>
-<script src="furi.js?v=59ab22a409"></script>
-<script src="data/data.js?v=59ab22a409"></script>
-<script src="data/globe.js?v=59ab22a409"></script>
-<script src="vrbase.js?v=59ab22a409"></script>
+<script src="furi.js?v=4bb1e7f2f9"></script>
+<script src="data/data.js?v=4bb1e7f2f9"></script>
+<script src="data/globe.js?v=4bb1e7f2f9"></script>
+<script src="vrbase.js?v=4bb1e7f2f9"></script>
 <script>
 // おうちに かざる(app/vr/home.js)との つなぎ。置けるのは もっている 数(S.got[id].n)まで
 const SPX = Object.fromEntries(SP.map(s => [s.id, s]));
@@ -137,8 +137,8 @@ document.getElementById('myroom').onclick = () => { const box = document.getElem
 addEventListener('vr-end', () => { checkAch(); drawLauncher(); });
 // パソコンで ためす 時(?iwer=1): Meta Quest 3 の まね(IWER)を 入れてから はじめる
 const IWER = new URLSearchParams(location.search).has('iwer');
-(IWER ? import('./lib/iwer.module.js?v=59ab22a409').then(m => { const d = new m.XRDevice(m.metaQuest3); d.installRuntime({ forceInstall: true }); d.stereoEnabled = false; window.xrDevice = d; window.IWERM = m; }) : Promise.resolve())
-  .then(() => import('./vr/main.js?v=59ab22a409')).then(checkXR).catch(e => { document.getElementById('nox').hidden = false; document.getElementById('nox').textContent = 'よみこみに しっぱい: ' + e.message; });
+(IWER ? import('./lib/iwer.module.js?v=4bb1e7f2f9').then(m => { const d = new m.XRDevice(m.metaQuest3); d.installRuntime({ forceInstall: true }); d.stereoEnabled = false; window.xrDevice = d; window.IWERM = m; }) : Promise.resolve())
+  .then(() => import('./vr/main.js?v=4bb1e7f2f9')).then(checkXR).catch(e => { document.getElementById('nox').hidden = false; document.getElementById('nox').textContent = 'よみこみに しっぱい: ' + e.message; });
 drawLauncher();
 </script>
 <script>

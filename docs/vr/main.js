@@ -1,10 +1,10 @@
 // ---------- VR版の 入り口: 画面(レンダラー)・VR/AR の はじまりと おわり・コントローラーの 入力・場面の きりかえ
 // 場面: globe(地球儀)/ game(アクティブゲーム)/ home(部屋に かざる、AR。app/vr/home.js は ひなはるコレクトVR と 同じ ファイル)
-import * as THREE from '../lib/three.module.js?v=59ab22a409';
-import { Panel, text } from './ui.js?v=59ab22a409';
-import { globeScene } from './globe.js?v=59ab22a409';
-import { gameScene } from './games.js?v=59ab22a409';
-import { homeScene } from './home.js?v=59ab22a409';
+import * as THREE from '../lib/three.module.js?v=4bb1e7f2f9';
+import { Panel, text } from './ui.js?v=4bb1e7f2f9';
+import { globeScene } from './globe.js?v=4bb1e7f2f9';
+import { gameScene } from './games.js?v=4bb1e7f2f9';
+import { homeScene } from './home.js?v=4bb1e7f2f9';
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));

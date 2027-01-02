@@ -24,7 +24,7 @@ const html = `<!doctype html>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="せかい いきもの たんけん">
+<meta name="apple-mobile-web-app-title" content="いきもの地球儀">
 <style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } body { margin: 0; } html, body { touch-action: pan-x pan-y; }</style>
 <script>/* 画面の拡大・縮小をしない(iPhone は viewport の指定を無視するので、ピンチを止める) */ ["gesturestart", "gesturechange"].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));</script>
 ${head.trim()}
@@ -46,8 +46,8 @@ if ('serviceWorker' in navigator) window.addEventListener('load', () => {
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 
 fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
-  name: 'せかい いきもの たんけん',
-  short_name: 'いきもの たんけん',
+  name: 'いきもの地球儀',
+  short_name: 'いきもの地球儀',
   description: '世界地図から国をえらんで、その国に本当にいる生き物をミニゲームであつめる図鑑ゲーム',
   lang: 'ja',
   start_url: './',

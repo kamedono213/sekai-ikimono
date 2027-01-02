@@ -3,8 +3,8 @@
 // 水槽を おいて 魚・海の 生き物を 入れる / 生き物を 実物大で ゆかに かざる / 美術品を かべ(や 台)に かざる
 // 置けるのは もっている 数まで(部屋・水槽を 合わせて。かたづけると もどる)。名前の ふだは 光を 当てた 時だけ(12/26 かずきさん「ずっと文字が出てるの不自然」)
 // おいた 場所は きろくに 残す。部屋の 目じるし(アンカー)が つかえる 時は 次も 同じ 場所に 出る。ずれたら 「📍 あわせる」
-import * as THREE from '../lib/three.module.js?v=59ab22a409';
-import { Panel, text, creature, emojiSprite, spriteOf, img, drawFit, sizeM, rrect, FONT } from './ui.js?v=59ab22a409';
+import * as THREE from '../lib/three.module.js?v=4bb1e7f2f9';
+import { Panel, text, creature, emojiSprite, spriteOf, img, drawFit, sizeM, rrect, FONT } from './ui.js?v=4bb1e7f2f9';
 
 const T = THREE;
 // 入れ物: 水槽(魚・海や川の 生き物)/ 飼育ケース(虫・小さな トカゲや カエル)/ 柵の 広場(どうぶつ)。stand = 台の 高さ
